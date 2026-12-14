@@ -4,7 +4,7 @@ Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e e
 
 ## Estado atual
 
-CKP-001 · documentação inicial (001-D) concluída em 14/12/2026. Próxima etapa: **001-E — Criação da solução C#/WPF**, ainda não iniciada. Não há aplicação, executável publicado nem integração validada. O projeto prevê C# e .NET 10 com WPF/XAML para Windows 10/11 x64, nas versões compatíveis com o runtime. O funcionamento será offline, sem instalação obrigatória. A distribuição portátil ainda depende de testes em máquinas de destino.
+CKP-001 · documentação inicial (001-D) concluída em 14/12/2026. A **001-E — Criação da solução C#/WPF** está em revisão. A [solução](CCP.EditorNFe.slnx) compila em Release e abre uma janela de protótipo, sem funções fiscais. Não há executável publicado nem integração validada. O projeto prevê C# e .NET 10 com WPF/XAML para Windows 10/11 x64, nas versões compatíveis com o runtime. O funcionamento será offline, sem instalação obrigatória. A distribuição portátil ainda depende de testes em máquinas de destino.
 
 ## Documentação
 
