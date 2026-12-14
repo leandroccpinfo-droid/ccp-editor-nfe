@@ -8,7 +8,7 @@
 | 001-D | Documentação inicial | CONCLUÍDA |
 | 001-E | Criação da solução C#/WPF | CONCLUÍDA |
 | 001-F | Desenvolvimento da interface inicial | CONCLUÍDA |
-| 001-G | Compilação e teste de portabilidade | VALIDADA |
+| 001-G | Compilação e teste de portabilidade | CONCLUÍDA |
 
 A–C refletem o estado informado no início do checkpoint. D abrange apenas documentação e governança, na branch `feature/001-d-documentacao-inicial`.
 
@@ -37,4 +37,90 @@ O [PR #5](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/5) foi int
 
 Além do teste isolado na máquina de desenvolvimento, o responsável técnico [confirmou a aprovação de 8/8 testes independentes](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/6#issuecomment-7710306573) com o mesmo EXE. O [registro de portabilidade](PORTABILIDADE.md) distingue as medições locais das condições declaradas pelo responsável.
 
-**CKP-001 validado. O encerramento depende do merge do [PR #7](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/7) após revisão humana.** Não houve release público. Integração com o ACBr e validações fiscais e estruturais continuam pendentes.
+**CKP-001 CONCLUÍDO em 14/12/2026.** O PR #7 foi integrado à branch main e a Issue #6 foi encerrada.
+
+Baseline oficial de encerramento:
+
+`f9a59b58b929b5c4cebe62825a52e9e15a178cf7`
+
+Não houve release público. Integração com o ACBr e validações fiscais e estruturais continuam pendentes.
+
+---
+
+# CKP-002 — Desenvolvimento funcional
+
+**Data de início:** 14/12/2026
+
+**Estado:** EM ANDAMENTO
+
+## Estado das etapas
+
+| Etapa | Descrição | Estado |
+| --- | --- | --- |
+| 002-A | Incorporação do ícone oficial da CCP | EM VALIDAÇÃO FINAL |
+
+As demais etapas serão autorizadas individualmente, conforme o planejamento e os resultados das validações anteriores.
+
+## 002-A — Incorporação do ícone oficial da CCP
+
+### Governança
+
+- Issue: #8.
+- Branch: `feature/002-a-icone-oficial`.
+- Baseline: `f9a59b58b929b5c4cebe62825a52e9e15a178cf7`.
+- Versionamento público do ícone autorizado pelo responsável técnico em 14/12/2026.
+
+### Implementação
+
+Arquivos envolvidos:
+
+- `src/CCP.EditorNFe/CCP.EditorNFe.csproj`
+- `src/CCP.EditorNFe/MainWindow.xaml`
+- `src/CCP.EditorNFe/logo-ccp2.ico`
+
+O ícone original foi incorporado ao executável pela propriedade ApplicationIcon e à janela WPF pela propriedade Icon, utilizando um recurso incorporado ao projeto.
+
+Nenhuma alteração funcional, nova dependência ou conversão do arquivo ICO foi necessária.
+
+### Integridade do ícone
+
+SHA-256 do arquivo original e do arquivo incorporado:
+
+`F780CD2102D86F55E3E3D18EAC651EBADB0B4380268B229A5FF1FBFDF803BA27`
+
+Os hashes são idênticos.
+
+### Publicação local
+
+- Executável: `CCP.EditorNFe.exe`.
+- Diretório: `artifacts/002-A/win-x64/`.
+- Data de geração: 14/12/2026, às 16:13:02.
+- Tamanho: 140.583.972 bytes.
+- SHA-256:
+
+`5E705AA9F0F2CFE8F7A380A723FA8AE92A1AAD77457DCAF8D4DF400385623C4E`
+
+### Validações realizadas
+
+- Revisão técnica das alterações no projeto e no XAML aprovada.
+- Integridade do ICO original confirmada.
+- Testes manuais aprovados pelo responsável técnico.
+- Exibição do ícone no Windows Explorer e na janela WPF confirmada visualmente.
+- Build Release executado manualmente com sucesso em 5,3 segundos.
+- Nenhum erro ou aviso reportado na saída da compilação.
+- Verificação `git diff --check` sem inconsistências reportadas.
+
+### Continuidade da execução
+
+A implementação foi realizada pelo Codex. Após atingir o limite de utilização, a revisão, a compilação de conferência e a atualização documental passaram a ser conduzidas manualmente pelo responsável técnico, com orientação do ChatGPT.
+
+### Pendências
+
+- Confirmação da validação independente de portabilidade do novo executável.
+- Consolidação da documentação.
+- Commit e push da branch.
+- Criação e revisão do Pull Request.
+- Aprovação final e merge.
+- Encerramento da Issue #8.
+
+A etapa 002-A não deverá ser considerada concluída antes do atendimento dos critérios de aceitação da Issue #8.

@@ -1,4 +1,4 @@
-<Window x:Class="CCP.EditorNFe.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CCP Editor NF-e" Width="900" Height="590" MinWidth="640" MinHeight="460" FontFamily="Segoe UI" FontSize="14" Foreground="#0F172A" Background="#F3F6FA">
+<Window x:Class="CCP.EditorNFe.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/logo-ccp2.ico" Title="CCP Editor NF-e" Width="900" Height="590" MinWidth="640" MinHeight="460" FontFamily="Segoe UI" FontSize="14" Foreground="#0F172A" Background="#F3F6FA">
     <Window.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />

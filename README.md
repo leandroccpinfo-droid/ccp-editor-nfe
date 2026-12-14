@@ -4,11 +4,22 @@ Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e e
 
 ## Estado atual
 
-CKP-001 · documentação inicial (001-D) concluída em 14/12/2026. A solução C#/WPF (001-E) foi aprovada após teste humano ([PR #3](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/3), [Issue #2](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/2)). A interface inicial (001-F) foi aprovada em 12/12 testes humanos ([PR #5](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/5), [Issue #4](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/4)).
+**CKP-001 — Fundação do projeto: CONCLUÍDO em 14/12/2026.**
 
-**CKP-001 validado; encerramento condicionado ao merge do [PR #7](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/7).** Na etapa 001-G, o responsável técnico confirmou 8/8 testes independentes do mesmo EXE, incluindo execução offline como usuário comum sem Desktop Runtime .NET 10 pré-instalado. O resultado se limita ao [ambiente Windows 11 Pro informado](docs/PORTABILIDADE.md).
+- Solução C#/WPF aprovada na etapa 001-E (PR #3, Issue #2).
+- Interface inicial aprovada em 12/12 testes humanos na etapa 001-F (PR #5, Issue #4).
+- Portabilidade aprovada em 8/8 testes independentes na etapa 001-G (PR #7, Issue #6).
+- Baseline de encerramento: `f9a59b58b929b5c4cebe62825a52e9e15a178cf7`.
 
-O [protótipo](CCP.EditorNFe.slnx) simula depuração, edição de descrições e revisão em memória, sem ler ou gravar XML fiscal nem acionar o ACBr. Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
+**CKP-002 — Desenvolvimento funcional: EM ANDAMENTO.**
+
+A etapa 002-A (Issue #8) incorpora o ícone oficial da CCP ao executável e à janela WPF. O versionamento público do ícone original foi autorizado pelo responsável técnico em 14/12/2026.
+
+A implementação, a compilação Release e os testes manuais foram aprovados. O encerramento formal da etapa depende da revisão final e da integração do Pull Request, observadas as verificações de portabilidade.
+
+O protótipo continua simulando depuração, edição de descrições e revisão em memória, sem ler ou gravar XML fiscal nem acionar o ACBr.
+
+Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
 ## Documentação
 

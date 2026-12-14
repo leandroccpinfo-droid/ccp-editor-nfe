@@ -42,3 +42,104 @@ A build coincide com a da máquina de desenvolvimento. A independência do ambie
 5. Registrar no PR o hash, ambiente sem runtime prévio, condição de rede, resultado de cada passo, código de saída e arquivos extraídos, sem caminhos pessoais ou logs brutos. Remover manualmente a cópia de teste, sem apagar cache compartilhado. Se houver falha, registrar o ponto da falha e manter a pendência.
 
 O roteiro descreve como repetir o teste; não é um inventário das verificações realizadas pelo responsável técnico.
+
+---
+
+# Publicação local e portabilidade — 002-A
+
+## Identidade visual
+
+Em 14/12/2026, na etapa 002-A (Issue #8), foi incorporado o ícone oficial da CCP ao executável e à janela WPF.
+
+O versionamento público do arquivo original foi autorizado pelo responsável técnico.
+
+A implementação utiliza as propriedades ApplicationIcon e Icon, com recurso incorporado ao projeto, sem dependências adicionais ou necessidade de distribuir o arquivo ICO separadamente.
+
+O perfil de publicação WinX64 permanece inalterado.
+
+## Integridade do recurso
+
+Arquivo: `src/CCP.EditorNFe/logo-ccp2.ico`
+
+SHA-256:
+
+`F780CD2102D86F55E3E3D18EAC651EBADB0B4380268B229A5FF1FBFDF803BA27`
+
+O hash do arquivo incorporado corresponde ao hash do arquivo original disponibilizado pelo responsável técnico.
+
+## Identificação da publicação
+
+| Propriedade | Resultado |
+| --- | --- |
+| Data de geração | 14/12/2026 |
+| Horário registrado | 16:13:02 |
+| Executável | CCP.EditorNFe.exe |
+| Diretório | artifacts/002-A/win-x64/ |
+| Tamanho | 140.583.972 bytes |
+| Tamanho da publicação 001-G | 139.789.348 bytes |
+| Aumento de tamanho | 794.624 bytes (aproximadamente 0,57%) |
+
+SHA-256 do executável 002-A:
+
+`5E705AA9F0F2CFE8F7A380A723FA8AE92A1AAD77457DCAF8D4DF400385623C4E`
+
+O hash identifica exclusivamente esta publicação e não substitui o registro histórico da etapa 001-G.
+
+## Compilação de conferência
+
+Comando executado manualmente:
+
+```powershell
+dotnet build CCP.EditorNFe.slnx -c Release
+```
+
+Resultados:
+
+| Verificação | Resultado |
+| --- | --- |
+| Restauração | Sucesso em 1,1 segundo |
+| Compilação | Sucesso em 3,8 segundos |
+| Tempo total | 5,3 segundos |
+| Framework | net10.0-windows |
+| Avisos reportados | Nenhum |
+| Erros reportados | Nenhum |
+
+A compilação de conferência não substituiu a publicação previamente gerada no diretório artifacts/002-A/win-x64/.
+
+## Validação manual
+
+O responsável técnico confirmou a aprovação dos testes manuais da etapa 002-A.
+
+A exibição do ícone no Windows Explorer e na janela WPF foi confirmada visualmente.
+
+A revisão das alterações não identificou modificações na lógica funcional, no layout aprovado ou no perfil de publicação.
+
+## Validação independente de portabilidade
+
+Estado: PENDENTE DE CONFIRMAÇÃO.
+
+A aprovação independente da etapa 001-G refere-se exclusivamente ao executável identificado pelo hash registrado naquela etapa.
+
+Para a publicação 002-A, deverão ser confirmados:
+
+- Distribuição contendo somente o executável.
+- Integridade da cópia pelo SHA-256.
+- Execução offline como usuário comum.
+- Execução sem Desktop Runtime .NET 10 previamente instalado.
+- Exibição correta do ícone no Explorer, janela WPF, barra de tarefas e Alt+Tab.
+- Regressão funcional do protótipo.
+- Encerramento normal.
+- Comportamento dos arquivos auxiliares e da extração do runtime.
+- Identificação do ambiente Windows efetivamente testado.
+
+Utilizar o roteiro de validação independente da etapa 001-G, adaptando o caminho e o hash do executável.
+
+Não generalizar os resultados para versões do Windows ainda não testadas.
+
+## Limitações
+
+O relatório original de execução do Codex não foi disponibilizado devido à interrupção por limite de utilização. As evidências desta etapa foram recuperadas por inspeção das alterações locais, conferência dos arquivos, compilação manual e aprovação dos testes pelo responsável técnico.
+
+Nenhum executável foi versionado ou disponibilizado em release público.
+
+O encerramento da etapa 002-A permanece condicionado ao atendimento dos critérios de aceitação da Issue #8.
