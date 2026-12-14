@@ -4,7 +4,9 @@ Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e e
 
 ## Estado atual
 
-CKP-001 · documentação inicial (001-D) concluída em 14/12/2026. A solução C#/WPF (001-E) foi aprovada após teste humano ([PR #3](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/3), [Issue #2](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/2)). A **001-F — Interface inicial** está em revisão. O [protótipo](CCP.EditorNFe.slnx) permite simular a depuração, editar descrições de produtos sintéticos e revisar as diferenças em memória. Não lê nem grava arquivos fiscais, não cobre todos os campos da NF-e e não aciona o ACBr. Não há executável publicado nem integração validada. O projeto prevê C# e .NET 10 com WPF/XAML para Windows 10/11 x64, nas versões compatíveis com o runtime. O funcionamento será offline, sem instalação obrigatória. A distribuição portátil ainda depende de testes em máquinas de destino.
+CKP-001 · documentação inicial (001-D) concluída em 14/12/2026. A solução C#/WPF (001-E) foi aprovada após teste humano ([PR #3](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/3), [Issue #2](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/2)). A interface inicial (001-F) foi aprovada em 12/12 testes humanos ([PR #5](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/5), [Issue #4](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/4)).
+
+A **001-G — Publicação local e portabilidade** está em revisão. O EXE único do [protótipo](CCP.EditorNFe.slnx) foi testado na máquina de desenvolvimento: simula depuração, edição de descrições e revisão em memória, sem ler ou gravar XML fiscal nem acionar o ACBr. Não há release público, cobertura integral dos campos ou integração validada. A portabilidade e a execução offline ainda dependem do [teste independente em Windows x64 sem runtime Desktop pré-instalado](docs/PORTABILIDADE.md).
 
 ## Documentação
 

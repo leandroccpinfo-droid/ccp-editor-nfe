@@ -4,7 +4,8 @@
 
 ### Adicionado
 
-- Protótipo navegável da etapa 001-F em revisão: sete estados, cinco abas, edição de descrições e comparação com o original, somente em memória.
+- Perfil de publicação local win-x64 (001-G em revisão). Sem release e sem comprovação independente de portabilidade.
+- Protótipo navegável da etapa 001-F aprovado após 12/12 testes humanos (PR #5, Issue #4): sete estados, cinco abas, edição de descrições e comparação com o original, somente em memória.
 
 - Solução C#/WPF em .NET 10 com janela de protótipo, sem edição fiscal ou integração com o ACBr.
 
