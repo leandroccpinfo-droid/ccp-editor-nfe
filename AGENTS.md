@@ -8,3 +8,7 @@ Antes de modificar o projeto, leia o [README](README.md), o [checkpoint atual](d
 - Preserve o original e as proteções de sessão descritas em [Segurança](docs/SECURITY.md). Não transforme validação técnica em orientação fiscal nem faça recálculos silenciosos.
 - Use somente dados sintéticos em testes públicos. Revise conteúdo e metadados antes de liberar qualquer fixture; as regras de exclusão não substituem essa revisão.
 - Ao entregar uma etapa, informe mudanças, verificações realizadas e pendências. Não antecipe implementação, publicação ou operações no ambiente do cliente.
+
+## Fluxo no GitHub
+
+Registre as instruções e o escopo de cada etapa em uma Issue. Trabalhe na branch da etapa e registre os resultados em um Pull Request para a branch de destino, referenciando a Issue. Informe arquivos alterados, comandos e resultados reais, limitações, pendências e SHA do commit. Publique somente conteúdo não confidencial e use exclusivamente dados sintéticos nos exemplos. Aguarde revisão e aprovação humana antes do merge; não habilite merge automático.
