@@ -8,7 +8,7 @@
 | 001-D | Documentação inicial | CONCLUÍDA |
 | 001-E | Criação da solução C#/WPF | CONCLUÍDA |
 | 001-F | Desenvolvimento da interface inicial | CONCLUÍDA |
-| 001-G | Compilação e teste de portabilidade | EM REVISÃO |
+| 001-G | Compilação e teste de portabilidade | VALIDADA |
 
 A–C refletem o estado informado no início do checkpoint. D abrange apenas documentação e governança, na branch `feature/001-d-documentacao-inicial`.
 
@@ -33,6 +33,8 @@ O protótipo usa somente dados sintéticos em memória. Restore e build Release 
 
 O [PR #5](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/5) foi integrado e a [Issue #4](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/4) encerrada após aprovação humana dos 12/12 testes, conforme a [Issue #6](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/6).
 
-## 001-G — Publicação local em revisão
+## 001-G — Validação de portabilidade — 14/12/2026
 
-EXE único gerado e executado em diretório isolado na máquina de desenvolvimento. O [registro de publicação e teste](PORTABILIDADE.md) identifica o artefato e descreve a validação independente pendente. CKP-001 permanece aberto. Sem release, homologação do ACBr ou validação fiscal e estrutural.
+Além do teste isolado na máquina de desenvolvimento, o responsável técnico [confirmou a aprovação de 8/8 testes independentes](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/6#issuecomment-7710306573) com o mesmo EXE. O [registro de portabilidade](PORTABILIDADE.md) distingue as medições locais das condições declaradas pelo responsável.
+
+**CKP-001 validado. O encerramento depende do merge do [PR #7](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/7) após revisão humana.** Não houve release público. Integração com o ACBr e validações fiscais e estruturais continuam pendentes.
