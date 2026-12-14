@@ -16,4 +16,4 @@ A revisão compara os dois estados. A validação do documento deve ser independ
 
 ## Distribuição pretendida
 
-Publicação self-contained e single-file para Windows x64, para que a máquina cliente não precise de SDK nem de instalação prévia do runtime da aplicação. São objetivos de empacotamento, não evidência de portabilidade. A etapa 001-G deverá verificar dependências nativas, eventuais extrações em disco e permissões necessárias em sistemas compatíveis. Não há solução criada ou binário testado nesta etapa.
+Publicação self-contained e single-file para Windows x64, para que a máquina cliente não precise de SDK nem de instalação prévia do runtime da aplicação. A etapa 001-G gerou o primeiro EXE local e observou a extração de DLLs nativas. Consulte o [perfil, as evidências e o roteiro de validação independente](PORTABILIDADE.md). O empacotamento não comprova por si só a portabilidade.
