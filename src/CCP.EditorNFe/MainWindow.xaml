@@ -1,9 +1,168 @@
-<Window x:Class="CCP.EditorNFe.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="CCP Editor NF-e" Width="420" Height="180"
-        Background="#F3F6FA" FontFamily="Segoe UI">
-    <TextBlock Text="Protótipo — sem funcionalidades fiscais"
-               Margin="24" VerticalAlignment="Center" TextWrapping="Wrap"
-               FontSize="18" Foreground="#0F172A" />
+<Window x:Class="CCP.EditorNFe.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CCP Editor NF-e" Width="900" Height="590" MinWidth="640" MinHeight="460" FontFamily="Segoe UI" FontSize="14" Foreground="#0F172A" Background="#F3F6FA">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,10,0,4" />
+            <Setter Property="Foreground" Value="#475569" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Margin" Value="0,0,8,4" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#CBD5E1" />
+        </Style>
+        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#2563EB" />
+            <Setter Property="Foreground" Value="White" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#0F172A" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#0F172A" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7,4" />
+            <Setter Property="BorderBrush" Value="#CBD5E1" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#0F172A" Padding="18,9">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" x:Name="StoreBadge" Foreground="White" />
+                <TextBlock Text="Protótipo · Dados sintéticos em memória" Foreground="White" />
+            </DockPanel>
+        </Border>
+        <TextBlock DockPanel.Dock="Top" x:Name="Heading" FontSize="25" FontWeight="SemiBold" Margin="20,14,20,10" />
+        <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" Margin="20,0,20,16">
+            <Grid x:Name="Screens">
+                <StackPanel x:Name="Start" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Text="Loja" Style="{StaticResource Label}" />
+                    <ComboBox x:Name="Store" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="Loja" SelectionChanged="StoreChanged" />
+                    <TextBlock Text="Arquivo de controle demonstrativo" Style="{StaticResource Label}" />
+                    <TextBox x:Name="ControlPreview" AutomationProperties.Name="Arquivo de controle demonstrativo" IsReadOnly="true" />
+                    <TextBlock Text="Pasta XML demonstrativa" Style="{StaticResource Label}" />
+                    <TextBox x:Name="FolderPreview" AutomationProperties.Name="Pasta XML demonstrativa" IsReadOnly="true" />
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Simular início da depuração" Click="Begin" Style="{StaticResource Primary}" />
+                        <Button Content="Configurações" Click="Configure" />
+                    </WrapPanel>
+                </StackPanel>
+                <StackPanel x:Name="Settings" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Text="Arquivo de controle demonstrativo" Style="{StaticResource Label}" />
+                    <TextBox x:Name="ControlInput" AutomationProperties.Name="Arquivo de controle demonstrativo" IsReadOnly="false" />
+                    <TextBlock Text="Pasta XML demonstrativa" Style="{StaticResource Label}" />
+                    <TextBox x:Name="FolderInput" AutomationProperties.Name="Pasta XML demonstrativa" IsReadOnly="false" />
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Aplicar na simulação" Click="ApplySettings" Style="{StaticResource Primary}" />
+                        <Button Content="Cancelar" Click="Home" />
+                    </WrapPanel>
+                </StackPanel>
+                <StackPanel x:Name="Waiting" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Text="Aguardando XML de exemplo. Nenhuma pasta está sendo monitorada." />
+                    <TextBlock x:Name="WaitingPath" Margin="0,8" Foreground="#64748B" />
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Simular chegada do XML" Click="OpenEditor" Style="{StaticResource Primary}" />
+                        <Button Content="Simular falha de leitura" Click="Fail" />
+                        <Button Content="Cancelar" Click="Home" />
+                    </WrapPanel>
+                </StackPanel>
+                <DockPanel x:Name="Editor" Visibility="Collapsed">
+                    <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <Button Content="Revisar alterações" Click="ReviewChanges" Style="{StaticResource Primary}" />
+                    </WrapPanel>
+                    <TabControl x:Name="Tabs" BorderBrush="#E2E8F0">
+                        <TabItem Header="Cabeçalho">
+                            <StackPanel Margin="16">
+                                <TextBlock Text="Modelo (mod)" Style="{StaticResource Label}" />
+                                <TextBox x:Name="Model" AutomationProperties.Name="Modelo (mod)" IsReadOnly="true" />
+                                <TextBlock Text="Natureza da operação (natOp)" Style="{StaticResource Label}" />
+                                <TextBox x:Name="Operation" AutomationProperties.Name="Natureza da operação (natOp)" IsReadOnly="true" />
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem Header="Tributações">
+                            <StackPanel Margin="16">
+                                <TextBlock Text="O exemplo não contém grupos tributários." />
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem Header="Produtos">
+                            <Grid Margin="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="5*" />
+                                </Grid.ColumnDefinitions>
+                                <ListBox x:Name="ProductList" DisplayMemberPath="Label" AutomationProperties.Name="Itens da nota" SelectionChanged="SelectProduct" />
+                                <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                    <TextBlock Text="Código (cProd)" Style="{StaticResource Label}" />
+                                    <TextBox x:Name="ProductCode" AutomationProperties.Name="Código (cProd)" IsReadOnly="true" />
+                                    <TextBlock Text="Descrição (xProd)" Style="{StaticResource Label}" />
+                                    <TextBox x:Name="Description" AutomationProperties.Name="Descrição (xProd)" IsReadOnly="false" />
+                                    <WrapPanel Margin="0,16,0,0">
+                                        <Button Content="Salvar edição do produto" Click="SaveProduct" />
+                                    </WrapPanel>
+                                    <TextBlock x:Name="ProductFeedback" />
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+                        <TabItem Header="Informações adicionais">
+                            <StackPanel Margin="16">
+                                <TextBlock Text="Informações complementares (infCpl)" Style="{StaticResource Label}" />
+                                <TextBox x:Name="Notes" AutomationProperties.Name="Informações complementares (infCpl)" IsReadOnly="true" />
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem Header="XML bruto">
+                            <Grid Margin="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="Original · somente leitura" Style="{StaticResource Label}" />
+                                    <TextBox x:Name="OriginalXml" IsReadOnly="True" Height="200" FontFamily="Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="Em edição · prévia" Style="{StaticResource Label}" />
+                                    <TextBox x:Name="WorkingXml" IsReadOnly="True" Height="200" FontFamily="Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" />
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </DockPanel>
+                <StackPanel x:Name="Review" Visibility="Collapsed">
+                    <TextBlock x:Name="ChangeCount" Margin="0,0,0,8" />
+                    <DataGrid x:Name="ChangeList" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" MinHeight="80" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Item" Binding="{Binding Item}" Width="55" />
+                            <DataGridTextColumn Header="Campo" Binding="{Binding Field}" Width="80" />
+                            <DataGridTextColumn Header="Original" Binding="{Binding Before}" Width="*" />
+                            <DataGridTextColumn Header="Novo valor" Binding="{Binding After}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Simular gravação e liberação do ACBr" Click="Finish" Style="{StaticResource Primary}" />
+                        <Button Content="Voltar ao editor" Click="BackToEditor" />
+                    </WrapPanel>
+                </StackPanel>
+                <StackPanel x:Name="Done" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Text="Simulação concluída. Nenhum XML foi gravado, o ACBr não foi acionado e nenhuma nota foi emitida." />
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Nova simulação" Click="Home" Style="{StaticResource Primary}" />
+                    </WrapPanel>
+                </StackPanel>
+                <StackPanel x:Name="ErrorPage" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
+                    <TextBlock Foreground="#B91C1C" Text="Falha de leitura simulada. Nenhum arquivo foi alterado. Confira a loja e a pasta antes de tentar novamente." />
+                    <TextBlock x:Name="ErrorPath" Margin="0,8" />
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Tentar novamente" Click="Begin" Style="{StaticResource Primary}" />
+                        <Button Content="Voltar ao início" Click="Home" />
+                    </WrapPanel>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
 </Window>
