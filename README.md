@@ -1,2 +1,18 @@
-# ccp-editor-nfe
-Editor portátil de XML NF-e integrado ao fluxo de depuração do ACBrMonitorPLUS
+# CCP Editor NF-e
+
+Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e exclusivo do suporte técnico da CCP, **antes da assinatura e da transmissão**. A integração pretendida é com o fluxo de depuração do ACBrMonitorPLUS; o editor não será o emissor da nota.
+
+## Estado atual
+
+CKP-001 · documentação inicial (001-D) concluída em 14/12/2026. Próxima etapa: **001-E — Criação da solução C#/WPF**, ainda não iniciada. Não há aplicação, executável publicado nem integração validada. O projeto prevê C# e .NET 10 com WPF/XAML para Windows 10/11 x64, nas versões compatíveis com o runtime. O funcionamento será offline, sem instalação obrigatória. A distribuição portátil ainda depende de testes em máquinas de destino.
+
+## Documentação
+
+- [Requisitos e fluxo de atendimento](docs/REQUIREMENTS.md)
+- [Arquitetura e distribuição](docs/ARCHITECTURE.md)
+- [Interface e revisão das alterações](docs/UI_UX.md)
+- [Segurança operacional](docs/SECURITY.md)
+- [Planejamento e homologação](docs/ROADMAP.md)
+- [Estado dos checkpoints](docs/CHECKPOINTS.md)
+
+Para contribuir, consulte as [instruções do projeto](AGENTS.md) e o [histórico de mudanças](CHANGELOG.md). Não inclua dados reais de clientes.
