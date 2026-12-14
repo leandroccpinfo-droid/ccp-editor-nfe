@@ -1,0 +1,53 @@
+# .NET / WPF: intermediários gerados ficam em obj; XAML fonte permanece visível.
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+
+# Compilação, testes e distribuição
+[Aa]rtifacts/
+[Pp]ublish/
+[Bb]uild/
+[Dd]ist/
+[Tt]est[Rr]esults/
+*.binlog
+*.nupkg
+*.snupkg
+*.pubxml.user
+
+# Operação, cópias e diagnósticos locais
+[Dd]ebug.txt
+*.log
+[Ll]ogs/
+[Bb]ackups/
+*.bak
+*.backup
+*.old
+*.tmp
+*.dmp
+
+# Configurações e material sensível
+.env
+.env.*
+*.local.json
+*.local.ini
+*.local.config
+appsettings.Development.json
+secrets.json
+credentials.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.crt
+
+# XML fiscal: ignorar por padrão em qualquer plataforma.
+# Fixtures futuras: após revisão explícita, adicionar aqui uma exceção
+# individual pelo nome exato sob /tests/fixtures/synthetic/ (sem curinga).
+*.[xX][mM][lL]
