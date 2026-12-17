@@ -13,13 +13,47 @@ Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e e
 
 **CKP-002 — Desenvolvimento funcional: EM ANDAMENTO.**
 
-A etapa 002-A (Issue #8) incorpora o ícone oficial da CCP ao executável e à janela WPF. O versionamento público do ícone original foi autorizado pelo responsável técnico em 14/12/2026.
+A etapa 002-A ([Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8)) incorpora o ícone oficial da CCP ao executável e à janela WPF. O versionamento público do ícone original foi autorizado pelo responsável técnico em 14/12/2026.
 
-A implementação, a compilação Release e os testes manuais foram aprovados. O encerramento formal da etapa depende da revisão final e da integração do Pull Request, observadas as verificações de portabilidade.
+**Estado da etapa 002-A: VALIDADA — AGUARDANDO ENCERRAMENTO.**
+
+- Implementação e revisão técnica aprovadas.
+- Integridade do arquivo ICO original confirmada por SHA-256.
+- Compilação Release concluída com sucesso.
+- Testes manuais aprovados pelo responsável técnico.
+- Homologação independente aprovada em 15/12/2026, com 10/10 testes concluídos com sucesso.
+- Identidade visual aprovada, sem regressões funcionais identificadas.
+- Perfil de publicação WinX64 preservado.
+
+O encerramento formal da etapa depende da consolidação documental, da revisão final e da integração autorizada do [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9).
 
 O protótipo continua simulando depuração, edição de descrições e revisão em memória, sem ler ou gravar XML fiscal nem acionar o ACBr.
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
+
+As etapas 002-B a 002-I permanecem planejadas e dependem de autorização individual para implementação.
+
+## Ambiente corporativo de homologação
+
+A publicação da etapa 002-A foi homologada em ambiente independente, utilizando a ISO padrão da CCP.
+
+| Propriedade | Ambiente homologado |
+| --- | --- |
+| Sistema operacional | Windows 10 Enterprise LTSC 2021 |
+| Versão | 21H2 |
+| Build | 19044.7943 |
+| Arquitetura | x64 |
+| Distribuição | Executável único, self-contained |
+| Execução offline | Aprovada |
+| Execução como usuário comum | Aprovada |
+| Execução sem Desktop Runtime .NET 10 previamente instalado | Aprovada |
+| Testes independentes | 10/10 aprovados |
+
+Em 16/12/2026, foi definido que as homologações futuras serão realizadas exclusivamente em ambientes Windows que utilizem o padrão corporativo da CCP.
+
+Os resultados de portabilidade são específicos das publicações e dos ambientes efetivamente testados, não constituindo garantia de compatibilidade com outras versões ou configurações do Windows.
+
+Consultar o [registro de portabilidade](docs/PORTABILIDADE.md) para identificação das publicações, evidências, resultados e limitações das validações.
 
 ## Documentação
 
@@ -29,5 +63,6 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 - [Segurança operacional](docs/SECURITY.md)
 - [Planejamento e homologação](docs/ROADMAP.md)
 - [Estado dos checkpoints](docs/CHECKPOINTS.md)
+- [Publicação e portabilidade](docs/PORTABILIDADE.md)
 
 Para contribuir, consulte as [instruções do projeto](AGENTS.md) e o [histórico de mudanças](CHANGELOG.md). Não inclua dados reais de clientes.

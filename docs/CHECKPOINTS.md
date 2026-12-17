@@ -57,7 +57,7 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
-| 002-A | Incorporação do ícone oficial da CCP | EM VALIDAÇÃO FINAL |
+| 002-A | Incorporação do ícone oficial da CCP | VALIDADA — AGUARDANDO ENCERRAMENTO |
 
 As demais etapas serão autorizadas individualmente, conforme o planejamento e os resultados das validações anteriores.
 
@@ -65,10 +65,16 @@ As demais etapas serão autorizadas individualmente, conforme o planejamento e o
 
 ### Governança
 
-- Issue: #8.
+- Issue: [#8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8).
 - Branch: `feature/002-a-icone-oficial`.
 - Baseline: `f9a59b58b929b5c4cebe62825a52e9e15a178cf7`.
 - Versionamento público do ícone autorizado pelo responsável técnico em 14/12/2026.
+- Commit de implementação e documentação inicial: `e439812b3b830928e1e9d462eaa50b0121d34b55`.
+- Commit e push realizados em 14/12/2026.
+- Pull Request: [#9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9).
+- Pull Request criado em 14/12/2026, inicialmente em estado Draft.
+- Comparação remota confirmada: um commit à frente da main, nenhum commit atrás, oito arquivos alterados, 252 inserções e oito remoções.
+- Branch main preservada durante a implementação e homologação.
 
 ### Implementação
 
@@ -114,13 +120,92 @@ Os hashes são idênticos.
 
 A implementação foi realizada pelo Codex. Após atingir o limite de utilização, a revisão, a compilação de conferência e a atualização documental passaram a ser conduzidas manualmente pelo responsável técnico, com orientação do ChatGPT.
 
-### Pendências
+### Validação independente de portabilidade
 
-- Confirmação da validação independente de portabilidade do novo executável.
-- Consolidação da documentação.
-- Commit e push da branch.
-- Criação e revisão do Pull Request.
-- Aprovação final e merge.
-- Encerramento da Issue #8.
+Em 15/12/2026, o responsável técnico confirmou a aprovação de 10/10 testes independentes de portabilidade da publicação 002-A.
 
-A etapa 002-A não deverá ser considerada concluída antes do atendimento dos critérios de aceitação da Issue #8.
+A homologação foi realizada em outra máquina, utilizando a ISO padrão da CCP, com o conjunto habitual de programas corporativos instalados.
+
+| Propriedade | Resultado |
+| --- | --- |
+| Sistema operacional | Windows 10 Enterprise LTSC 2021 |
+| EditionID | EnterpriseS |
+| Versão | 21H2 |
+| Build completa | 19044.7943 |
+| Arquitetura | x64 |
+| Instalação | ISO padrão da CCP |
+| Desktop Runtime .NET 10 x64 | Não encontrado no diretório padrão |
+| Desktop Runtime .NET 10 x86 | Não encontrado no diretório padrão |
+| Testes independentes | 10/10 aprovados |
+
+Foram aprovadas as seguintes verificações:
+
+- Distribuição contendo somente o executável.
+- Integridade da cópia pelo SHA-256.
+- Execução em ambiente Windows independente.
+- Execução offline.
+- Execução como usuário comum.
+- Ausência de Desktop Runtime .NET 10 previamente instalado.
+- Exibição correta do ícone no Explorer, janela WPF, barra de tarefas e Alt+Tab.
+- Regressão funcional do protótipo.
+- Encerramento normal da aplicação.
+- Conferência dos arquivos auxiliares e da extração do runtime.
+
+A identificação do ambiente e a conferência complementar dos diretórios padrão do runtime foram realizadas em 16/12/2026.
+
+O executável homologado corresponde à publicação identificada pelo SHA-256:
+
+`5E705AA9F0F2CFE8F7A380A723FA8AE92A1AAD77457DCAF8D4DF400385623C4E`
+
+As evidências detalhadas, os comandos utilizados e as limitações da validação estão registrados em [PORTABILIDADE.md](PORTABILIDADE.md).
+
+### Decisão confirmada — Padrão corporativo de homologação
+
+Em 16/12/2026, o responsável técnico definiu que as homologações futuras do CCP Editor NF-e serão realizadas exclusivamente em ambientes Windows que utilizem o padrão corporativo da CCP.
+
+O ambiente de referência atualmente identificado é Windows 10 Enterprise LTSC 2021, versão 21H2, build 19044.7943, arquitetura x64, instalado a partir da ISO padrão da CCP.
+
+Não será exigida homologação em outras versões do Windows fora do padrão corporativo.
+
+A decisão não altera o framework de destino, a arquitetura da aplicação ou o perfil de publicação WinX64.
+
+As evidências históricas do CKP-001 permanecem preservadas e vinculadas exclusivamente à publicação validada naquela etapa.
+
+### Resultado técnico da etapa 002-A
+
+**Estado: VALIDADA — AGUARDANDO ENCERRAMENTO.**
+
+A implementação do ícone oficial, a compilação de conferência, os testes manuais e a homologação independente foram aprovados.
+
+Não foram identificadas pendências técnicas impeditivas nos testes realizados.
+
+Nenhuma alteração adicional no código-fonte ou nova publicação do executável está prevista para o encerramento desta etapa.
+
+### Limitações
+
+- O relatório original de execução do Codex não foi disponibilizado devido à interrupção por limite de utilização.
+- As evidências foram recuperadas por inspeção das alterações locais, conferência dos arquivos, compilação manual e testes aprovados pelo responsável técnico.
+- Não houve inspeção remota da máquina de homologação.
+- Os resultados de compatibilidade são restritos aos ambientes e às publicações efetivamente testados.
+- Nenhum executável foi versionado ou disponibilizado em release público.
+- A integração com o ACBr, o processamento de XML real e as validações fiscais e estruturais permanecem fora do escopo desta etapa.
+
+### Pendências para encerramento formal
+
+- Concluir a atualização e revisão documental.
+- Realizar commit e push da consolidação documental.
+- Remover o estado Draft do Pull Request #9.
+- Realizar a revisão final do Pull Request.
+- Obter autorização para merge na branch main.
+- Registrar a integração e encerrar a Issue #8.
+- Registrar a baseline de encerramento da etapa 002-A.
+
+### Próximo passo
+
+Concluir o encerramento documental e a integração autorizada da etapa 002-A.
+
+A etapa 002-B somente poderá ser iniciada após o encerramento formal da etapa 002-A e mediante autorização específica do responsável técnico.
+
+O CKP-002 permanece EM ANDAMENTO.
+
+A etapa 002-A não deverá ser considerada formalmente concluída antes do atendimento dos critérios de aceitação da Issue #8.

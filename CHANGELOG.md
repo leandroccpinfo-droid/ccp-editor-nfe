@@ -13,11 +13,22 @@
 ### Validação
 
 - Etapa 002-A: integridade do ICO original confirmada por SHA-256, compilação Release bem-sucedida e testes manuais aprovados pelo responsável técnico.
-- Nova publicação local do executável com identidade visual da CCP. Validação independente de portabilidade ainda não confirmada para este novo executável.
-- Encerramento formal da etapa 002-A pendente de revisão final, validação de portabilidade e integração do Pull Request.
+- Nova publicação local do executável com identidade visual da CCP, mantendo o perfil de publicação WinX64.
+- Homologação independente da publicação 002-A aprovada em 15/12/2026, com 10/10 testes concluídos com sucesso.
+- Validação realizada em ambiente independente, utilizando a ISO padrão da CCP: Windows 10 Enterprise LTSC 2021, versão 21H2, build 19044.7943, arquitetura x64.
+- Execução offline como usuário comum, sem Desktop Runtime .NET 10 previamente instalado, com integridade SHA-256 da cópia confirmada.
+- Exibição do ícone no Windows Explorer, janela WPF, barra de tarefas e Alt+Tab aprovada, sem regressões funcionais identificadas.
+- Identificação do ambiente e conferência complementar dos diretórios padrão do runtime registradas em 16/12/2026.
+- Etapa 002-A tecnicamente validada, aguardando encerramento documental, revisão final e integração autorizada do Pull Request #9.
+- Nenhum executável versionado ou disponibilizado em release público.
 
 ### Documentação
 
 - Regularização documental do encerramento do CKP-001.
 - Abertura do CKP-002 — Desenvolvimento funcional.
+- Registro da implementação, das evidências de compilação, da publicação local e da homologação independente da etapa 002-A.
+- Definição do padrão corporativo de homologação da CCP, confirmada pelo responsável técnico em 16/12/2026.
+- Homologações futuras restritas aos ambientes Windows que utilizem o padrão corporativo da CCP, sem exigência de testes em outras versões do sistema operacional.
+- Preservação dos registros históricos de portabilidade do CKP-001, vinculados à publicação e ao ambiente efetivamente testados.
+- Atualização dos checkpoints, do planejamento e dos critérios de homologação, sem autorização antecipada das etapas 002-B a 002-I.
 - Registro inicial dos requisitos, da arquitetura, da interface prevista, da segurança operacional e do planejamento do CKP-001. Nenhuma versão publicada.
