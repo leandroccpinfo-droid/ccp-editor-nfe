@@ -223,7 +223,23 @@ A publicação 002-A foi aprovada nos testes independentes de portabilidade e id
 
 Não foram identificadas pendências técnicas impeditivas nos testes realizados.
 
-A etapa permanece aguardando encerramento documental, revisão final e integração autorizada à branch main por meio do Pull Request #9, vinculado à Issue #8.
+A etapa 002-A foi concluída em 18/12/2026, após aprovação técnica, revisão final, integração autorizada do [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9) à branch main e encerramento da [Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8).
+
+Baseline oficial de integração da etapa 002-A:
+
+`909646d67ef4d347032425df90d52011ee2bf1c4`
+
+A sincronização da branch main local e remota foi confirmada, com preservação dos commits de implementação e consolidação documental.
+
+O encerramento formal não exigiu nova compilação, publicação ou repetição dos testes de portabilidade.
+
+O executável homologado permanece identificado pelo SHA-256:
+
+`5E705AA9F0F2CFE8F7A380A723FA8AE92A1AAD77457DCAF8D4DF400385623C4E`
+
+A baseline de integração identifica o estado do código-fonte integrado, enquanto o SHA-256 identifica exclusivamente o executável efetivamente homologado.
+
+O registro de encerramento da etapa está consolidado em [CHECKPOINTS.md](CHECKPOINTS.md).
 
 ## Limitações
 
@@ -231,4 +247,8 @@ O relatório original de execução do Codex não foi disponibilizado devido à 
 
 Nenhum executável foi versionado ou disponibilizado em release público.
 
-O encerramento da etapa 002-A permanece condicionado ao atendimento dos critérios de aceitação da Issue #8.
+Os critérios técnicos de aceitação da Issue #8 foram considerados atendidos pelo responsável técnico, com encerramento confirmado em 18/12/2026.
+
+O encerramento formal da etapa 002-A não elimina as limitações das evidências registradas neste documento nem amplia o escopo de compatibilidade das publicações homologadas.
+
+As publicações futuras deverão ser homologadas individualmente, conforme o padrão corporativo da CCP e os critérios estabelecidos em [ROADMAP.md](ROADMAP.md).

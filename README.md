@@ -13,9 +13,9 @@ Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e e
 
 **CKP-002 — Desenvolvimento funcional: EM ANDAMENTO.**
 
-A etapa 002-A ([Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8)) incorpora o ícone oficial da CCP ao executável e à janela WPF. O versionamento público do ícone original foi autorizado pelo responsável técnico em 14/12/2026.
+A etapa 002-A ([Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8)) incorporou o ícone oficial da CCP ao executável e à janela WPF. O versionamento público do ícone original foi autorizado pelo responsável técnico em 14/12/2026.
 
-**Estado da etapa 002-A: VALIDADA — AGUARDANDO ENCERRAMENTO.**
+**Estado da etapa 002-A: CONCLUÍDA em 18/12/2026.**
 
 - Implementação e revisão técnica aprovadas.
 - Integridade do arquivo ICO original confirmada por SHA-256.
@@ -25,13 +25,25 @@ A etapa 002-A ([Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe
 - Identidade visual aprovada, sem regressões funcionais identificadas.
 - Perfil de publicação WinX64 preservado.
 
-O encerramento formal da etapa depende da consolidação documental, da revisão final e da integração autorizada do [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9).
+A etapa 002-A foi encerrada após aprovação técnica, consolidação documental, revisão final, integração autorizada do [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9) à branch main e encerramento da [Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8).
+
+- Baseline oficial de integração: `909646d67ef4d347032425df90d52011ee2bf1c4`.
+- Sincronização da branch main local e remota confirmada.
+- Encerramento formal sem necessidade de nova compilação, publicação ou repetição dos testes.
+
+As evidências técnicas e o registro de encerramento estão disponíveis em [CHECKPOINTS.md](docs/CHECKPOINTS.md) e [PORTABILIDADE.md](docs/PORTABILIDADE.md).
 
 O protótipo continua simulando depuração, edição de descrições e revisão em memória, sem ler ou gravar XML fiscal nem acionar o ACBr.
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-As etapas 002-B a 002-I permanecem planejadas e dependem de autorização individual para implementação.
+**Próxima etapa prevista: 002-B — Configuração operacional de loja, caminhos e parâmetros.**
+
+Estado: PLANEJADA — NÃO AUTORIZADA.
+
+As etapas 002-B a 002-I permanecem planejadas e dependem de autorização individual para implementação, definição de escopo, Issue própria e branch correspondente.
+
+Nenhuma etapa posterior será iniciada automaticamente.
 
 ## Ambiente corporativo de homologação
 
