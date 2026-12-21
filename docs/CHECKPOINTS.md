@@ -58,6 +58,7 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
+| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM REVISÃO |
 
 As demais etapas serão autorizadas individualmente, conforme o planejamento e os resultados das validações anteriores.
 
@@ -241,3 +242,16 @@ A implementação da etapa 002-B depende de autorização específica do respons
 Nenhuma etapa posterior deverá ser iniciada automaticamente.
 
 O CKP-002 permanece EM ANDAMENTO.
+
+## 002-B — Configuração operacional de lojas, caminhos e validação do ambiente
+
+**21/12/2026 — IMPLEMENTADA, EM REVISÃO. Homologação independente pendente.**
+
+O registro anterior descreve o encerramento de 002-A. Depois desse marco, o responsável técnico aprovou a análise da Fase 1, as decisões [DT-01 a DT-09](ARCHITECTURE.md) e autorizou expressamente a Fase 2 da [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11).
+
+- Baseline de trabalho: `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c` (registro documental pós-002-A).
+- Branch: `feature/002-b-configuracao-operacional`.
+- Identificação, escolha em janela modal, caminho XML local e diagnóstico preliminar. Substituída a configuração do controle pelo caminho fixo compartilhado `C:\TEMPOR\DEBUG.txt`.
+- Execução sintética preservada: não há geração de controle, comunicação com ACBr nem manipulação de XML fiscal.
+- [Matriz da etapa](TESTES_002_B.md): 63 casos principais automatizados e 20 complementares aprovados na execução final. Mais duas verificações de publicação aprovadas; sete casos principais pendentes. O registro não substitui a revisão humana.
+- [Publicação local](PORTABILIDADE.md) sem release. Aguardar revisão técnica, homologação independente e autorização específica para integração e encerramento. 002-C a 002-I não iniciadas.

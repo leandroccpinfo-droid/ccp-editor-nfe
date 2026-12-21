@@ -252,3 +252,18 @@ Os critérios técnicos de aceitação da Issue #8 foram considerados atendidos 
 O encerramento formal da etapa 002-A não elimina as limitações das evidências registradas neste documento nem amplia o escopo de compatibilidade das publicações homologadas.
 
 As publicações futuras deverão ser homologadas individualmente, conforme o padrão corporativo da CCP e os critérios estabelecidos em [ROADMAP.md](ROADMAP.md).
+
+---
+
+# Publicação local e portabilidade — 002-B
+
+**21/12/2026 — publicação de desenvolvimento; homologação independente pendente.**
+
+Saída exclusiva: `artifacts/002-B/win-x64/CCP.EditorNFe.exe` · 140.624.932 bytes · SHA-256 `5615C2B34A801905D9B610C7B0D4F46F776A6FA6C12D63374B76DD9002B2D472`.
+
+Windows 11 Pro 26H2 26300.10251 x64, SDK 10.0.405, usuário sem elevação. Restore bem-sucedido e build Release da solução com zero avisos e zero erros. Comandos e resultados por caso em [TESTES_002_B.md](TESTES_002_B.md). Publicação local às 16:04:14 pelo perfil WinX64 inalterado, com apenas o destino de saída explícito para preservar as publicações anteriores.
+
+- `dotnet publish src/CCP.EditorNFe/CCP.EditorNFe.csproj -c Release -p:PublishProfile=WinX64 -o artifacts/002-B/win-x64` terminou com sucesso, sem avisos ou erros reportados.
+- Distribuição: somente o EXE self-contained single-file, win-x64, sem trimming, com extração nativa habilitada. Nenhum PDB, DLL ou ICO ao lado. Não distribuir o executor de testes.
+- O SHA-256 da cópia em pasta temporária exclusiva coincidiu com a publicação. A cópia foi removida sem execução e a publicação foi preservada. ICO original conferido: `F780CD2102D86F55E3E3D18EAC651EBADB0B4380268B229A5FF1FBFDF803BA27`.
+- A automação WPF foi executada pelo projeto de testes, com ambiente sintético. O EXE distribuível não foi aberto na estação para evitar consultar caminhos operacionais reais. Extração, código de saída do EXE, funcionamento offline e sem runtime, conferência visual e remoção após uso ainda dependem do laboratório corporativo. Não extrapolar os resultados de 001-G ou 002-A.
