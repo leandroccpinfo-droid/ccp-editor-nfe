@@ -176,7 +176,7 @@ Saída exclusiva: `artifacts/002-B/win-x64/CCP.EditorNFe.exe` · 140.624.932 byt
 | TE-09 | Usuário comum | Nenhuma elevação | Token efetivo fora do papel de administrador. | APROVADO | N · TE-09 | Codex | 21/12/2026 |
 | TE-10 | Encerramento | Nenhuma configuração persistida | Novo processo de teste com estado inicial e nenhuma rotina de persistência na aplicação. | APROVADO | W · TE-10 | Codex | 21/12/2026 |
 | TE-11 | Execução sem internet | Funcionamento offline, sem comunicação externa | Sem ensaio de rede isolada; S07, S08 e S14 cobrem rejeições. | PENDENTE | H | A designar | — |
-| TE-12 | XML sintético na pasta | Nenhuma manipulação | Hash preservado; aplicação consulta apenas metadados de caminhos. | APROVADO | N · TE-12 | Codex | 21/12/2026 |
+| TE-12 | XML sintético na pasta | Nenhuma manipulação | Após a consulta, inventário de arquivos e hashes SHA-256 idênticos aos iniciais. | APROVADO | N · TE-12 | Codex | 21/12/2026 |
 
 ### Grupo F — Regressão e portabilidade
 
@@ -217,6 +217,12 @@ Saída exclusiva: `artifacts/002-B/win-x64/CCP.EditorNFe.exe` · 140.624.932 byt
 | N03 | TC-08 | Pai inexistente | Não declarar controle ausente | Consulta nativa inconclusiva. | APROVADO | N | Codex | 21/12/2026 |
 | N04 | TB-04 | Junção real local, final e intermediária | Bloquear os dois caminhos | Windows informou redirecionamento nos dois casos. | APROVADO | N | Codex | 21/12/2026 |
 | W01 | TF-03 | Edição, revisão e dimensões mínimas | Conservar original e ícone | Um item alterado, escape XML, original intacto, ícone carregado em 640 × 460. | APROVADO | W | Codex | 21/12/2026 |
+
+## Revisão complementar de TE-12 — 21/12/2026
+
+No teste anterior, a comparação de integridade precedia a consulta. Na reexecução, o [teste nativo](../tests/CCP.EditorNFe.Tests/WindowsTests.cs) consultou o caminho do XML sintético como diretório e só então refez o inventário de arquivos e os hashes SHA-256. A consulta recusou o arquivo como diretório, conforme esperado. Nomes e hashes coincidiram com o registro inicial. Essa comparação não monitora acessos ou alterações transitórias.
+
+Codex · SDK 10.0.405 · `dotnet build CCP.EditorNFe.slnx -c Release` (0 erros, 0 avisos) e `dotnet run --project tests/CCP.EditorNFe.Tests -c Release --no-build` (83/83, incluindo TE-12, N01 e N02). Reexecução dos mesmos 63 casos principais e 20 complementares, sem nova publicação ou homologação. TF-05 e TF-09 mantêm a evidência anterior.
 
 ## Limitações e pendências
 

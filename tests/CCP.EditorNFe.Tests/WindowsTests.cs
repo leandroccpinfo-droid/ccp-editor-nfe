@@ -33,7 +33,11 @@ internal static class WindowsTests
                 root.GetDirectories().Length == 0);
             Test("TE-07", integrity == Snapshot(root));
             Test("TE-08", acl.SequenceEqual(root.GetAccessControl().GetSecurityDescriptorBinaryForm()));
-            Test("TE-12", integrity == Snapshot(root) && windows.DirectoryAt(xml).Status == Outcome.Failed);
+
+            var xmlProbe = windows.DirectoryAt(xml);
+            var afterXmlProbe = Snapshot(root);
+            Test("TE-12", afterXmlProbe == integrity && xmlProbe.Status == Outcome.Failed);
+
             File.WriteAllText(control, "controle sintetico");
             var file = new FileInfo(control);
             var owner = file.GetAccessControl().GetOwner(typeof(SecurityIdentifier));
