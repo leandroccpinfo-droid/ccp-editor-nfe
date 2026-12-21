@@ -19,7 +19,10 @@
 - Execução offline como usuário comum, sem Desktop Runtime .NET 10 previamente instalado, com integridade SHA-256 da cópia confirmada.
 - Exibição do ícone no Windows Explorer, janela WPF, barra de tarefas e Alt+Tab aprovada, sem regressões funcionais identificadas.
 - Identificação do ambiente e conferência complementar dos diretórios padrão do runtime registradas em 16/12/2026.
-- Etapa 002-A tecnicamente validada, aguardando encerramento documental, revisão final e integração autorizada do Pull Request #9.
+- Etapa 002-A concluída em 18/12/2026, após aprovação técnica, revisão final, integração do Pull Request #9 à branch main e encerramento da Issue #8.
+- Baseline oficial de integração da etapa 002-A: `909646d67ef4d347032425df90d52011ee2bf1c4`.
+- Sincronização da branch main local e remota confirmada, com preservação dos commits de implementação e consolidação documental.
+- Encerramento formal sem necessidade de nova compilação, publicação ou repetição dos testes de portabilidade.
 - Nenhum executável versionado ou disponibilizado em release público.
 
 ### Documentação
@@ -31,4 +34,7 @@
 - Homologações futuras restritas aos ambientes Windows que utilizem o padrão corporativo da CCP, sem exigência de testes em outras versões do sistema operacional.
 - Preservação dos registros históricos de portabilidade do CKP-001, vinculados à publicação e ao ambiente efetivamente testados.
 - Atualização dos checkpoints, do planejamento e dos critérios de homologação, sem autorização antecipada das etapas 002-B a 002-I.
+- Registro documental pós-merge do encerramento definitivo da etapa 002-A, incluindo a baseline de integração, a conclusão do Pull Request #9 e o encerramento da Issue #8.
+- Preservação das evidências técnicas, dos resultados de homologação e das limitações das publicações 001-G e 002-A.
+- CKP-002 permanece EM ANDAMENTO. A etapa 002-B — Configuração operacional de loja, caminhos e parâmetros — permanece PLANEJADA e depende de autorização específica do responsável técnico.
 - Registro inicial dos requisitos, da arquitetura, da interface prevista, da segurança operacional e do planejamento do CKP-001. Nenhuma versão publicada.

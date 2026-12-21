@@ -57,7 +57,7 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
-| 002-A | Incorporação do ícone oficial da CCP | VALIDADA — AGUARDANDO ENCERRAMENTO |
+| 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
 
 As demais etapas serão autorizadas individualmente, conforme o planejamento e os resultados das validações anteriores.
 
@@ -75,6 +75,16 @@ As demais etapas serão autorizadas individualmente, conforme o planejamento e o
 - Pull Request criado em 14/12/2026, inicialmente em estado Draft.
 - Comparação remota confirmada: um commit à frente da main, nenhum commit atrás, oito arquivos alterados, 252 inserções e oito remoções.
 - Branch main preservada durante a implementação e homologação.
+- Commit de consolidação documental: `8569534aea2c29c33ea4b57db11597cc104951f5`.
+- Commit e push da consolidação documental realizados em 17/12/2026.
+- Comparação remota final confirmada: dois commits à frente da main, nenhum commit atrás, oito arquivos afetados, 516 inserções e nove remoções.
+- Estado Draft removido após aprovação da homologação independente e da consolidação documental.
+- Parecer técnico final registrado no Pull Request #9.
+- Pull Request #9 integrado à branch main em 18/12/2026, utilizando merge commit e preservando os dois commits da etapa.
+- Sincronização da main local e remota confirmada, sem alterações locais pendentes.
+- Issue #8 encerrada em 18/12/2026, conforme confirmação do responsável técnico.
+- Baseline oficial de integração da etapa 002-A: `909646d67ef4d347032425df90d52011ee2bf1c4`.
+- Registro documental pós-merge conduzido na branch `docs/002-a-encerramento`, sem alterações funcionais.
 
 ### Implementação
 
@@ -173,13 +183,19 @@ As evidências históricas do CKP-001 permanecem preservadas e vinculadas exclus
 
 ### Resultado técnico da etapa 002-A
 
-**Estado: VALIDADA — AGUARDANDO ENCERRAMENTO.**
+**Estado: CONCLUÍDA em 18/12/2026.**
 
 A implementação do ícone oficial, a compilação de conferência, os testes manuais e a homologação independente foram aprovados.
 
 Não foram identificadas pendências técnicas impeditivas nos testes realizados.
 
-Nenhuma alteração adicional no código-fonte ou nova publicação do executável está prevista para o encerramento desta etapa.
+O Pull Request #9 foi integrado à branch main e a Issue #8 foi encerrada após aprovação técnica e autorização do responsável técnico.
+
+A integração preservou os commits de implementação e consolidação documental, sem alterações adicionais no código-fonte.
+
+Nenhuma nova compilação, publicação do executável ou repetição dos testes foi necessária para o registro documental pós-merge.
+
+A etapa 002-A não altera os requisitos funcionais, a arquitetura operacional, as regras de segurança ou o perfil de publicação WinX64.
 
 ### Limitações
 
@@ -190,22 +206,38 @@ Nenhuma alteração adicional no código-fonte ou nova publicação do executáv
 - Nenhum executável foi versionado ou disponibilizado em release público.
 - A integração com o ACBr, o processamento de XML real e as validações fiscais e estruturais permanecem fora do escopo desta etapa.
 
-### Pendências para encerramento formal
+### Encerramento formal — 18/12/2026
 
-- Concluir a atualização e revisão documental.
-- Realizar commit e push da consolidação documental.
-- Remover o estado Draft do Pull Request #9.
-- Realizar a revisão final do Pull Request.
-- Obter autorização para merge na branch main.
-- Registrar a integração e encerrar a Issue #8.
-- Registrar a baseline de encerramento da etapa 002-A.
+Todos os critérios técnicos de aceitação da etapa 002-A foram considerados atendidos pelo responsável técnico.
+
+- Atualização e revisão dos cinco documentos concluídas.
+- Commit e push da consolidação documental realizados.
+- Estado Draft do Pull Request #9 removido.
+- Revisão final do Pull Request aprovada.
+- Parecer técnico final registrado no GitHub.
+- Merge autorizado e realizado na branch main.
+- Sincronização da main local e remota confirmada.
+- Encerramento da Issue #8 confirmado pelo responsável técnico.
+- Baseline oficial de integração identificada e registrada.
+
+**Baseline oficial de integração da etapa 002-A:**
+
+`909646d67ef4d347032425df90d52011ee2bf1c4`
+
+Esta baseline corresponde ao merge do Pull Request #9 e identifica o estado integrado da implementação homologada.
+
+O registro documental pós-merge não modifica a baseline histórica de integração nem as evidências de homologação do executável.
+
+Nenhum release público foi criado ou autorizado.
 
 ### Próximo passo
 
-Concluir o encerramento documental e a integração autorizada da etapa 002-A.
+**Etapa 002-B — Configuração operacional de loja, caminhos e parâmetros.**
 
-A etapa 002-B somente poderá ser iniciada após o encerramento formal da etapa 002-A e mediante autorização específica do responsável técnico.
+Estado: PLANEJADA — NÃO AUTORIZADA.
+
+A implementação da etapa 002-B depende de autorização específica do responsável técnico, definição do escopo, criação de Issue própria e branch de desenvolvimento correspondente.
+
+Nenhuma etapa posterior deverá ser iniciada automaticamente.
 
 O CKP-002 permanece EM ANDAMENTO.
-
-A etapa 002-A não deverá ser considerada formalmente concluída antes do atendimento dos critérios de aceitação da Issue #8.

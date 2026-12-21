@@ -15,7 +15,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 
 | Etapa | Entrega pretendida | Estado |
 | --- | --- | --- |
-| 002-A | Incorporação do ícone oficial da CCP | VALIDADA — AGUARDANDO ENCERRAMENTO |
+| 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
 | 002-B | Configuração operacional de loja, caminhos e parâmetros | PLANEJADA |
 | 002-C | Homologação técnica do fluxo de depuração do ACBr | PLANEJADA |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
@@ -37,13 +37,21 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 - Não publicar executáveis ou criar releases sem autorização específica.
 - Todo Pull Request deverá passar por revisão técnica e aprovação humana antes do merge.
 
-A etapa 002-A está registrada na [Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8), com implementação submetida ao [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9).
+A etapa 002-A foi concluída em 18/12/2026, com a integração do [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9) à branch main e o encerramento da [Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8).
+
+Baseline oficial de integração da etapa 002-A: `909646d67ef4d347032425df90d52011ee2bf1c4`.
 
 A incorporação do ícone não altera os requisitos funcionais, a arquitetura operacional ou as regras de segurança do projeto.
 
-A validação técnica e a homologação independente foram aprovadas, com 10/10 testes independentes concluídos com sucesso. A etapa aguarda encerramento documental, revisão final e integração autorizada à branch main.
+A validação técnica e a homologação independente foram aprovadas, com 10/10 testes independentes concluídos com sucesso. A revisão final, a integração autorizada à branch main e o encerramento da Issue #8 foram concluídos.
 
-As etapas 002-B a 002-I constituem planejamento preliminar e não representam autorização de implementação.
+O registro definitivo de encerramento e as evidências da etapa 002-A estão documentados em [CHECKPOINTS.md](CHECKPOINTS.md) e [PORTABILIDADE.md](PORTABILIDADE.md).
+
+A próxima etapa prevista é a 002-B — Configuração operacional de loja, caminhos e parâmetros.
+
+As etapas 002-B a 002-I constituem planejamento preliminar e não representam autorização de implementação. A etapa 002-B depende de autorização específica do responsável técnico, definição de escopo, Issue própria e branch correspondente.
+
+O CKP-002 permanece EM ANDAMENTO.
 
 ### Padrão corporativo de homologação
 
