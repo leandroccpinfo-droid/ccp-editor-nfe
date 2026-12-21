@@ -10,9 +10,15 @@ Janela clara, compacta, redimensionável e orientada à tarefa, inspirada no Win
 | Aguardando XML | Ver a loja e a pasta em espera; distinguir espera de erro de leitura. |
 | Editor da NF-e | Consultar o original e trabalhar nas cinco abas abaixo. |
 | Revisão final | Comparar cada alteração antes da gravação definitiva. |
-| Configurações | Conferir e ajustar os caminhos de controle e XML da loja. |
+| Configurações | Janela modal: selecionar loja disponível, ajustar ou restaurar XML e consultar o controle fixo. |
 | Conclusão | Distinguir gravação e liberação locais de sucesso da emissão; orientar conferência no emissor. |
 | Erro ou sessão interrompida | Identificar a operação que falhou, o que foi preservado e o que precisa ser conferido antes de continuar. |
+
+### Configuração operacional — 002-B
+
+A janela principal exibe a loja, os caminhos e o resumo somente para consulta. **Revalidar ambiente** não altera a configuração. O diagnóstico expansível apresenta Aprovado, Falha ou Não verificado, com motivos e indicação de itens informativos. Uma ausência de loja mantém a aplicação aberta, sem liberar o início.
+
+A janela modal substitui o painel anterior, preservando o estado funcional Configurações. A possibilidade anterior de editar o controle foi substituída pela consulta ao caminho fixo `C:\TEMPOR\DEBUG.txt`. Aplicar confirma em memória e revalida; Cancelar ou X descarta. A troca de loja restaura a pasta padrão mesmo antes de aplicar. A configuração só fica acessível no início, nunca na espera, edição, revisão, conclusão ou erro. Tentar novamente passa pela mesma validação de início. As operações fiscais continuam simuladas.
 
 ## Abas do editor
 

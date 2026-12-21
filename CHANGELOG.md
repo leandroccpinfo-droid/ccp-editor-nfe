@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 002-B — Em revisão, sem homologação independente
+
+- Identificação inicial da loja, seleção manual e personalização da pasta XML em memória, com configuração modal e descarte ao cancelar.
+- Diagnóstico preliminar com permissões passivas, proteção contra redirecionamentos e revalidação obrigatória antes do início e da repetição simulados.
+- A regra anterior de controle configurável foi substituída pelo caminho fixo `C:\TEMPOR\DEBUG.txt`, compartilhado e somente para consulta.
+- [Matriz de testes da Issue #11](docs/TESTES_002_B.md). Sem integração com o ACBr, sem XML fiscal real e sem release.
+
+### Histórico anterior à 002-B
+
 ### Adicionado
 
 - Etapa 002-A (Issue #8): incorporação do ícone oficial da CCP (`logo-ccp2.ico`) ao executável e à janela WPF, com versionamento público autorizado pelo responsável técnico em 14/12/2026.

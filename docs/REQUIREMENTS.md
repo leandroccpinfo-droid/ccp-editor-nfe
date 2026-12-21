@@ -9,7 +9,15 @@
 | Arquivo de controle | `C:\TEMPOR\DEBUG.txt` |
 | Pasta XML da loja 01 | `C:\ACBrMonitorPLUS01\XML\` |
 
-Os dois caminhos deverão ser configuráveis. O sufixo de loja varia de 01 a 99. **Premissa informada pelo responsável técnico:** cada loja tem seu ambiente de depuração e existe somente o XML da nota em emissão na pasta correspondente. Isso não comprova que um arquivo encontrado pertence à sessão: se a identificação for ambígua, não prosseguir.
+**Decisão substituída na 002-B:** anteriormente os dois caminhos seriam configuráveis. Agora apenas a pasta XML aceita personalização. O controle é fixo em `C:\TEMPOR\DEBUG.txt` e compartilhado por todas as lojas. O sufixo de loja varia de 01 a 99.
+
+A 002-B lê somente para identificação inicial a chave Loja de [Empresa] em `C:\AFM-3000\ARQ\CCPinfo.ini`. Aceita um ou dois dígitos de 1 a 99. Identificação ausente, inválida, ambígua ou sem diretório exige escolha manual, sem presumir 01. Somente diretórios confirmados em `C:\ACBrMonitorPLUSNN` entram na lista; isso não comprova instalação ou execução de serviço.
+
+A configuração é volátil. Cada troca de loja restaura o XML padrão, inclusive na volta. Inicialização, aplicação, revalidação manual e início ou repetição da simulação verificam o ambiente. Fora da inicialização, preservar a seleção e a pasta aplicada, sem reler o INI ou escolher outra loja. A seleção manual válida regulariza a identificação. Falhas e consultas obrigatórias inconclusivas impedem o avanço, não a abertura.
+
+**Limite da 002-B:** nenhuma das operações reais de controle, leitura, edição ou gravação do fluxo futuro abaixo foi autorizada nesta etapa.
+
+**Premissa informada pelo responsável técnico:** cada loja tem seu ambiente de depuração e existe somente o XML da nota em emissão na pasta correspondente. Isso não comprova que um arquivo encontrado pertence à sessão: se a identificação for ambígua, não prosseguir.
 
 ## Fluxo pretendido (não homologado)
 

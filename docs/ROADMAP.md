@@ -16,7 +16,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 | Etapa | Entrega pretendida | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
-| 002-B | Configuração operacional de loja, caminhos e parâmetros | PLANEJADA |
+| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM REVISÃO |
 | 002-C | Homologação técnica do fluxo de depuração do ACBr | PLANEJADA |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
 | 002-E | Leitura segura do XML e preservação do original | PLANEJADA |
@@ -47,9 +47,7 @@ A validação técnica e a homologação independente foram aprovadas, com 10/10
 
 O registro definitivo de encerramento e as evidências da etapa 002-A estão documentados em [CHECKPOINTS.md](CHECKPOINTS.md) e [PORTABILIDADE.md](PORTABILIDADE.md).
 
-A próxima etapa prevista é a 002-B — Configuração operacional de loja, caminhos e parâmetros.
-
-As etapas 002-B a 002-I constituem planejamento preliminar e não representam autorização de implementação. A etapa 002-B depende de autorização específica do responsável técnico, definição de escopo, Issue própria e branch correspondente.
+A implementação da 002-B foi autorizada após a análise da [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11). A etapa aguarda revisão e homologação independente, conforme a [matriz de testes](TESTES_002_B.md). As etapas 002-C a 002-I permanecem apenas planejadas, sem autorização automática.
 
 O CKP-002 permanece EM ANDAMENTO.
 

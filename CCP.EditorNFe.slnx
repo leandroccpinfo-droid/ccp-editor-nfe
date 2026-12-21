@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/CCP.EditorNFe/CCP.EditorNFe.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CCP.EditorNFe.Tests/CCP.EditorNFe.Tests.csproj" />
+  </Folder>
 </Solution>

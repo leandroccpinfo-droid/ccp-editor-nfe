@@ -1,4 +1,4 @@
-<Window x:Class="CCP.EditorNFe.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/logo-ccp2.ico" Title="CCP Editor NF-e" Width="900" Height="590" MinWidth="640" MinHeight="460" FontFamily="Segoe UI" FontSize="14" Foreground="#0F172A" Background="#F3F6FA">
+<Window x:Class="CCP.EditorNFe.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/CCP.EditorNFe;component/logo-ccp2.ico" Title="CCP Editor NF-e" Width="900" Height="590" MinWidth="640" MinHeight="460" FontFamily="Segoe UI" FontSize="14" Foreground="#0F172A" Background="#F3F6FA">
     <Window.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap" />
@@ -41,27 +41,23 @@
         <TextBlock DockPanel.Dock="Top" x:Name="Heading" FontSize="25" FontWeight="SemiBold" Margin="20,14,20,10" />
         <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" Margin="20,0,20,16">
             <Grid x:Name="Screens">
-                <StackPanel x:Name="Start" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
-                    <TextBlock Text="Loja" Style="{StaticResource Label}" />
-                    <ComboBox x:Name="Store" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="Loja" SelectionChanged="StoreChanged" />
-                    <TextBlock Text="Arquivo de controle demonstrativo" Style="{StaticResource Label}" />
-                    <TextBox x:Name="ControlPreview" AutomationProperties.Name="Arquivo de controle demonstrativo" IsReadOnly="true" />
-                    <TextBlock Text="Pasta XML demonstrativa" Style="{StaticResource Label}" />
-                    <TextBox x:Name="FolderPreview" AutomationProperties.Name="Pasta XML demonstrativa" IsReadOnly="true" />
-                    <WrapPanel Margin="0,16,0,0">
-                        <Button Content="Simular início da depuração" Click="Begin" Style="{StaticResource Primary}" />
-                        <Button Content="Configurações" Click="Configure" />
+                <StackPanel x:Name="Start" Visibility="Collapsed" MaxWidth="700" HorizontalAlignment="Left">
+                    <TextBlock Text="Loja de trabalho" Style="{StaticResource Label}" />
+                    <TextBlock x:Name="StorePreview" FontWeight="SemiBold" AutomationProperties.Name="Loja vigente" />
+                    <TextBlock Text="Pasta XML operacional" Style="{StaticResource Label}" />
+                    <TextBox x:Name="FolderPreview" AutomationProperties.Name="Pasta XML operacional" IsReadOnly="True" />
+                    <TextBlock Text="Arquivo de controle · compartilhado" Style="{StaticResource Label}" />
+                    <TextBox x:Name="ControlPreview" AutomationProperties.Name="Arquivo de controle" IsReadOnly="True" />
+                    <TextBlock x:Name="Summary" Margin="0,14,0,4" FontWeight="SemiBold" />
+                    <TextBlock x:Name="Warning" Foreground="#B91C1C" />
+                    <WrapPanel Margin="0,12,0,8">
+                        <Button x:Name="StartButton" Content="Simular início da depuração" Click="Begin" IsEnabled="False" Style="{StaticResource Primary}" />
+                        <Button x:Name="SettingsButton" Content="Configurações" IsEnabled="False" Click="Configure" />
+                        <Button x:Name="RefreshButton" Content="Revalidar ambiente" IsEnabled="False" Click="RefreshEnvironment" />
                     </WrapPanel>
-                </StackPanel>
-                <StackPanel x:Name="Settings" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
-                    <TextBlock Text="Arquivo de controle demonstrativo" Style="{StaticResource Label}" />
-                    <TextBox x:Name="ControlInput" AutomationProperties.Name="Arquivo de controle demonstrativo" IsReadOnly="false" />
-                    <TextBlock Text="Pasta XML demonstrativa" Style="{StaticResource Label}" />
-                    <TextBox x:Name="FolderInput" AutomationProperties.Name="Pasta XML demonstrativa" IsReadOnly="false" />
-                    <WrapPanel Margin="0,16,0,0">
-                        <Button Content="Aplicar na simulação" Click="ApplySettings" Style="{StaticResource Primary}" />
-                        <Button Content="Cancelar" Click="Home" />
-                    </WrapPanel>
+                    <Expander x:Name="Details" Header="Diagnóstico do ambiente">
+                        <TextBlock x:Name="DiagnosticText" Margin="4,8,0,0" />
+                    </Expander>
                 </StackPanel>
                 <StackPanel x:Name="Waiting" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
                     <TextBlock Text="Aguardando XML de exemplo. Nenhuma pasta está sendo monitorada." />
@@ -156,10 +152,11 @@
                 </StackPanel>
                 <StackPanel x:Name="ErrorPage" Visibility="Collapsed" MaxWidth="620" HorizontalAlignment="Left">
                     <TextBlock Foreground="#B91C1C" Text="Falha de leitura simulada. Nenhum arquivo foi alterado. Confira a loja e a pasta antes de tentar novamente." />
+                    <TextBlock x:Name="ErrorFeedback" Foreground="#B91C1C" />
                     <TextBlock x:Name="ErrorPath" Margin="0,8" />
                     <WrapPanel Margin="0,16,0,0">
-                        <Button Content="Tentar novamente" Click="Begin" Style="{StaticResource Primary}" />
-                        <Button Content="Voltar ao início" Click="Home" />
+                        <Button x:Name="RetryButton" Content="Tentar novamente" Click="Begin" Style="{StaticResource Primary}" />
+                        <Button x:Name="ErrorHome" Content="Voltar ao início" Click="Home" />
                     </WrapPanel>
                 </StackPanel>
             </Grid>

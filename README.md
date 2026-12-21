@@ -37,11 +37,13 @@ O protótipo continua simulando depuração, edição de descrições e revisão
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-**Próxima etapa prevista: 002-B — Configuração operacional de loja, caminhos e parâmetros.**
+**002-B — Configuração operacional: implementada, em revisão e aguardando homologação independente.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) · [Testes e pendências](docs/TESTES_002_B.md).
 
-Estado: PLANEJADA — NÃO AUTORIZADA.
+Ao abrir, confira a loja identificada e o diagnóstico. Em **Configurações**, selecione uma das lojas encontradas, ajuste a pasta XML local se necessário e clique em **Aplicar**. Cancelar ou fechar a janela descarta a alteração. Trocar de loja restaura a pasta padrão. Nada é salvo para a próxima execução.
 
-As etapas 002-B a 002-I permanecem planejadas e dependem de autorização individual para implementação, definição de escopo, Issue própria e branch correspondente.
+**Revalidar ambiente** pesquisa as lojas e confere a seleção vigente sem reler o INI. Não remova um controle preexistente para contornar o bloqueio. Mesmo com o ambiente aprovado, o início e a repetição apenas simulam uma sessão com dados sintéticos. A aplicação não cria o controle nem monitora a pasta XML.
+
+As etapas 002-C a 002-I permanecem planejadas e dependem de autorização individual, Issue própria e branch correspondente.
 
 Nenhuma etapa posterior será iniciada automaticamente.
 
