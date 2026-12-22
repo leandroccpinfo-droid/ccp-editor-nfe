@@ -2,6 +2,8 @@
 
 ## Vigência
 
+**Versão REV02**, aprovada pelo responsável técnico em 22/12/2026. Vigente a partir da integração autorizada à `main`, conforme o [registro de aprovação e vigência](CHECKPOINTS.md#aprovação-e-vigência-da-rev02). A execução funcional depende da autorização expressa do ciclo.
+
 | Marco | Efeito e evidência |
 | --- | --- |
 | 1. Preparação documental | O diff identifica a proposta em revisão. Continuam valendo as regras já integradas e as autorizações específicas. |

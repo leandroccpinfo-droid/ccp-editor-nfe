@@ -245,7 +245,7 @@ O CKP-002 permanece EM ANDAMENTO.
 
 ## Preparação da governança em 22/12/2026
 
-**Estado da proposta** — preparação documental local para revisão. O protocolo depende de aprovação humana e integração à `main`. O registro de 18/12 acima conserva a decisão tomada naquela data.
+**Estado na preparação inicial** — preparação documental local para revisão. Naquele marco, o protocolo dependia de aprovação humana e integração à `main`. O registro de 18/12 acima conserva a decisão tomada naquela data.
 
 - **Autorização** — worktree isolada, branch `docs/governanca-autonoma`, baseline `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c`. Escopo restrito a AGENTS, README, ROADMAP, CHECKPOINTS, PORTABILIDADE e PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.
 - **Limites** — sem commit, push, escrita em Issues ou PRs, merge, release, nova publicação, alteração funcional da R02 ou início de 002-C. Entregar o diff e aguardar decisão humana sobre a integração.
@@ -262,7 +262,7 @@ Continuam pendentes a revisão técnica do diff, HI-04-OC01 em TROCA-ARQ, HR02-0
 
 ## Revisão final da governança
 
-**Preparação documental em 22/12/2026.** O primeiro diff de 34.374 bytes, SHA-256 `D7EFD6689A2EDBC8C49CA8A40E7CA0CAD8F7B47585AC0033B737E6C31441F3A1`, recebeu parecer favorável condicionado aos ajustes GOV-01 a GOV-04. Preservar esse arquivo e entregar nova revisão separada. A aprovação consolidada, a integração à `main` e a autorização efetiva do primeiro ciclo continuam pendentes. Permanecem os limites desta preparação. A 002-C não foi iniciada.
+**Preparação documental em 22/12/2026.** O primeiro diff de 34.374 bytes, SHA-256 `D7EFD6689A2EDBC8C49CA8A40E7CA0CAD8F7B47585AC0033B737E6C31441F3A1`, recebeu parecer favorável condicionado aos ajustes GOV-01 a GOV-04. O arquivo foi preservado e a REV02 foi entregue separadamente. Naquele marco, a aprovação consolidada, a integração à `main` e a autorização efetiva do primeiro ciclo estavam pendentes. A 002-C não foi iniciada.
 
 | Apontamento | Onde conferir a revisão |
 | --- | --- |
@@ -270,6 +270,15 @@ Continuam pendentes a revisão técnica do diff, HI-04-OC01 em TROCA-ARQ, HR02-0
 | GOV-02 | [Autorização do ciclo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#1-autorização-do-ciclo), com limites e repetições previstas. |
 | GOV-03 | [Branches dependentes](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#branches-dependentes) e alternativa de integração interna autorizada. |
 | GOV-04 | [Vigência](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) e evidência exigida em cada marco. |
+
+### Aprovação e vigência da REV02
+
+Em 22/12/2026, após revisão técnica independente favorável, o responsável técnico aprovou GOV-01 a GOV-04 e autorizou a integração exclusivamente documental, registrada na [Issue #13](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/13).
+
+- Referência aprovada `ccp-editor-nfe-governanca-abc485a-20261222-rev02.diff`, 56.969 bytes, SHA-256 `82DD15B45C6356230894F064C17979E8ED2B9F822CC71E903BFF2C789D073C62`.
+- O commit `117ee00c3cb72f70e02a0202d95624b03d935f95` contém os seis documentos aprovados sobre a baseline `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c`. O ajuste posterior limita-se ao registro da aprovação e da vigência.
+- A REV02 do [protocolo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) vigora a partir do merge autorizado na `main`. O registro de integração na Issue #13 e no PR documental identifica o SHA desse merge. Conferir esse SHA ao retomar.
+- A autorização de integração não inicia o ciclo funcional. A 002-B continua com pendências, a Issue #11 permanece aberta, o PR #12 continua Draft e a 002-C não foi iniciada.
 
 ### Registro dos próximos ciclos
 
