@@ -26,7 +26,7 @@ internal sealed partial class WindowsOperationalEnvironment : IOperationalEnviro
             ? device + Path.TrimEndingDirectorySeparator(path)[2..] : null;
     }
 
-    private static string? Device(string drive)
+    internal static string? Device(string drive)
     {
         var buffer = new char[512];
         // Mapeamentos extensos ou múltiplos exigem o limite completo da API.
@@ -43,7 +43,7 @@ internal sealed partial class WindowsOperationalEnvironment : IOperationalEnviro
         return end > 0 ? new string(buffer, 0, end) : null;
     }
 
-    public Identification Identify() => ReadIni(OperationalPaths.Ini);
+    public Identification Identify() => InitialIni.Read();
 
     internal static Identification ReadIni(string path)
     {
@@ -78,19 +78,9 @@ internal sealed partial class WindowsOperationalEnvironment : IOperationalEnviro
         if (name == null) return Check.Unknown("Caminho inválido ou volume local seguro não confirmado.");
         // NtOpenFile só abre objetos existentes. OBJ_DONT_REPARSE impede que o
         // kernel siga redirecionamentos mesmo nos componentes intermediários.
-        IntPtr buffer = Marshal.StringToHGlobalUni(name);
-        IntPtr unicode = IntPtr.Zero;
         try
         {
-            unicode = Marshal.AllocHGlobal(Marshal.SizeOf<UnicodeString>());
-            ushort length = checked((ushort)(name.Length * 2));
-            Marshal.StructureToPtr(new UnicodeString(length, (ushort)(length + 2), buffer), unicode, false);
-            var attributes = new ObjectAttributes
-            {
-                Length = Marshal.SizeOf<ObjectAttributes>(), Name = unicode, Flags = CaseInsensitive | DontReparse
-            };
-            uint status = NtOpenFile(out var handle, ReadAttributes | Synchronize | extraAccess,
-                ref attributes, out _, FileShare.ReadWrite | FileShare.Delete, SynchronousNonAlert);
+            uint status = OpenExisting(name, null, extraAccess, FileShare.ReadWrite | FileShare.Delete, 0, out var handle);
             using (handle)
             {
                 if (status != 0) return Interpret(status, control);
@@ -105,8 +95,32 @@ internal sealed partial class WindowsOperationalEnvironment : IOperationalEnviro
         {
             return Check.Unknown($"Consulta interrompida (código {ex.HResult:X8}).");
         }
+    }
+
+    // A raiz permanece viva na chamada nativa. Nenhuma opção desliga OBJ_DONT_REPARSE.
+    internal static uint OpenExisting(string name, SafeFileHandle? parent, uint extraAccess,
+        FileShare share, uint options, out SafeFileHandle handle)
+    {
+        bool held = false;
+        IntPtr buffer = Marshal.StringToHGlobalUni(name);
+        IntPtr unicode = IntPtr.Zero;
+        try
+        {
+            parent?.DangerousAddRef(ref held);
+            unicode = Marshal.AllocHGlobal(Marshal.SizeOf<UnicodeString>());
+            ushort length = checked((ushort)(name.Length * 2));
+            Marshal.StructureToPtr(new UnicodeString(length, (ushort)(length + 2), buffer), unicode, false);
+            var attributes = new ObjectAttributes
+            {
+                Root = parent?.DangerousGetHandle() ?? IntPtr.Zero,
+                Length = Marshal.SizeOf<ObjectAttributes>(), Name = unicode, Flags = CaseInsensitive | DontReparse
+            };
+            return NtOpenFile(out handle, ReadAttributes | Synchronize | extraAccess,
+                ref attributes, out _, share, SynchronousNonAlert | options);
+        }
         finally
         {
+            if (held) parent!.DangerousRelease();
             Marshal.FreeHGlobal(unicode);
             Marshal.FreeHGlobal(buffer);
         }
@@ -134,7 +148,7 @@ internal sealed partial class WindowsOperationalEnvironment : IOperationalEnviro
     [StructLayout(LayoutKind.Sequential)]
     private struct IoStatus { public IntPtr Status, Information; }
     [StructLayout(LayoutKind.Sequential)]
-    private struct TagInfo { public FileAttributes Attributes; public uint Tag; }
+    internal struct TagInfo { public FileAttributes Attributes; public uint Tag; }
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern uint QueryDosDeviceW(string drive, [Out] char[] buffer, int count);
@@ -142,5 +156,11 @@ internal sealed partial class WindowsOperationalEnvironment : IOperationalEnviro
     private static extern uint NtOpenFile(out SafeFileHandle handle, uint access, ref ObjectAttributes attributes,
         out IoStatus result, FileShare share, uint options);
     [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int type, out TagInfo info, int size);
+    internal static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int type, out TagInfo info, int size);
+}
+
+internal static partial class InitialIni
+{
+    // Não há argumento ou configuração para substituir a origem no aplicativo.
+    private const string Origin = OperationalPaths.Ini;
 }

@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-### 002-B — Em revisão, sem homologação independente
+### 002-B — R02 local em homologação (22/12/2026)
+
+- HI-04-OC01: identificação inicial pelo INI fixo com uma única Junction local validada em ARQ. Demais caminhos continuam estritos. Sem mudanças de interface ou de distribuição.
+- [Regressão e pendências R02](docs/TESTES_002_B_R02.md): 103 verificações automatizadas sem falhas, incluindo 20 novos casos J. Publicação local separada da R01. Sem homologação independente nem release.
+
+### 002-B — Implementação inicial em revisão, sem homologação independente
 
 - Identificação inicial da loja, seleção manual e personalização da pasta XML em memória, com configuração modal e descarte ao cancelar.
 - Diagnóstico preliminar com permissões passivas, proteção contra redirecionamentos e revalidação obrigatória antes do início e da repetição simulados.

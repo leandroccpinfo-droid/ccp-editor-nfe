@@ -67,8 +67,17 @@ internal static class OperationalTests
         Test("TC-06", !validator.Revalidate(config).Ready);
         env.Rights.Clear();
         env.Rights[Xml("01")] = Check.Unknown("Direitos inconclusivos.");
-        Test("S05", !validator.Revalidate(config).Ready);
+        bool xmlUnknown = !validator.Revalidate(config).Ready;
         env.Rights.Clear();
+        env.Rights[monitor] = Check.Fail("Negado.");
+        bool monitorDenied = !validator.Revalidate(config).Ready;
+        env.Rights.Clear();
+        env.Rights[ControlDirectory] = Check.Unknown("Direitos inconclusivos.");
+        var tempUnknown = validator.Revalidate(config);
+        env.Rights.Clear();
+        Test("S05", xmlUnknown && monitorDenied && !tempUnknown.Ready &&
+            tempUnknown.Details.Any(d => d.Resource == "DEBUG.txt" && d.Result.Status == Outcome.Unknown) &&
+            validator.Revalidate(config).Ready);
         env.Control = Check.Fail("DEBUG.txt preexistente.");
         Test("TC-07", !validator.Revalidate(config).Ready);
         env.Control = Check.Unknown("Acesso negado.");
@@ -108,7 +117,7 @@ internal static class OperationalTests
         Console.WriteLine($"Eventos gerenciados de rede nas rejeições: {network.Events}");
     }
 
-    private sealed class NetworkObserver : System.Diagnostics.Tracing.EventListener
+    internal sealed class NetworkObserver : System.Diagnostics.Tracing.EventListener
     {
         private int events;
         public int Events => Volatile.Read(ref events);

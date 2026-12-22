@@ -7,6 +7,7 @@ internal sealed class SyntheticEnvironment : IOperationalEnvironment
 {
     public string? Ini = "[Empresa]\nLoja=1";
     public bool Denied;
+    public Func<Identification>? IdentifyFromFixture;
     public int Reads, Searches;
     public Dictionary<string, Check> Folders { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, Check> Rights { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -30,6 +31,7 @@ internal sealed class SyntheticEnvironment : IOperationalEnvironment
     public Identification Identify()
     {
         Reads++;
+        if (IdentifyFromFixture != null) return IdentifyFromFixture();
         if (Denied) return new(null, Check.Unknown("Acesso negado."));
         if (Ini == null) return StoreIdentifier.Failure("INI ausente.");
         return StoreIdentifier.Read(new MemoryStream(Encoding.UTF8.GetBytes(Ini)));

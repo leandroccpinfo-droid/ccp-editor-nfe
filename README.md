@@ -39,7 +39,9 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 
 **Situação em 22/12/2026.** A baseline `abc485a` registra o encerramento da 002-A. A 002-B consta como “em homologação” em branch separada ([Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11), [PR #12 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12)). O candidato R02 é local, ainda sem validação técnica integral ou homologação independente. Consulte as [pendências individuais](docs/CHECKPOINTS.md#pendências-da-r02). As etapas 002-C a 002-I continuam planejadas.
 
-**002-B — Configuração operacional: implementada, em revisão e aguardando homologação independente.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) · [Testes e pendências](docs/TESTES_002_B.md).
+**002-B — Configuração operacional: em homologação.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) · [Testes e pendências](docs/TESTES_002_B.md).
+
+A [R02 local](docs/TESTES_002_B_R02.md) trata a ocorrência HI-04-OC01 da TROCA-ARQ. Apenas na identificação inicial, ARQ pode ser uma única Junction local validada. Se a origem for insegura ou inconclusiva, selecione a loja manualmente. A exceção não vale para as pastas operacionais ou para o controle. A revisão técnica e a homologação corporativa desta publicação continuam pendentes.
 
 Ao abrir, confira a loja identificada e o diagnóstico. Em **Configurações**, selecione uma das lojas encontradas, ajuste a pasta XML local se necessário e clique em **Aplicar**. Cancelar ou fechar a janela descarta a alteração. Trocar de loja restaura a pasta padrão. Nada é salvo para a próxima execução.
 

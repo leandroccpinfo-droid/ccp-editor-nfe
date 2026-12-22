@@ -11,8 +11,10 @@ internal static class WindowsTests
 {
     public static void Run()
     {
+        LocalEnvironment.VerifyChanges();
         var windows = new WindowsOperationalEnvironment();
-        var root = Directory.CreateTempSubdirectory("CCP-002B-");
+        using var fixture = new LocalFixture();
+        var root = new DirectoryInfo(fixture.Root);
         var ini = Path.Combine(root.FullName, "CCPinfo.ini");
         var xml = Path.Combine(root.FullName, "synthetic.xml");
         var control = Path.Combine(root.FullName, "DEBUG.txt");
@@ -71,7 +73,65 @@ internal static class WindowsTests
             // Remover a junção antes de remover seu destino local.
             var junction = new DirectoryInfo(Path.Combine(root.FullName, "link"));
             if (junction.LinkTarget != null) junction.Delete();
-            root.Delete(true);
+            // LocalFixture remove as entradas restantes sem seguir redirecionamentos.
+        }
+    }
+
+    // Ensaios adicionais dentro dos casos TC e TE, sem transformar indisponibilidade simulada em ACL real.
+    private sealed class LocalEnvironment(string root) : IOperationalEnvironment
+    {
+        private readonly WindowsOperationalEnvironment windows = new();
+        private string Local(string path) => path switch
+        {
+            OperationalPaths.ControlDirectory => Path.Combine(root, "TEMPOR"),
+            var p when p == OperationalPaths.Monitor("01") => Path.Combine(root, "ACBrMonitorPLUS01"),
+            var p when p == OperationalPaths.Xml("01") => Path.Combine(root, "ACBrMonitorPLUS01", "XML"),
+            _ => throw new InvalidOperationException("Caminho fora da massa sintética.")
+        };
+
+        public Identification Identify() => new("01", Check.Ok("Loja sintética."));
+        public Check DirectoryAt(string path) => path.StartsWith(@"C:\ACBrMonitorPLUS", StringComparison.Ordinal) &&
+            path != OperationalPaths.Monitor("01") && path != OperationalPaths.Xml("01")
+            ? Check.Missing : windows.DirectoryAt(Local(path));
+        public Check Permissions(string path, bool operational) => windows.Permissions(Local(path), operational);
+        public Check ControlAbsent() => WindowsOperationalEnvironment.ProbeControl(Path.Combine(root, "TEMPOR", "DEBUG.txt"));
+
+        internal static void VerifyChanges()
+        {
+            using var fixture = new LocalFixture();
+            var env = new LocalEnvironment(fixture.Root);
+            var validator = new EnvironmentValidator(env);
+            string monitor = env.Local(OperationalPaths.Monitor("01"));
+            string xml = env.Local(OperationalPaths.Xml("01"));
+            string temp = env.Local(OperationalPaths.ControlDirectory);
+            string debug = Path.Combine(temp, "DEBUG.txt");
+            Directory.CreateDirectory(xml);
+            Directory.CreateDirectory(temp);
+            var start = validator.Start();
+            var config = start.Configuration;
+            bool Blocked(string label)
+            {
+                var result = validator.Revalidate(config);
+                return !result.Ready && result.Configuration == config &&
+                    result.Details.Any(d => d.Resource == label && d.Blocks);
+            }
+
+            bool ok = start.Ready;
+            File.WriteAllBytes(debug, []);
+            ok &= Blocked("DEBUG.txt") && new FileInfo(debug).Length == 0;
+            File.Delete(debug);
+            ok &= validator.Revalidate(config).Ready;
+            Directory.Delete(xml);
+            ok &= Blocked("Pasta XML") && !Directory.Exists(xml);
+            Directory.Delete(monitor);
+            ok &= Blocked("Loja e diretório ACBr") && !Directory.Exists(monitor);
+            Directory.CreateDirectory(xml);
+            Directory.Delete(temp);
+            ok &= Blocked("Diretório TEMPOR") && !Directory.Exists(temp);
+            Directory.CreateDirectory(temp);
+            ok &= validator.Revalidate(config).Ready && !File.Exists(debug);
+            if (!ok) throw new InvalidOperationException("Falha nas mudanças externas isoladas.");
+            Console.WriteLine("TC-02/03/04/07/11/15: DEBUG vazio, remoção externa e recuperação nativos OK.");
         }
     }
 

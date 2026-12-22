@@ -58,7 +58,7 @@ O registro definitivo de encerramento e as evidências da etapa 002-A estão doc
 | 002-E a 002-H | Respeitar a sequência de leitura segura, edição, revisão e gravação. Comprovar vínculo com a sessão, completude, preservação do original e proteção contra concorrência antes das operações dependentes. Exigir backup, verificação da gravação e confirmação de posse antes de liberar o controle. |
 | 002-I | Concentrar a homologação humana independente do produto final no padrão CCP. Reconciliar por ID todas as verificações diferidas e exigir aceite antes da conclusão. |
 
-A implementação original da 002-B segue a [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e a [matriz de testes](TESTES_002_B.md).
+A implementação original da 002-B segue a [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e a [matriz de testes](TESTES_002_B.md). Ver a [R02 em homologação](TESTES_002_B_R02.md) e o [ciclo autorizado](CHECKPOINTS.md#ciclo-funcional-ckp-002--002-b-a-002-i).
 
 O CKP-002 permanece EM ANDAMENTO.
 

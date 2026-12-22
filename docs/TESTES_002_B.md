@@ -2,7 +2,9 @@
 
 [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) · [Checkpoint](CHECKPOINTS.md) · [Publicação](PORTABILIDADE.md)
 
-**Implementada, em revisão e aguardando homologação independente.** Baseline `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c`. Decisões DT-01 a DT-09 aprovadas pelo responsável técnico. Sem operação fiscal real.
+**Em homologação — [matriz e roteiro R02](TESTES_002_B_R02.md).** Os resultados de 21/12 abaixo permanecem históricos; ver também [homologação R01](#homologação-r01).
+
+**Registro original: implementada, em revisão e aguardando homologação independente.** Baseline `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c`. Decisões DT-01 a DT-09 aprovadas pelo responsável técnico. Sem operação fiscal real.
 
 ## Execução local de 21/12/2026
 
@@ -233,7 +235,7 @@ Codex · SDK 10.0.405 · `dotnet build CCP.EditorNFe.slnx -c Release` (0 erros, 
 - O executável publicado não foi executado nos caminhos reais da estação. O executor WPF usa o código da aplicação com consultas sintéticas. Não se conclui portabilidade pela compilação, pelo EXE único ou pelos ensaios históricos.
 - A pasta de trabalho comum não constitui homologação da aplicação em rede. Não se testaram comunicação com ACBr, sessão real, backup ou XML fiscal.
 
-## Homologação independente — não preenchida
+## Homologação independente — formulário histórico da implementação inicial
 
 Usar máquina independente com ISO corporativa CCP, Windows 10 Enterprise LTSC 2021 21H2 x64 (build histórica 19044.7943; registrar a efetiva), usuário comum, offline e sem runtime prévio. Conferir a cópia pelo SHA-256, o inventário da imagem e os arquivos auxiliares. Não remover runtimes da estação nem alterar ACLs para testes. Preparar somente massas sintéticas em laboratório, sem instalações de clientes. Verificar abertura bloqueada sem lojas e fluxo completo em ambiente sintético válido. Conferir as cinco abas, sete estados, ícone e fechamento pelo X. Repetir os roteiros aplicáveis de 001-F, 001-G e 002-A adaptando o pré-requisito de ambiente. Registrar código de saída, extração das DLLs e remoção manual sem apagar caches compartilhados.
 
@@ -250,3 +252,20 @@ Ambiente efetivo: ______ · Inventário de runtimes: ______ · Rede: ______ · H
 | TF-10 | PENDENTE | — | — | — | — |
 
 Adicionar linhas por ID para repetições, inclusive confirmação humana de TD-07, TF-01, TF-02, TF-05 e TF-09. Não substituir as evidências locais. Parecer independente: ______ · Revisão técnica: ______
+
+## Homologação R01
+
+**21–22/12/2026 — rodada encerrada com pendências.** Síntese do checkpoint fornecido pelo responsável, não auditoria independente da estação. Evidências vinculadas ao EXE de 140.624.932 bytes da [publicação original](PORTABILIDADE.md). A correção de TE-12 em 3b8507c não gerou outro EXE. Não recalcular os totais de 21/12 a partir dos checklists humanos.
+
+| Bloco | Evidência informada e limite |
+| --- | --- |
+| HI-01 | Tamanho e SHA-256 conferidos. |
+| HI-02 | Parcial: estação de desenvolvimento x64, identificação divergente do Windows; não comprova a ISO CCP. |
+| HI-03 | Offline e comunicação adiados. |
+| HI-04 | Parcial. Quatro lojas encontradas. HI-04.2/.3 sem identificação automática (.3: 8/10). ARQ constatada como Junction local da TROCA-ARQ: HI-04-OC01. Seleção manual 10/10; troca e personalização 24/24; restauração 8/8; revalidação 10/10; caminho ausente e recuperação 10/10 cada, sem inspeção separada de criação. DEBUG preexistente, permissões e mudanças externas ficaram pendentes na verificação humana. |
+| HI-05 | 87/87 funcionais e visuais: Cancelar, X, início, bloqueio, estados, abas, retorno e ícones. |
+| HI-06 | Com ressalvas: descarte e nova seleção 14/14 e 12/12. Em ciclo controlado, INI íntegro e controle ausente nas consultas. Sem prova retroativa, de gravações transitórias ou do Registro. |
+| HI-07 | Parcial: 5/10 históricos aprovados, 1 parcial e 4 pendentes ou adiados na consolidação inicial; TF-10 não encerrado. |
+| HI-08 | 19/19 no escopo: cópia 4/4, execução 10/10 e remoção 5/5. Evento posterior à conferência sem execução registrada em 21/12. Sem comprovação em outra máquina. |
+
+A recusa da Junction era coerente com a DT-03 original, mas impedia identificar a loja no cenário informado. O responsável aprovou a exceção restrita e as [seis decisões R02](ARCHITECTURE.md). A [matriz R02](TESTES_002_B_R02.md) mantém o roteiro oficial e separa os resultados técnicos da futura homologação. Não publicar INI, destinos identificáveis, dados de clientes ou logs brutos.

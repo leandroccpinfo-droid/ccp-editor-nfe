@@ -256,6 +256,12 @@ O registro anterior descreve o encerramento de 002-A. Depois desse marco, o resp
 - [Matriz da etapa](TESTES_002_B.md): 63 casos principais automatizados e 20 complementares aprovados na execução final. Mais duas verificações de publicação aprovadas; sete casos principais pendentes. O registro não substitui a revisão humana.
 - [Publicação local](PORTABILIDADE.md) sem release. Aguardar revisão técnica, homologação independente e autorização específica para integração e encerramento. 002-C a 002-I não iniciadas.
 
+### 22/12/2026 — 002-B em homologação: R01 e R02
+
+- [R01](TESTES_002_B.md#homologação-r01): ocorrência HI-04-OC01 na identificação via Junction da TROCA-ARQ; seleção manual funcional. O responsável aprovou a exceção restrita e as seis decisões da R02.
+- [R02 local](TESTES_002_B_R02.md): correção no adaptador e leitor inicial; 103/103 verificações automatizadas no escopo declarado, incluindo J01–J20. [Publicação independente da R01](PORTABILIDADE.md#publicação-r02) a partir de HEAD 3b8507c com alterações locais ainda não commitadas.
+- Pendente: revisão técnica da entrega, validação TROCA-ARQ e HR02 em laboratório independente CCP, auditorias e fechamento dos critérios aplicáveis. A Issue #11 está aberta e o PR #12 segue Draft. Não houve integração, release ou início de 002-C.
+
 ## Preparação da governança em 22/12/2026
 
 **Estado na preparação inicial** — preparação documental local para revisão. Naquele marco, o protocolo dependia de aprovação humana e integração à `main`. O registro de 18/12 acima conserva a decisão tomada naquela data.
@@ -379,3 +385,7 @@ Manter o relatório original de 72 casos, 56 critérios e os complementares, inc
 - Conciliar o histórico da 002-B com a REV02 em README, CHECKPOINTS, PORTABILIDADE e ROADMAP. Recuperar seletivamente o delta R02 sem os rascunhos de governança. Validar inventários, revisar fontes e testar em ambiente sintético.
 - Autorizados commits, push normal das branches do ciclo, Issues, PRs Draft, candidatos locais exclusivos e merges internos delimitados na proposta após revisão e comprovação técnica. Sem merge na main, fechamento definitivo, release, clientes, elevação, instalação, alteração de ACL ou rede.
 - A 002-C exige pré-requisitos técnicos e laboratório identificado. A prova real do ACBr é obrigatória para 002-D a 002-H. Manter homologação independente final na 002-I. Nenhuma autorização para presumir resultados.
+
+### Recuperação da R02
+
+Carga inicial `306411294ae5e81f31a3c7551ac4c10755789c80`. A recuperação seletiva reproduziu os manifestos dos 17 arquivos de fontes e sete arquivos de testes da [publicação R02](PORTABILIDADE.md#publicação-r02) após preservar os finais de linha originais em dez arquivos. O SDK 10.0.405 restaurou a solução. Build Release sem avisos ou erros. O executor integral passou nos mesmos 103 IDs em 22/12/2026. Sem execução do ACBr, aceite independente ou alteração dos resultados históricos. Próximo passo do ciclo autorizado, aprofundar os testes dos controles impeditivos e a auditoria local.

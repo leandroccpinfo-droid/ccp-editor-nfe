@@ -13,6 +13,8 @@
 
 A 002-B lê somente para identificação inicial a chave Loja de [Empresa] em `C:\AFM-3000\ARQ\CCPinfo.ini`. Aceita um ou dois dígitos de 1 a 99. Identificação ausente, inválida, ambígua ou sem diretório exige escolha manual, sem presumir 01. Somente diretórios confirmados em `C:\ACBrMonitorPLUSNN` entram na lista; isso não comprova instalação ou execução de serviço.
 
+**Revisão R02 — HI-04-OC01:** para a identificação inicial, aceitar ARQ convencional ou uma única Junction local validada em `C:\AFM-3000\ARQ`. O INI continua fixo, somente leitura. Rejeitar qualquer outro redirecionamento na cadeia e exigir seleção manual quando a origem não puder ser confirmada. Não estender a exceção a XML, ACBr, TEMPOR ou DEBUG. Ver [segurança](SECURITY.md).
+
 A configuração é volátil. Cada troca de loja restaura o XML padrão, inclusive na volta. Inicialização, aplicação, revalidação manual e início ou repetição da simulação verificam o ambiente. Fora da inicialização, preservar a seleção e a pasta aplicada, sem reler o INI ou escolher outra loja. A seleção manual válida regulariza a identificação. Falhas e consultas obrigatórias inconclusivas impedem o avanço, não a abertura.
 
 **Limite da 002-B:** nenhuma das operações reais de controle, leitura, edição ou gravação do fluxo futuro abaixo foi autorizada nesta etapa.
