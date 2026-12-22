@@ -6,61 +6,116 @@ namespace CCP.EditorNFe;
 
 public partial class MainWindow : Window
 {
-    private readonly Dictionary<string, (string Control, string Folder)> paths = new();
+    private readonly EnvironmentValidator validator;
+    private Validation? current;
+    private FrameworkElement? screen;
+    private bool busy;
     private readonly Dictionary<string, string> drafts = new();
     private DemoSession session = new();
     private DemoSession.Product? currentProduct;
 
-    public MainWindow()
+    public MainWindow() : this(new WindowsOperationalEnvironment()) { }
+
+    internal MainWindow(IOperationalEnvironment environment)
     {
         InitializeComponent();
-        Store.ItemsSource = Enumerable.Range(1, 99).Select(n => n.ToString("00"));
-        Store.SelectedIndex = 0;
+        validator = new(environment);
+        ControlPreview.Text = OperationalPaths.Control;
         ShowScreen(Start, "Início da depuração");
+        Loaded += InitializeEnvironment;
+    }
+
+    private async void InitializeEnvironment(object sender, RoutedEventArgs e)
+    {
+        Loaded -= InitializeEnvironment;
+        await ValidateEnvironment(null);
     }
 
     private void ShowScreen(FrameworkElement page, string title)
     {
+        screen = page;
         foreach (UIElement child in Screens.Children)
             child.Visibility = child == page ? Visibility.Visible : Visibility.Collapsed;
         Heading.Text = title;
         PageScroll.ScrollToTop();
+        UpdateCommands();
     }
 
-    private void StoreChanged(object sender, SelectionChangedEventArgs e)
+    private void UpdateCommands()
     {
-        if (Store.SelectedItem is not string store) return;
-        StoreBadge.Text = $"Loja {store}";
-        var location = paths.GetValueOrDefault(store, (Control: @"C:\TEMPOR\DEBUG.txt", Folder: $@"C:\ACBrMonitorPLUS{store}\XML\"));
-        ControlPreview.Text = location.Control;
-        FolderPreview.Text = location.Folder;
+        bool available = screen == Start && !busy && current != null;
+        SettingsButton.IsEnabled = RefreshButton.IsEnabled = available;
+        StartButton.IsEnabled = available && current!.Ready;
+        RetryButton.IsEnabled = screen == ErrorPage && !busy;
+        ErrorHome.IsEnabled = !busy;
     }
 
-    private void Configure(object sender, RoutedEventArgs e)
+    private async Task<bool> ValidateEnvironment(OperationalConfiguration? configuration)
     {
-        ControlInput.Text = ControlPreview.Text;
-        FolderInput.Text = FolderPreview.Text;
-        ShowScreen(Settings, "Configurações");
+        busy = true;
+        UpdateCommands();
+        Summary.Text = "Verificando ambiente…";
+        try
+        {
+            current = await Task.Run(() => configuration == null ? validator.Start() : validator.Revalidate(configuration));
+            var selected = current.Configuration;
+            StorePreview.Text = selected.Store ?? "Não selecionada";
+            StoreBadge.Text = selected.Store == null ? "Sem loja" : $"Loja {selected.Store}";
+            FolderPreview.Text = selected.Xml;
+            Summary.Text = current.Summary;
+            DiagnosticText.Text = string.Join("\n\n", current.Details.Select(d => d.Display));
+            Warning.Text = string.Join("\n", current.Details
+                .Where(d => (d.Blocks && d.Resource is "Lojas" or "Loja e diretório ACBr" or "DEBUG.txt") ||
+                    (selected.Store == null && !d.Required && !d.Result.Passed && d.Resource.Contains("INI")))
+                .Select(d => $"{d.Resource}: {d.Result.Reason}"));
+            Details.IsExpanded = !current.Ready;
+            return current.Ready;
+        }
+        finally
+        {
+            busy = false;
+            UpdateCommands();
+        }
     }
 
-    private void ApplySettings(object sender, RoutedEventArgs e)
+    private async void Configure(object sender, RoutedEventArgs e)
     {
-        paths[(string)Store.SelectedItem] = (ControlInput.Text, FolderInput.Text);
-        ControlPreview.Text = ControlInput.Text;
-        FolderPreview.Text = FolderInput.Text;
-        Home(sender, e);
+        if (busy || screen != Start || current == null) return;
+        var settings = new SettingsWindow(this, current);
+        busy = true;
+        UpdateCommands();
+        bool applied;
+        try { applied = settings.ShowDialog() == true; }
+        finally { busy = false; UpdateCommands(); }
+        if (applied) await ValidateEnvironment(settings.Confirmed!);
     }
 
-    private void Home(object sender, RoutedEventArgs e) => ShowScreen(Start, "Início da depuração");
-
-    private void Begin(object sender, RoutedEventArgs e)
+    private async void RefreshEnvironment(object sender, RoutedEventArgs e)
     {
-        WaitingPath.Text = FolderPreview.Text;
+        if (!busy && screen == Start && current != null)
+            await ValidateEnvironment(current.Configuration);
+    }
+
+    private void Home(object sender, RoutedEventArgs e)
+    {
+        if (!busy) ShowScreen(Start, "Início da depuração");
+    }
+
+    private async void Begin(object sender, RoutedEventArgs e)
+    {
+        if (busy || current == null || (screen != Start && screen != ErrorPage)) return;
+        if (!await ValidateEnvironment(current.Configuration))
+        {
+            if (screen == ErrorPage) ErrorFeedback.Text = Summary.Text + " Volte ao início para conferir o diagnóstico.\n" + Warning.Text;
+            return;
+        }
+        WaitingPath.Text = current.Configuration.Xml;
         ShowScreen(Waiting, "Aguardando XML");
     }
 
     private void Fail(object sender, RoutedEventArgs e)
     {
+        ErrorFeedback.Text = "";
         ErrorPath.Text = FolderPreview.Text;
         ShowScreen(ErrorPage, "Erro na simulação");
     }

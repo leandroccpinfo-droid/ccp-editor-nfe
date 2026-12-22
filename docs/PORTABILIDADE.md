@@ -293,3 +293,18 @@ Uma única autorização pode incluir as repetições previstas de publicação 
 1. Preparar cópia identificada do candidato final e roteiro por ID, incluindo as verificações diferidas. Usar o [padrão CCP](ROADMAP.md) em laboratório independente já offline, como usuário comum. Registrar ISO, edição, versão, build, arquitetura e inventário que comprove ausência prévia do Desktop Runtime .NET 10. Não alterar a estação, rede ou ACLs para obter o resultado.
 2. Registrar regressão funcional e visual, abertura, código de saída, extração de DLLs, arquivos auxiliares e resíduos. Remover apenas a cópia de teste identificada no roteiro, preservando publicações e caches compartilhados. Distinguir extração do runtime, persistência de preferências e tentativas de comunicação. Documentar limites da auditoria.
 3. Comparar as evidências anteriores com a versão final, repetir por impacto, registrar o parecer humano e preservar o histórico de cada candidato. Um novo hash exige nova avaliação da cobertura. Não transferir o aceite humano entre publicações.
+
+---
+
+# Publicação local e portabilidade — 002-B
+
+**21/12/2026 — publicação de desenvolvimento; homologação independente pendente.**
+
+Saída exclusiva: `artifacts/002-B/win-x64/CCP.EditorNFe.exe` · 140.624.932 bytes · SHA-256 `5615C2B34A801905D9B610C7B0D4F46F776A6FA6C12D63374B76DD9002B2D472`.
+
+Windows 11 Pro 26H2 26300.10251 x64, SDK 10.0.405, usuário sem elevação. Restore bem-sucedido e build Release da solução com zero avisos e zero erros. Comandos e resultados por caso em [TESTES_002_B.md](TESTES_002_B.md). Publicação local às 16:04:14 pelo perfil WinX64 inalterado, com apenas o destino de saída explícito para preservar as publicações anteriores.
+
+- `dotnet publish src/CCP.EditorNFe/CCP.EditorNFe.csproj -c Release -p:PublishProfile=WinX64 -o artifacts/002-B/win-x64` terminou com sucesso, sem avisos ou erros reportados.
+- Distribuição: somente o EXE self-contained single-file, win-x64, sem trimming, com extração nativa habilitada. Nenhum PDB, DLL ou ICO ao lado. Não distribuir o executor de testes.
+- O SHA-256 da cópia em pasta temporária exclusiva coincidiu com a publicação. A cópia foi removida sem execução e a publicação foi preservada. ICO original conferido: `F780CD2102D86F55E3E3D18EAC651EBADB0B4380268B229A5FF1FBFDF803BA27`.
+- A automação WPF foi executada pelo projeto de testes, com ambiente sintético. O EXE distribuível não foi aberto na estação para evitar consultar caminhos operacionais reais. Extração, código de saída do EXE, funcionamento offline e sem runtime, conferência visual e remoção após uso ainda dependem do laboratório corporativo. Não extrapolar os resultados de 001-G ou 002-A.

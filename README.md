@@ -39,6 +39,12 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 
 **Situação em 22/12/2026.** A baseline `abc485a` registra o encerramento da 002-A. A 002-B consta como “em homologação” em branch separada ([Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11), [PR #12 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12)). O candidato R02 é local, ainda sem validação técnica integral ou homologação independente. Consulte as [pendências individuais](docs/CHECKPOINTS.md#pendências-da-r02). As etapas 002-C a 002-I continuam planejadas.
 
+**002-B — Configuração operacional: implementada, em revisão e aguardando homologação independente.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) · [Testes e pendências](docs/TESTES_002_B.md).
+
+Ao abrir, confira a loja identificada e o diagnóstico. Em **Configurações**, selecione uma das lojas encontradas, ajuste a pasta XML local se necessário e clique em **Aplicar**. Cancelar ou fechar a janela descarta a alteração. Trocar de loja restaura a pasta padrão. Nada é salvo para a próxima execução.
+
+**Revalidar ambiente** pesquisa as lojas e confere a seleção vigente sem reler o INI. Não remova um controle preexistente para contornar o bloqueio. Mesmo com o ambiente aprovado, o início e a repetição apenas simulam uma sessão com dados sintéticos. A aplicação não cria o controle nem monitora a pasta XML.
+
 ## Governança de desenvolvimento
 
 A preparação documental e a aprovação humana precedem a integração autorizada à `main`. O [protocolo](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) passa a vigorar nessa integração. O primeiro ciclo só começa com autorização expressa após a conferência da versão integrada. Ver [situação da revisão](docs/CHECKPOINTS.md#revisão-final-da-governança).

@@ -243,6 +243,19 @@ Nenhuma etapa posterior deverá ser iniciada automaticamente.
 
 O CKP-002 permanece EM ANDAMENTO.
 
+## 002-B — Configuração operacional de lojas, caminhos e validação do ambiente
+
+**21/12/2026 — IMPLEMENTADA, EM REVISÃO. Homologação independente pendente.**
+
+O registro anterior descreve o encerramento de 002-A. Depois desse marco, o responsável técnico aprovou a análise da Fase 1, as decisões [DT-01 a DT-09](ARCHITECTURE.md) e autorizou expressamente a Fase 2 da [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11).
+
+- Baseline de trabalho: `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c` (registro documental pós-002-A).
+- Branch: `feature/002-b-configuracao-operacional`.
+- Identificação, escolha em janela modal, caminho XML local e diagnóstico preliminar. Substituída a configuração do controle pelo caminho fixo compartilhado `C:\TEMPOR\DEBUG.txt`.
+- Execução sintética preservada: não há geração de controle, comunicação com ACBr nem manipulação de XML fiscal.
+- [Matriz da etapa](TESTES_002_B.md): 63 casos principais automatizados e 20 complementares aprovados na execução final. Mais duas verificações de publicação aprovadas; sete casos principais pendentes. O registro não substitui a revisão humana.
+- [Publicação local](PORTABILIDADE.md) sem release. Aguardar revisão técnica, homologação independente e autorização específica para integração e encerramento. 002-C a 002-I não iniciadas.
+
 ## Preparação da governança em 22/12/2026
 
 **Estado na preparação inicial** — preparação documental local para revisão. Naquele marco, o protocolo dependia de aprovação humana e integração à `main`. O registro de 18/12 acima conserva a decisão tomada naquela data.
@@ -357,3 +370,12 @@ As classes indicam o tratamento principal de cada pendência. Para casos mistos,
 Para iniciar a 002-C em ciclo futuro, exigir escopo autorizado, Issue e branch próprias, base validada e rastreável, revisão técnica, testes técnicos obrigatórios aprovados e comprovação das dependências do cenário. Incluir identificação e revalidação corretas, proteção do controle, segurança dos caminhos e isolamento do laboratório. Para a identificação automática via TROCA-ARQ, exigir também a confirmação de HI-04-OC01. Se o cenário não depender dessa via, documentar a independência e manter a ocorrência aberta. Não presumir essa independência.
 
 Manter o relatório original de 72 casos, 56 critérios e os complementares, inclusive J01 a J20. Reconciliar cada pendência com sua evidência e o candidato da entrega final. O aceite independente, a revisão técnica e a atualização documental definitiva permanecem condições de encerramento da Issue #11. A homologação técnica real do ACBr na 002-C continua obrigatória antes de implementar mecanismos dependentes.
+
+## Ciclo funcional CKP-002 — 002-B a 002-I
+
+**Autorização registrada em 22/12/2026 às 17:49:59 (São Paulo)**, horário da primeira conferência local após a confirmação expressa do responsável técnico. Proposta `PROPOSTA-CICLO-CKP-002-B-I-REV02.md`, SHA-256 `2E6F8A38FBA1B64A9B1AEEE0CED65610A1E8174FAEE8010F933E36A1033FD7F2`. Governança vigente em `328196c6fe925c48faa3cf8fe683526e6560b40e`. A autorização vale para a retomada deste ciclo, inclusive repetições previstas. Conferir o estado efetivo antes de escrever.
+
+- Integração interna `integration/ckp-002-continuo`, criada na baseline da governança. Continuação da #11 em `feature/002-b-continuacao-r02`, worktree própria. Carga inicial autorizada do SHA `3b8507c1fc13610c1379352e4a4e9a6b7c0ea105`. O PR #12 e a árvore original permanecem preservados.
+- Conciliar o histórico da 002-B com a REV02 em README, CHECKPOINTS, PORTABILIDADE e ROADMAP. Recuperar seletivamente o delta R02 sem os rascunhos de governança. Validar inventários, revisar fontes e testar em ambiente sintético.
+- Autorizados commits, push normal das branches do ciclo, Issues, PRs Draft, candidatos locais exclusivos e merges internos delimitados na proposta após revisão e comprovação técnica. Sem merge na main, fechamento definitivo, release, clientes, elevação, instalação, alteração de ACL ou rede.
+- A 002-C exige pré-requisitos técnicos e laboratório identificado. A prova real do ACBr é obrigatória para 002-D a 002-H. Manter homologação independente final na 002-I. Nenhuma autorização para presumir resultados.
