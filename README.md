@@ -37,13 +37,15 @@ O protótipo continua simulando depuração, edição de descrições e revisão
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-**Próxima etapa prevista: 002-B — Configuração operacional de loja, caminhos e parâmetros.**
+**Situação em 22/12/2026.** A baseline `abc485a` registra o encerramento da 002-A. A 002-B consta como “em homologação” em branch separada ([Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11), [PR #12 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12)). O candidato R02 é local, ainda sem validação técnica integral ou homologação independente. Consulte as [pendências individuais](docs/CHECKPOINTS.md#pendências-da-r02). As etapas 002-C a 002-I continuam planejadas.
 
-Estado: PLANEJADA — NÃO AUTORIZADA.
+## Governança de desenvolvimento
 
-As etapas 002-B a 002-I permanecem planejadas e dependem de autorização individual para implementação, definição de escopo, Issue própria e branch correspondente.
+A preparação documental e a aprovação humana precedem a integração autorizada à `main`. O [protocolo](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) passa a vigorar nessa integração. O primeiro ciclo só começa com autorização expressa após a conferência da versão integrada. Ver [situação da revisão](docs/CHECKPOINTS.md#revisão-final-da-governança).
 
-Nenhuma etapa posterior será iniciada automaticamente.
+Uma única autorização pode abranger as etapas e as repetições previstas de commit, push, criação e atualização de Issues e PRs Draft e publicação local de candidatos. Dentro dos limites aprovados, o agente prossegue sem renovar pedidos. Branches dependentes permitem trabalhar sem merge intermediário na `main`. Integrações internas precisam estar expressas no ciclo. Ações de maior risco, merge na `main`, encerramento definitivo e release oficial exigem decisão humana específica.
+
+Com testes técnicos obrigatórios e dependências comprovados, uma etapa autorizada pode avançar mesmo com verificações humanas diferidas. Preservar pendências por ID até a homologação independente final. O fluxo real do ACBr precisa ser comprovado na 002-C antes das implementações dependentes. Consulte os [estados e critérios de progressão](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica).
 
 ## Ambiente corporativo de homologação
 
@@ -75,6 +77,7 @@ Consultar o [registro de portabilidade](docs/PORTABILIDADE.md) para identificaç
 - [Segurança operacional](docs/SECURITY.md)
 - [Planejamento e homologação](docs/ROADMAP.md)
 - [Estado dos checkpoints](docs/CHECKPOINTS.md)
-- [Publicação e portabilidade](docs/PORTABILIDADE.md)
+- [Publicação e portabilidade](docs/PORTABILIDADE.md), com a [divergência da cópia 001-G](docs/PORTABILIDADE.md#divergência-de-integridade-observada-em-22122026)
+- [Protocolo de desenvolvimento autônomo](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md)
 
 Para contribuir, consulte as [instruções do projeto](AGENTS.md) e o [histórico de mudanças](CHANGELOG.md). Não inclua dados reais de clientes.
