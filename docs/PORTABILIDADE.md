@@ -1,5 +1,7 @@
 # Publicação local e portabilidade — 001-G
 
+> **Registro histórico.** Os comandos e o roteiro abaixo pertencem à 001-G. Preserve o destino ocupado. Para candidatos futuros, consulte o [procedimento para novas publicações](#novos-candidatos-locais).
+
 ## Gerar e conferir o pacote
 
 A partir da raiz, com o SDK 10.0.405 e o diretório de saída vazio:
@@ -33,7 +35,20 @@ O `winver` informado identificou **Windows 11 Pro 26H2, build 26300.10251**. O `
 
 A build coincide com a da máquina de desenvolvimento. A independência do ambiente e a ausência do runtime são declarações do responsável técnico, não verificadas remotamente. Não foi fornecido inventário, código numérico de saída nem medição de extração para o teste independente; os números da tabela acima pertencem apenas ao teste local.
 
+## Divergência de integridade observada em 22/12/2026
+
+Na recuperação, a conferência com `Get-FileHash -Algorithm SHA256` encontrou valores distintos para arquivos de mesmo tamanho.
+
+| Identificação | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 001-G homologada em 14/12/2026, conforme registro original | 139.789.348 | `0AE8412A14354500527D64A4777ED50D709DC950BA3FA758138E3849DB9BB87B` |
+| Cópia encontrada em `artifacts/publish/win-x64/CCP.EditorNFe.exe` na árvore de desenvolvimento em 22/12/2026 | 139.789.348 | `319753CB44625B2A0F49023C644BBC66742C48C625B5957F5A76674EB0F5BB7C` |
+
+**Causa indeterminada.** A cópia encontrada não corresponde ao hash homologado. Preservar o arquivo como encontrado, sem reconstruir, substituir, remover ou sobrescrever. Manter o hash original e o aceite histórico vinculados exclusivamente à publicação de 14/12. Não usar a cópia atual como evidência de execução daquela publicação.
+
 ## Roteiro para repetir o teste independente
+
+As instruções de rede e de registro no PR abaixo documentam o roteiro da época. Não concedem permissão para mudar a rede ou escrever no GitHub. Para novas rodadas, usar o padrão corporativo e o procedimento ao fim deste documento.
 
 1. Usar uma VM ou máquina de laboratório Windows x64 compatível com a [matriz oficial do .NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md), sem SDK nem runtime Desktop .NET 10 previamente instalados. Registrar edição, versão, build e arquitetura. Confirmar pelo inventário da imagem e, se houver host dotnet, por `dotnet --list-runtimes`; ausência do comando no PATH, sozinha, não é prova. Não desinstalar componentes da estação de trabalho.
 2. Copiar somente o EXE para uma pasta vazia e conferir tamanho e SHA-256. Usar uma VM já isolada da rede ou desconectar **somente a rede virtual de teste** antes da primeira execução. Não alterar a rede da estação nem usar ambiente de cliente.
@@ -251,4 +266,30 @@ Os critérios técnicos de aceitação da Issue #8 foram considerados atendidos 
 
 O encerramento formal da etapa 002-A não elimina as limitações das evidências registradas neste documento nem amplia o escopo de compatibilidade das publicações homologadas.
 
+**Diretriz histórica da 002-A**
+
 As publicações futuras deverão ser homologadas individualmente, conforme o padrão corporativo da CCP e os critérios estabelecidos em [ROADMAP.md](ROADMAP.md).
+
+O registro acima preserva a orientação da época. Nos ciclos regidos pelo novo protocolo, cada candidato intermediário terá verificação técnica própria. A homologação humana independente se concentra no produto final. Permanecem obrigatórias as provas necessárias antes de uma operação dependente.
+
+---
+
+# Novos candidatos locais
+
+A preparação documental e a aprovação humana antecedem a integração autorizada à `main`. Após a integração, exigir autorização efetiva do primeiro ciclo conforme o [protocolo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência). A preparação de 22/12/2026 não autoriza publicação.
+
+Uma única autorização pode incluir as repetições previstas de publicação local de candidatos, commit, push, criação e atualização de Issues e PRs Draft. Executar as rodadas cobertas sem renovar pedidos. Respeitar os destinos e limites de cada ação. Integrações internas exigem previsão expressa no ciclo. Ações de maior risco, merge na `main`, encerramento definitivo e release oficial exigem autorização humana específica.
+
+## Verificação técnica de cada candidato
+
+1. Conferir o escopo, o perfil WinX64, os testes e o build Release aplicáveis. Registrar data, ambiente, SDK, branch, SHA e alterações locais. Se houver código sem commit, identificar também o diff, os arquivos novos e os hashes das fontes efetivamente usadas.
+2. Escolher uma pasta nova e exclusiva por etapa e rodada. Conferir o destino antes de publicar. Informá-lo explicitamente com `-o` no comando `dotnet publish` do projeto da aplicação com `-c Release -p:PublishProfile=WinX64`. Se já existir, preservar a pasta e escolher outro destino autorizado. Não reutilizar o destino padrão ocupado da 001-G.
+3. Registrar comando, saída, inventário, tamanho em bytes e SHA-256. Confirmar EXE único, autocontido, win-x64, sem instalador. Conferir novamente o hash na cópia de teste. Em caso de divergência, preservar a publicação e a cópia, suspender o uso da cópia e registrar a ocorrência.
+4. Registrar por ID o comportamento comprovado, o método e os limites da cobertura. Admitir [evidência técnica equivalente](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#tratamento-de-verificações-humanas) quando o critério permitir. Manter pendentes os aspectos humanos diferidos. Impedir uso dependente enquanto faltar prova técnica obrigatória.
+5. Vincular cada resultado ao candidato e ao ambiente testados. Registrar o relatório no GitHub somente se essa ação estiver coberta pelo ciclo. Não versionar ou anexar executáveis. A publicação local não autoriza distribuição a clientes, encerramento de Issue ou release oficial.
+
+## Homologação independente final
+
+1. Preparar cópia identificada do candidato final e roteiro por ID, incluindo as verificações diferidas. Usar o [padrão CCP](ROADMAP.md) em laboratório independente já offline, como usuário comum. Registrar ISO, edição, versão, build, arquitetura e inventário que comprove ausência prévia do Desktop Runtime .NET 10. Não alterar a estação, rede ou ACLs para obter o resultado.
+2. Registrar regressão funcional e visual, abertura, código de saída, extração de DLLs, arquivos auxiliares e resíduos. Remover apenas a cópia de teste identificada no roteiro, preservando publicações e caches compartilhados. Distinguir extração do runtime, persistência de preferências e tentativas de comunicação. Documentar limites da auditoria.
+3. Comparar as evidências anteriores com a versão final, repetir por impacto, registrar o parecer humano e preservar o histórico de cada candidato. Um novo hash exige nova avaliação da cobertura. Não transferir o aceite humano entre publicações.

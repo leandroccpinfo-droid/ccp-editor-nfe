@@ -58,8 +58,9 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
+| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM HOMOLOGAÇÃO (registro da R02 na branch separada) |
 
-As demais etapas serão autorizadas individualmente, conforme o planejamento e os resultados das validações anteriores.
+Até a aprovação e integração do [protocolo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) à `main`, manter as regras integradas e a autorização específica vigente. O primeiro ciclo ainda exigirá autorização expressa. Aplicar os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica) somente nos ciclos autorizados. Preservar os estados históricos abaixo.
 
 ## 002-A — Incorporação do ícone oficial da CCP
 
@@ -230,7 +231,7 @@ O registro documental pós-merge não modifica a baseline histórica de integra�
 
 Nenhum release público foi criado ou autorizado.
 
-### Próximo passo
+### Próximo passo registrado no encerramento da 002-A em 18/12/2026
 
 **Etapa 002-B — Configuração operacional de loja, caminhos e parâmetros.**
 
@@ -241,3 +242,109 @@ A implementação da etapa 002-B depende de autorização específica do respons
 Nenhuma etapa posterior deverá ser iniciada automaticamente.
 
 O CKP-002 permanece EM ANDAMENTO.
+
+## Preparação da governança em 22/12/2026
+
+**Estado da proposta** — preparação documental local para revisão. O protocolo depende de aprovação humana e integração à `main`. O registro de 18/12 acima conserva a decisão tomada naquela data.
+
+- **Autorização** — worktree isolada, branch `docs/governanca-autonoma`, baseline `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c`. Escopo restrito a AGENTS, README, ROADMAP, CHECKPOINTS, PORTABILIDADE e PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.
+- **Limites** — sem commit, push, escrita em Issues ou PRs, merge, release, nova publicação, alteração funcional da R02 ou início de 002-C. Entregar o diff e aguardar decisão humana sobre a integração.
+- **Verificação documental** — conferidos os seis arquivos da proposta, a consistência das regras, as referências internas e as âncoras. `git diff --check` passou nos cinco arquivos rastreados. O protocolo é novo e deve acompanhar o diff de revisão. Não houve build, teste funcional ou homologação nesta preparação.
+- **Ocorrência histórica** — [divergência da cópia 001-G](PORTABILIDADE.md#divergência-de-integridade-observada-em-22122026). Preservar arquivo e evidências originais.
+
+### Ponto de retomada da 002-B
+
+A [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) está aberta e o [PR #12](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12) permanece Draft. A branch `feature/002-b-configuracao-operacional` está em `3b8507c1fc13610c1379352e4a4e9a6b7c0ea105`. A R02 inclui alterações locais sem commit e não está contida nesse SHA. Os textos sobre controle configurável em REQUIREMENTS e UI_UX refletem a baseline anterior à 002-B. Na [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11), o controle passou a ser fixo e compartilhado. Essa mudança funcional pertence à 002-B. Ao retomar, consultar as decisões e os testes na árvore da etapa.
+
+O relatório local `docs/TESTES_002_B_R02.md` na árvore da 002-B registra 103 verificações automatizadas sem falhas, 65/72 casos principais aprovados localmente e 48/56 critérios com evidência local. O candidato `artifacts/002-B/R02/win-x64/CCP.EditorNFe.exe` tem 140.633.124 bytes e SHA-256 `AB479F71F6A74FE1BC73E2F856515252E77846A4C6B6BE8FFC58DD64C82D973D`. Esses resultados pertencem à execução anterior.
+
+Continuam pendentes a revisão técnica do diff, HI-04-OC01 em TROCA-ARQ, HR02-01 a HR02-15 em laboratório independente CCP, auditorias de comunicação, persistência e resíduos, TE-11, TF-03, TF-04, TF-06 a TF-08 e TF-10. Não transferir aprovações da R01. Antes de retomar, confirmar autorização, rever `git status --short --branch` nas duas árvores e conciliar as propostas locais de governança sem sobrescrever a R02.
+
+## Revisão final da governança
+
+**Preparação documental em 22/12/2026.** O primeiro diff de 34.374 bytes, SHA-256 `D7EFD6689A2EDBC8C49CA8A40E7CA0CAD8F7B47585AC0033B737E6C31441F3A1`, recebeu parecer favorável condicionado aos ajustes GOV-01 a GOV-04. Preservar esse arquivo e entregar nova revisão separada. A aprovação consolidada, a integração à `main` e a autorização efetiva do primeiro ciclo continuam pendentes. Permanecem os limites desta preparação. A 002-C não foi iniciada.
+
+| Apontamento | Onde conferir a revisão |
+| --- | --- |
+| GOV-01 | [Estados e progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica), [pendências da R02](#pendências-da-r02) e [homologação independente final](PORTABILIDADE.md#homologação-independente-final). |
+| GOV-02 | [Autorização do ciclo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#1-autorização-do-ciclo), com limites e repetições previstas. |
+| GOV-03 | [Branches dependentes](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#branches-dependentes) e alternativa de integração interna autorizada. |
+| GOV-04 | [Vigência](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) e evidência exigida em cada marco. |
+
+### Registro dos próximos ciclos
+
+- Vincular a autorização única às etapas, operações e repetições permitidas de commit, push, criação e atualização de Issues e PRs Draft e publicação local de candidatos. Não renovar pedidos dentro dos limites registrados. Identificar separadamente integrações internas autorizadas. Manter decisões específicas para ações de maior risco, merge na `main`, encerramento definitivo e release oficial.
+- Registrar por etapa a estratégia Git, a Issue, a branch, a baseline, os commits, o SHA validado, a base e o destino do PR, a integração interna se houver, o estado técnico, os comandos e evidências, os hashes dos candidatos e as pendências levadas à sucessora e à homologação final.
+- Conferir a validade das evidências sempre que mudar a base. Não usar o HEAD da 002-B sozinho como origem da sucessora enquanto o diff local necessário à R02 não estiver identificado em commit validado.
+
+## Pendências da R02
+
+**Classificação proposta para o próximo ciclo.** O registro de origem permanece “em homologação”. Pela nova escala, a 002-B está **em desenvolvimento**, com **progressão para a 002-C bloqueada** até comprovar os pré-requisitos abaixo e obter autorização. Não há declaração de validação técnica integral, homologação ou conclusão. Nenhum teste funcional foi executado nesta revisão. Os totais originais permanecem inalterados.
+
+| Classe | Tratamento |
+| --- | --- |
+| Técnica | O Codex pode executar a verificação no ambiente autorizado, produzindo evidência por ID. Uma lacuna em teste técnico obrigatório impede a validação técnica. |
+| Diferível | A parcela humana pode aguardar o aceite independente na 002-I se não sustentar uma dependência anterior. Continua pendente. |
+| Impeditiva | Comprovar antes da operação dependente. A coluna de condição delimita o uso que fica bloqueado. O Codex pode produzir a prova técnica quando autorizado. |
+
+As classes indicam o tratamento principal de cada pendência. Para casos mistos, separar a prova técnica da confirmação humana. Usar a [regra de equivalência e diferimento](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#tratamento-de-verificações-humanas). Todas as linhas abaixo permanecem pendentes no alcance indicado. O responsável técnico recebe as parcelas diferidas na homologação independente final. A classificação técnica pressupõe acesso autorizado ao ambiente necessário. Uma auditoria indisponível continua pendente. Não substituir uma exigência expressa de independência por teste local.
+
+### Revisão, ocorrência e auditorias
+
+| Pendência | Classe | Condição e evidência necessária |
+| --- | --- | --- |
+| Revisão do diff R02 | Impeditiva | Antes da 002-C, revisar fontes, testes, política da Junction, revalidação, bloqueios e procedência. Vincular resultados ao commit que a sucessora usará. Corrigir falhas e repetir os testes afetados. |
+| HI-04-OC01 | Impeditiva | Para depender da identificação automática em TROCA-ARQ, comprovar HR02-03 e HR02-04 no cenário correspondente. J02 local não encerra a ocorrência. Não usar seleção manual como prova da correção. |
+| Comunicação | Técnica | Verificar o processo e filhos por meios autorizados, com cobertura de tentativas gerenciadas e nativas. Registrar lacunas de TE-11 e CS-11. Bloquear uso que dependa de isolamento não comprovado. |
+| Persistência | Técnica | Atribuir escritas de preferências ao processo, verificar arquivos, Registro e reinício. Preservar o alcance de TE-10 e CS-10. Bloquear se houver persistência indevida ou risco não controlado. |
+| Resíduos | Técnica | Comparar inventários e operações atribuíveis ao processo, distinguindo extração, cache e dados operacionais. Vincular a HR02-15. Impedir avanço se houver exposição ou perda de dados. |
+| Negativas por ACL instalada ou meios elevados | Técnica | Respeitar os limites dos ensaios anteriores. Meios que dependem de privilégios, instalação, ACL ou rede continuam bloqueados sem autorização específica. Não equiparar simulação a uma negativa real em diretório. |
+
+### Roteiro independente
+
+| ID | Classe | Condição e evidência necessária |
+| --- | --- | --- |
+| HR02-01 | Técnica | Conferir EXE único, tamanho e SHA-256 de cada cópia antes de usá-la. Divergência bloqueia a cópia. |
+| HR02-02 | Diferível | Confirmar ISO CCP, edição, build, x64, inventário de runtime, usuário comum e condição offline na homologação final. Registrar o ambiente efetivo de cada ensaio técnico desde já. |
+| HR02-03 | Impeditiva | Para o fluxo com identificação automática em TROCA-ARQ, demonstrar a leitura inicial do INI sintético conhecido pelo EXE via Junction local validada. |
+| HR02-04 | Impeditiva | Antes de usar o contexto da loja na 002-C, comprovar loja, pasta XML e diagnóstico corretos. Vincular à origem de identificação testada. |
+| HR02-05 | Técnica | Testar identificação ausente ou inválida, ausência de seleção presumida, escolha manual e bloqueio sem lojas. |
+| HR02-06 | Técnica | Automatizar personalização, troca, retorno e restauração do XML padrão. |
+| HR02-07 | Impeditiva | Antes de confiar na revalidação, demonstrar bloqueio, preservação da loja e do XML e recuperação após regularização, sem releitura do INI. |
+| HR02-08 | Impeditiva | Antes de usar o controle compartilhado, demonstrar bloqueio por DEBUG preexistente e preservação de conteúdo e proprietário. |
+| HR02-09 | Impeditiva | Antes de usar a pasta XML, demonstrar recusa de Junction operacional. A exceção limita-se ao INI inicial. |
+| HR02-10 | Técnica | Verificar Aplicar, Cancelar, fechamento pelo X e controle não editável. Registrar a forma de acionamento de TD-07. |
+| HR02-11 | Técnica | Percorrer sete estados e cinco abas, erro, repetição e retorno. Comprovar bloqueio por mouse e teclado na sessão. Conservar TF-01 e TF-02. |
+| HR02-12 | Técnica | Demonstrar edição e revisão sintéticas, diferenças e original preservado. Relacionar a TF-10. |
+| HR02-13 | Diferível | Inspeção visual do Explorer, janela, barra, Alt+Tab, modal e redimensionamento no candidato final. |
+| HR02-14 | Técnica | Fechar e reabrir em novo processo, comprovar nova identificação sem preferência recuperada e correlacionar com a auditoria de persistência. |
+| HR02-15 | Técnica | Medir extração, resíduos, saída normal, código e remoção da cópia identificada. A interrupção controlada anterior não comprova saída normal. |
+
+### Casos principais e critérios de aceite
+
+| Caso | Classe | Parcela pendente |
+| --- | --- | --- |
+| TE-11 | Técnica | Auditar tentativas de comunicação e execução offline separadamente. Manter confirmação independente final. |
+| TF-03 | Diferível | Inspeção visual de HR02-13. |
+| TF-04 | Diferível | Execução independente do EXE como usuário comum. |
+| TF-06 | Diferível | Execução no Windows x64 da ISO CCP. |
+| TF-07 | Diferível | Funcionamento offline independente. Não comprova sozinho TE-11. |
+| TF-08 | Diferível | Execução independente sem Desktop Runtime .NET 10 previamente instalado. |
+| TF-10 | Técnica | Completar regressão por impacto dos roteiros de 001-F, 001-G, 002-A e 002-B, incluindo TF-05 e TF-09. Manter parcelas visuais e independentes pendentes para o final. |
+
+| Critério | Classe | Condição de aceite |
+| --- | --- | --- |
+| CS-09 | Diferível | TE-09 local e confirmação independente de TF-04. |
+| CS-11 | Técnica | TE-11 com cobertura demonstrada. S07, S08, S14, J13 e J14 são complementares. |
+| CR-03 | Diferível | Avaliação visual de TF-03 e parcela humana de TF-10, preservando W01. |
+| CR-04 | Diferível | TF-04 e evidência de TE-09. |
+| CR-06 | Diferível | TF-06 no ambiente independente registrado. |
+| CR-07 | Diferível | TF-07 independente e evidência técnica de TE-11. |
+| CR-08 | Diferível | TF-05 e TF-08 na publicação identificada. |
+| CR-10 | Técnica | Cobertura técnica de TF-10, S12 e W01. Conservar a parcela humana final até sua execução. |
+
+### Decisão de progressão
+
+Para iniciar a 002-C em ciclo futuro, exigir escopo autorizado, Issue e branch próprias, base validada e rastreável, revisão técnica, testes técnicos obrigatórios aprovados e comprovação das dependências do cenário. Incluir identificação e revalidação corretas, proteção do controle, segurança dos caminhos e isolamento do laboratório. Para a identificação automática via TROCA-ARQ, exigir também a confirmação de HI-04-OC01. Se o cenário não depender dessa via, documentar a independência e manter a ocorrência aberta. Não presumir essa independência.
+
+Manter o relatório original de 72 casos, 56 critérios e os complementares, inclusive J01 a J20. Reconciliar cada pendência com sua evidência e o candidato da entrega final. O aceite independente, a revisão técnica e a atualização documental definitiva permanecem condições de encerramento da Issue #11. A homologação técnica real do ACBr na 002-C continua obrigatória antes de implementar mecanismos dependentes.

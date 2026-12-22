@@ -16,7 +16,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 | Etapa | Entrega pretendida | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
-| 002-B | Configuração operacional de loja, caminhos e parâmetros | PLANEJADA |
+| 002-B | Configuração operacional de loja, caminhos e parâmetros | EM HOMOLOGAÇÃO (registro da R02 na branch separada) |
 | 002-C | Homologação técnica do fluxo de depuração do ACBr | PLANEJADA |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
 | 002-E | Leitura segura do XML e preservação do original | PLANEJADA |
@@ -27,15 +27,16 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 
 ### Regras de execução do CKP-002
 
-- Cada etapa deverá possuir escopo autorizado e Issue própria.
-- A implementação deverá ocorrer em branch específica, preservando a main.
-- Nenhuma etapa posterior poderá ser iniciada automaticamente.
+- Cada etapa exige escopo autorizado e Issue própria antes da implementação. Sem autorização para criar uma Issue ausente, limitar o trabalho à preparação documental permitida.
+- Seguir a [regra de vigência](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência). A preparação e a aprovação humana precedem a integração autorizada à `main`. Após integrá-lo, confirmar a autorização efetiva do primeiro ciclo.
+- Trabalhar em branch por etapa, a partir da predecessora validada ou de uma branch de integração exclusiva do ciclo. [Integrações internas](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#branches-dependentes) exigem autorização expressa do ciclo. Não exigir merge intermediário na `main`.
+- Aplicar os [estados de progressão](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica). Avançar para a etapa autorizada quando a revisão, os testes técnicos obrigatórios e as dependências estiverem comprovados. Registrar provas equivalentes e diferir verificações humanas não impeditivas, mantendo-as pendentes até a homologação final.
 - A homologação técnica do ACBr deverá comprovar as premissas operacionais antes da implementação definitiva dos mecanismos de sessão, leitura e gravação.
 - O planejamento poderá ser refinado conforme as evidências obtidas durante a homologação, mediante aprovação do responsável técnico.
 - Os requisitos de segurança, preservação do XML original e revisão das alterações permanecem obrigatórios.
 - Não utilizar dados reais de clientes em testes públicos.
-- Não publicar executáveis ou criar releases sem autorização específica.
-- Todo Pull Request deverá passar por revisão técnica e aprovação humana antes do merge.
+- Uma autorização única pode cobrir as repetições previstas de commit, push, criação e atualização de Issues e PRs Draft e publicação local de candidatos. Respeitar os destinos e limites sem repetir pedidos já atendidos. Preservar artefatos anteriores. Não versionar executáveis.
+- Manter a revisão técnica. Exigir aprovação humana específica para ações de maior risco, merge na `main`, encerramento definitivo de Issue e release oficial. Nunca habilitar merge automático na `main`.
 
 A etapa 002-A foi concluída em 18/12/2026, com a integração do [Pull Request #9](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/9) à branch main e o encerramento da [Issue #8](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/8).
 
@@ -47,9 +48,15 @@ A validação técnica e a homologação independente foram aprovadas, com 10/10
 
 O registro definitivo de encerramento e as evidências da etapa 002-A estão documentados em [CHECKPOINTS.md](CHECKPOINTS.md) e [PORTABILIDADE.md](PORTABILIDADE.md).
 
-A próxima etapa prevista é a 002-B — Configuração operacional de loja, caminhos e parâmetros.
+### Dependências para avançar
 
-As etapas 002-B a 002-I constituem planejamento preliminar e não representam autorização de implementação. A etapa 002-B depende de autorização específica do responsável técnico, definição de escopo, Issue própria e branch correspondente.
+| Etapa | Condição a verificar |
+| --- | --- |
+| 002-B | Revisar o diff da R02, comprovar os controles necessários ao próximo cenário e registrar a cobertura por ID na [matriz de pendências](CHECKPOINTS.md#pendências-da-r02). Não encerrar a Issue #11 antes da homologação independente. |
+| 002-C | Exigir autorização e base tecnicamente validada da 002-B. Levar adiante apenas pendências sem impacto impeditivo. Comprovar em ambiente autorizado o fluxo real do ACBr descrito em [pendências e riscos](#pendências-e-riscos). |
+| 002-D | Comprovar o fluxo do ACBr na 002-C e definir posse, isolamento, concorrência e recuperação antes das operações de controle. |
+| 002-E a 002-H | Respeitar a sequência de leitura segura, edição, revisão e gravação. Comprovar vínculo com a sessão, completude, preservação do original e proteção contra concorrência antes das operações dependentes. Exigir backup, verificação da gravação e confirmação de posse antes de liberar o controle. |
+| 002-I | Concentrar a homologação humana independente do produto final no padrão CCP. Reconciliar por ID todas as verificações diferidas e exigir aceite antes da conclusão. |
 
 O CKP-002 permanece EM ANDAMENTO.
 
@@ -98,4 +105,4 @@ Consultar [PORTABILIDADE.md](PORTABILIDADE.md) para as evidências e os resultad
 - **Lojas e sessões:** verificar isolamento dos caminhos e vínculo entre controle, XML e sessão. O padrão do arquivo de controle não contém número de loja; não presumir que lojas na mesma máquina estejam isoladas. Definir evidência de posse e procedimento de recuperação.
 - **Integridade:** definir e testar critérios de completude, detecção de concorrência, preservação de conteúdo não editado, backup e substituição segura, inclusive sob falha de acesso ou interrupção.
 - **Regras fiscais:** delimitar validações estruturais e de consistência, identificação de documentos protegidos e dependências de chave, tributos e totais antes de produção.
-- **Portabilidade:** manter a conferência da matriz vigente do .NET 10 e realizar as homologações conforme o padrão corporativo da CCP. Registrar o ambiente efetivamente testado, as condições de permissão, a execução offline sem runtime previamente instalado, o comportamento dos arquivos auxiliares ou temporários e a remoção manual. A publicação 002-A possui homologação independente aprovada, com 10/10 testes concluídos. As publicações futuras deverão ser validadas individualmente. Não generalizar os resultados para versões, builds ou configurações do Windows que não tenham sido efetivamente testadas.
+- **Portabilidade.** Manter a conferência da matriz vigente do .NET 10 e realizar as homologações conforme o padrão corporativo da CCP. Registrar o ambiente efetivamente testado, as condições de permissão, a execução offline sem runtime previamente instalado, o comportamento dos arquivos auxiliares ou temporários e a remoção manual. A publicação 002-A possui homologação independente aprovada, com 10/10 testes concluídos. Cada candidato requer evidência técnica própria. Concentrar o aceite humano independente na publicação final. Não generalizar resultados para versões, builds ou configurações que não tenham sido efetivamente testadas.
