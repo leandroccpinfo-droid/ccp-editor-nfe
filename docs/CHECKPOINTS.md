@@ -59,6 +59,7 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
 | 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação na estação](#validação-na-estação-atual) |
+| 002-C | Homologação técnica do fluxo de depuração do ACBr | BLOQUEADA · [avaliação inicial](#avaliação-inicial-da-002-c) |
 
 Desde a integração do [protocolo REV02](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) e a autorização do ciclo em 22/12/2026, aplicam-se os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica). Os registros anteriores preservam a classificação de cada época.
 
@@ -408,3 +409,17 @@ Carga inicial `306411294ae5e81f31a3c7551ac4c10755789c80`. A recuperação seleti
 **002-B tecnicamente validada no alcance consultivo em 23/12 e aguardando homologação final.** [Matriz dos 30 IDs e seis verificações de revisão, ocorrência e auditoria](VALIDACAO_002_B_ESTACAO.md). Partida `a10a24196cd1de83d4b40e7d63a646de7e76db1c` na branch do PR #15. Mesmo R03 de `d9d971394de1f0de589696825d37381a117c6e94`. Seis aberturas do EXE e saídas 0, 114/114 verificações automatizadas. Delta documental em README, CHANGELOG, ROADMAP, CHECKPOINTS, PORTABILIDADE, TESTES_002_B_R03 e VALIDACAO_002_B_ESTACAO. Sem alteração da aplicação ou novo binário.
 
 O EXE leu o INI via Junction e rejeitou um valor de loja inválido. O contexto manual foi confirmado. Não depender da identificação automática positiva em TROCA-ARQ. A avaliação passiva da 002-C pode prosseguir após integração interna conferida, com Issue e branch próprias. Para ensaio real, faltam isolamento dos destinos, fluxo sintético seguro e comprovação dos cinco elos do ACBr. Preservar pendências de auditoria e homologação, principalmente HI-04-OC01, TE-11 e TF-10. Manter #11 aberta, PR #12 preservado e main intacta.
+
+### Integração interna da 002-B
+
+Em 23/12/2026 o [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15) foi integrado por merge commit em `integration/ckp-002-continuo`. Resultado `acb8333068875e2d0657f39cabd0a9a5a863357a`, primeiro pai `328196c6fe925c48faa3cf8fe683526e6560b40e` e segundo pai `8b8a30c55c80cf4fabd9113624f83e58f0f53173`. A ponta validada e o merge têm o mesmo conteúdo. Diff acumulado com 34 arquivos, 2.862 inserções e 52 remoções. Conferidos git ls-remote, git show, git diff --exit-code e git diff --check. Atualização local por fast-forward após confirmar a árvore limpa.
+
+Reexecutados restore, build Release sem erros ou avisos e executor integral no merge com os comandos da [R03](TESTES_002_B_R03.md#execução-reproduzível). Resultado de 114 IDs distintos, zero falhas e saída 0. As execuções do EXE referem-se ao R03 previamente identificado. A [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) permanece aberta. O [PR #17 consolidado](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/17) permanece Draft para main, sem autorização de merge.
+
+### Avaliação inicial da 002-C
+
+**23/12/2026 · Prova real bloqueada.** [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16), [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18) contra a integração, branch `feature/002-c-homologacao-acbr` criada na base validada `acb8333068875e2d0657f39cabd0a9a5a863357a` na mesma árvore funcional. [Avaliação C01 a C08](TESTES_002_C.md) em `fd2a5b5db29f5738fa32fb3046c0efbcc223dbe2`. Documentação complementar em README, CHANGELOG, CHECKPOINTS e ROADMAP. Sem alteração em src, tests ou publicação.
+
+Na mesma estação, consultas passivas por Get-Process, Get-Service, Get-Item, Get-ChildItem e leitura compartilhada de opções operacionais. C01 aprovado para inventário. C02 parcial. Encontrados canais relativos e destinos compartilhados. Um monitor estava ativo na rodada 002-B e nenhum foi observado nas novas consultas da 002-C. A mudança não foi provocada pelo ensaio. C03 sem garantia de isolamento, identificação de modo seguro do emissor e bloqueio de envio. C04 a C08 não executados. Nenhuma alteração fiscal, de configuração ou controle. Nenhum novo ensaio de código na alteração apenas documental.
+
+Próximo passo permitido, identificar o procedimento local do emissor para uma nota sintética sem transmissão e comprovar separação de canais, destinos e controle antes de qualquer acionamento. Se for preciso mudar a instalação ou houver risco de interferência, preservar o bloqueio. Não implementar 002-D a 002-H antes da prova de pausa, completude, releitura, retomada e confirmação no emissor. Mantida a autorização original com as diretrizes da estação, sem pedido de infraestrutura adicional.

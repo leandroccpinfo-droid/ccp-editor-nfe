@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 002-C — Avaliação inicial na estação (23/12/2026)
+
+- [Inventário passivo e condições para homologação](docs/TESTES_002_C.md). Há destinos compartilhados e o isolamento do emissor permanece sem comprovação. Nenhuma mudança funcional ou emissão.
+
 ### 002-B — Validação do candidato na estação (23/12/2026)
 
 - Seis execuções do R03 com saída normal, seleção manual, revalidação, bloqueios e edição simulada. [Cobertura e limitações](docs/VALIDACAO_002_B_ESTACAO.md). Identificação automática positiva e aceite final pendentes.

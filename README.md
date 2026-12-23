@@ -37,7 +37,9 @@ O protótipo continua simulando depuração, edição de descrições e revisão
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-**002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente. O próximo passo é a avaliação passiva da 002-C. Não acionar emissão.
+**002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15), integrado somente na branch interna. A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente.
+
+**002-C com prova real bloqueada.** A [avaliação passiva](docs/TESTES_002_C.md) identificou destinos compartilhados entre instalações. Antes de acionar o fluxo, é necessário comprovar isolamento de sessão e um procedimento de teste sem transmissão na estação. Não acionar emissão.
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 

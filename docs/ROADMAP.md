@@ -17,7 +17,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
 | 002-B | Configuração operacional de loja, caminhos e parâmetros | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação consultiva](VALIDACAO_002_B_ESTACAO.md) |
-| 002-C | Homologação técnica do fluxo de depuração do ACBr | PLANEJADA |
+| 002-C | Homologação técnica do fluxo de depuração do ACBr | BLOQUEADA · [inventário concluído e prova real pendente](TESTES_002_C.md) |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
 | 002-E | Leitura segura do XML e preservação do original | PLANEJADA |
 | 002-F | Editor funcional baseado no conteúdo real do XML | PLANEJADA |
