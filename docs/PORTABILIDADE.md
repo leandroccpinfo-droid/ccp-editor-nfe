@@ -357,3 +357,24 @@ Em uma raiz temporária local exclusiva, cópia e publicação tiveram o mesmo h
 | **Total (5)** | **8.215.912** |
 
 Somente o EXE na pasta da cópia. Hash novamente conferido antes da remoção. A cópia, a extração dedicada e a raiz foram removidas por comando, com ausência confirmada e publicação íntegra. Nenhum cache compartilhado foi removido. A extração do runtime não é persistência de loja ou XML. Registros e caches do Windows não foram auditados globalmente; a origem de eventuais resíduos exige atribuição por processo e operação. TF-09 local não encerra HR02-15, TE-11 ou TF-10.
+
+## Publicação R03
+
+**23/12/2026 · Candidato local de desenvolvimento.** Branch `feature/002-b-continuacao-r02`, commit `d9d971394de1f0de589696825d37381a117c6e94`, árvore e índice limpos ao publicar. Windows Professional 26H2 x64 26300.10251, SDK 10.0.405. [Execução e pendências](TESTES_002_B_R03.md). Destino novo na árvore de continuação. Não repetir o comando no mesmo destino.
+
+```powershell
+dotnet publish src/CCP.EditorNFe/CCP.EditorNFe.csproj -c Release -p:PublishProfile=WinX64 -o artifacts/002-B/R03/win-x64
+Get-ChildItem -Force artifacts/002-B/R03/win-x64
+Get-FileHash artifacts/002-B/R03/win-x64/CCP.EditorNFe.exe -Algorithm SHA256
+```
+
+Saída 0. Único arquivo `artifacts/002-B/R03/win-x64/CCP.EditorNFe.exe` com **140.633.124 bytes**, SHA-256 `016B97338EB757C07FFE4D92535856913F2A250AB0E4DD99248443DD6266C8E9`. Mesmo tamanho da R02 e hash distinto. Cópia exclusiva conferida por tamanho e hash, removida sem execução, ausência e hash da publicação reconferidos. Sem anexos binários.
+
+Manifestos pelo método da R02, calculados sobre os bytes locais.
+
+- 17 arquivos de fontes, `DB724157C77B8EC262BAB8D6F4DCADE7AE7C68953B41D8A91A7AF616E754C06F`.
+- 9 arquivos de testes, `076736A9EF20494A9BFDFFB225EB3EB65D2C2A71547A37D399FFE0ABF14C4074`.
+
+**Inspeção estática.** Cabeçalho PE AMD64. Perfil WinX64 autocontido preservado. Localizados no EXE os bytes de runtimeconfig com Microsoft.NETCore.App e Microsoft.WindowsDesktop.App 10.0.16, System.Private.CoreLib e as cinco bibliotecas nativas listadas na R02. O assembly da aplicação de 601.600 bytes coincide integralmente no deslocamento 10.260.480 e tem SHA-256 `33A49AC8EDB79FB7B7860CFFFCC8461E8DE256FF95FB5989BF8E4B6B04530454`. A consulta por PEReader encontrou o leitor InitialIni. Não encontrou tipos do executor ou referências diretas a System.Net, Registry ou Process no assembly da aplicação. Os imports nativos inspecionados dizem respeito a consultas de arquivo, volumes, token e permissões. A inspeção não cobre chamadas indiretas do framework.
+
+A busca pela sequência completa da DLL avulsa coreclr.dll não encontrou cópia literal. O prefixo de 10.258.944 bytes comparado a singlefilehost.exe difere em quatro bytes. A conferência de empacotamento não comprova a execução sem runtime prévio. Não se abriu o EXE nos caminhos operacionais da estação. Extração efetiva, abertura, operação offline, saída normal, resíduos e homologação independente da R03 estão pendentes.

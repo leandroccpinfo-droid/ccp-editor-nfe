@@ -1,5 +1,7 @@
 # 002-B — Registro de aceite, testes e homologação
 
+**Continuação em 23/12/2026.** Consultar a [matriz de execução R03](TESTES_002_B_R03.md) para os resultados mais recentes. As rodadas anteriores mantêm seus resultados originais.
+
 [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) · [Checkpoint](CHECKPOINTS.md) · [Publicação](PORTABILIDADE.md)
 
 **Em homologação — [matriz e roteiro R02](TESTES_002_B_R02.md).** Os resultados de 21/12 abaixo permanecem históricos; ver também [homologação R01](#homologação-r01).

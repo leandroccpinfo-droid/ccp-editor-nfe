@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 002-B — Validação local R03 (23/12/2026)
+
+- O executor reprova eventos de rede gerenciados na execução principal e na reabertura. Dois controles HTTP em memória confirmam a saída de erro.
+- Regressão WPF com Junction, INI, controle e diretórios sintéticos no Windows. [Relatório R03](docs/TESTES_002_B_R03.md) com 114/114 verificações locais, 65/72 casos e 48/56 critérios com evidência local. Fontes da aplicação preservadas. Sem homologação ou release.
+
 ### 002-B — R02 local em homologação (22/12/2026)
 
 - HI-04-OC01: identificação inicial pelo INI fixo com uma única Junction local validada em ARQ. Demais caminhos continuam estritos. Sem mudanças de interface ou de distribuição.

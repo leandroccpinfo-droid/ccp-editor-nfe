@@ -58,9 +58,9 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
-| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM HOMOLOGAÇÃO (registro da R02 na branch separada) |
+| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM DESENVOLVIMENTO · [retomada R03](#retomada-r03) |
 
-Até a aprovação e integração do [protocolo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) à `main`, manter as regras integradas e a autorização específica vigente. O primeiro ciclo ainda exigirá autorização expressa. Aplicar os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica) somente nos ciclos autorizados. Preservar os estados históricos abaixo.
+Desde a integração do [protocolo REV02](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) e a autorização do ciclo em 22/12/2026, aplicam-se os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica). Os registros anteriores preservam a classificação de cada época.
 
 ## 002-A — Incorporação do ícone oficial da CCP
 
@@ -307,6 +307,8 @@ Em 22/12/2026, após revisão técnica independente favorável, o responsável t
 
 ## Pendências da R02
 
+Esta matriz conserva a situação anterior à retomada. A [revisão R03](TESTES_002_B_R03.md) atualiza a cobertura e os impedimentos de cada grupo.
+
 **Classificação proposta para o próximo ciclo.** O registro de origem permanece “em homologação”. Pela nova escala, a 002-B está **em desenvolvimento**, com **progressão para a 002-C bloqueada** até comprovar os pré-requisitos abaixo e obter autorização. Não há declaração de validação técnica integral, homologação ou conclusão. Nenhum teste funcional foi executado nesta revisão. Os totais originais permanecem inalterados.
 
 | Classe | Tratamento |
@@ -389,3 +391,12 @@ Manter o relatório original de 72 casos, 56 critérios e os complementares, inc
 ### Recuperação da R02
 
 Carga inicial `306411294ae5e81f31a3c7551ac4c10755789c80`. A recuperação seletiva reproduziu os manifestos dos 17 arquivos de fontes e sete arquivos de testes da [publicação R02](PORTABILIDADE.md#publicação-r02) após preservar os finais de linha originais em dez arquivos. O SDK 10.0.405 restaurou a solução. Build Release sem avisos ou erros. O executor integral passou nos mesmos 103 IDs em 22/12/2026. Sem execução do ACBr, aceite independente ou alteração dos resultados históricos. Próximo passo do ciclo autorizado, aprofundar os testes dos controles impeditivos e a auditoria local.
+
+### Retomada R03
+
+**23/12/2026 · 002-B em desenvolvimento.** O responsável confirmou a continuidade integral do mesmo ciclo de 22/12, sem ampliação. Em futuras retomadas, conferir a validade, o hash da proposta acima, os limites e o estado efetivo. Com esses elementos comprovados, prosseguir sem solicitar de novo a autorização integral. Usar somente a árvore funcional `ccp-editor-nfe-002b-ciclo` para esta continuação. Preservar a origem da R02, o PR #12, os artefatos anteriores e a main.
+
+- [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). Branch `feature/002-b-continuacao-r02`, base `integration/ckp-002-continuo` em `328196c6fe925c48faa3cf8fe683526e6560b40e`. Conferidos `git status -sb`, `git rev-parse HEAD`, `git ls-remote` e diffs da etapa. Partida limpa em `6bb319444f587c60a14dea4b2f3453b4f07f59d3`.
+- Revisão do delta R02 concluída. Commit testado `d9d971394de1f0de589696825d37381a117c6e94`, sete arquivos de testes, 251 inserções e 35 remoções. Alterados Program, OperationalTests, WindowTests, WindowsTests e JunctionTests. Adicionados NetworkObserver e LocalScenario. Sem mudança nas fontes da aplicação. Documentação da rodada em README, CHANGELOG, ROADMAP, CHECKPOINTS, PORTABILIDADE e nos três registros de testes da 002-B.
+- [Comandos, ambiente, evidências e limites por ID](TESTES_002_B_R03.md). Restore e build Release aprovados. Windows Professional 26H2 x64 26300.10251, SDK 10.0.405. Executor com 114/114, controles com código 20 e zero eventos gerenciados nas execuções normais. [EXE R03](PORTABILIDADE.md#publicação-r03) com 140.633.124 bytes e SHA-256 `016B97338EB757C07FFE4D92535856913F2A250AB0E4DD99248443DD6266C8E9`.
+- **Progressão bloqueada.** Falta comprovar o cenário TROCA-ARQ usado pela sucessora e completar auditorias de comunicação, persistência e resíduos em laboratório CCP identificado. Manter HI-04-OC01, HR02-01 a 15, TE-11, TF-03/04/06/07/08/10 e os oito critérios abertos. Preservar a homologação independente final. Próxima ação no laboratório conforme [roteiro](TESTES_002_B_R03.md#pendências-e-roteiro-para-o-laboratório). Sem integração interna, início da 002-C, teste do ACBr, encerramento ou release.

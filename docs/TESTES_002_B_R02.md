@@ -1,5 +1,7 @@
 # 002-B · R02 — identificação pelo INI e regressão
 
+**Histórico da R02.** A revisão do diff, a correção do executor e as evidências de 23/12/2026 estão na [continuação R03](TESTES_002_B_R03.md). As classificações abaixo correspondem ao momento da R02.
+
 **22/12/2026 · Em homologação.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) aberta · [PR #12](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12) Draft. Execução técnica local: Codex. Revisão desta entrega e homologação independente pendentes. Ver [histórico, TE-12 e R01](TESTES_002_B.md), [DT-R02-01 a 06](ARCHITECTURE.md) e [identificação dos artefatos](PORTABILIDADE.md#publicação-r02).
 
 A HI-04-OC01 impedia a identificação automática com ARQ em Junction. A correção funcionou em fixture nativa; não se declarou resolvida no ambiente TROCA-ARQ do responsável. Não houve leitura de dados de clientes nos ensaios.
