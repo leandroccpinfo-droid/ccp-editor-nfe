@@ -1,10 +1,70 @@
-# 002-C · Avaliação do fluxo de depuração do ACBr
+# 002-C · Depuração na visualização do AFM-3000 ou SGL-3000
 
-**23/12/2026 · Codex · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · Avaliação passiva executada. Prova real bloqueada.**
+**23/12/2026 · Codex · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Preparação técnica realizada. C02 e C03 ainda impedem criar o controle ou acionar a visualização.
+
+## Roteiro único para o operador
+
+1. **Antes de abrir a nota**, indicar emissor, loja NN, pasta XML e identificação da massa sintética autorizada. Reservar a estação e o controle comum a todas as lojas para uma única sessão. Combinar com o técnico como interromper com segurança se houver falha. Aguardar a conferência do técnico. Não criar o DEBUG manualmente.
+2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher exclusivamente **Visualização da NF-e** da massa combinada. Se a tela oferecer emissão ou envio, não prosseguir.
+3. **No primeiro alerta, parar.** Avisar o técnico e manter a janela aberta, sem clicar em OK. Aguardar a identificação do XML, a revisão da mudança sintética e a conferência da retirada do controle próprio.
+4. **Somente após a confirmação explícita do técnico**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Informar o resultado, a presença ou ausência do texto combinado na visualização e qualquer aviso adicional. Não confirmar outras ações automaticamente.
+
+**Se surgir uma divergência em qualquer passo**, interromper as ações e avisar o técnico. Não clicar em OK para cancelar, não fechar à força e não apagar arquivos. Ainda não foi informado um procedimento seguro de cancelamento. Não iniciar uma sessão que possa ficar sem recuperação.
+
+## Relato operacional e alcance
+
+Segundo o responsável, a presença de `C:\TEMPOR\DEBUG.txt` vazio antes de visualizar faz o **emissor** apresentar alertas. O XML temporário já estaria disponível no primeiro alerta, em `C:\ACBrMonitorPLUSNN\XML\`, com um grupo de 35 dígitos no nome e extensão .xml. O operador mantém a pausa durante a edição. Após a retirada do controle próprio, o OK manual permitiria continuar. A visualização usaria a mesma pasta da emissão sem transmitir à SEFAZ. Essa informação identifica o modo permitido e as hipóteses a testar. Não demonstra o comportamento real nem define o ambiente fiscal configurado.
+
+O emissor coordena o fluxo informado. Atribuir cada evento ao processo de fato observado. Não presumir que o ACBrMonitorPLUS pausa, relê ou retoma. O inventário anterior de INIs continua pertinente para concorrência. Não substitui o caminho aprovado na 002-B. A simulação do R03 não cria o controle e não serve como acionamento da 002-C.
+
+## Critérios revisados e evidências exigidas
+
+| ID | Prova mínima na estação | Situação após o esclarecimento |
+| --- | --- | --- |
+| C01 | Conferir versões, instâncias, processos e canais novamente antes de iniciar. Identificar o emissor efetivo. | Inventário anterior preservado. AFM e SGL presentes. Inicialmente sem processos candidatos. Depois, dois associados ao SGL e um monitor. Controle e canais consultados ausentes nos dois momentos. |
+| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial. Quatro pastas XML convencionais. Loja da sessão ainda sem confirmação. Não selecionar por conveniência. |
+| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | Modo informado. Bloqueado por falta das garantias da sessão e de conduta segura se a operação falhar. |
+| C04 | Registrar instante da solicitação, geração do XML e primeiro alerta no emissor. Observar o alerta parado e confirmar que o XML da sessão já existe, sem assinatura, antes de qualquer edição. | Não executado. |
+| C05 | Comprovar origem e completude, caracterizar nome e extensão reais, verificar modelo 55 e ausência de assinatura e autorização. | Não executado no emissor. Exercitado apenas o instrumento de observação. |
+| C06 | Revisar uma única mudança autorizada, verificar persistência em disco e demonstrar que o fluxo consumiu a nova versão. Concluir a prova de releitura somente após C07 e C08. | Não executado. |
+| C07 | Verificar posse, remover apenas o controle próprio e confirmar ausência. Observar estado da janela antes do OK manual e registrar a retomada depois dele. | Não executado. A retirada sozinha não demonstra retomada. |
+| C08 | Confirmar visualização da mesma nota com o marcador novo e verificar ausência de transmissão em toda a operação. | Não executado. A confirmação verbal do modo não comprova o resultado. |
+
+## Coleta técnica do ensaio mínimo
+
+**Antes do acionamento.** Repetir as sondagens e validar a reserva com o operador. Registrar o conjunto inicial de arquivos apenas por metadados locais, sem abrir XMLs preexistentes. Preparar observação da pasta, dos processos, das filas de envio e da rede antes de visualizar. Definir dois textos fictícios distintos e curtos, visíveis na prévia, por exemplo `AMOSTRA ALFA` e `AMOSTRA BETA`. Confirmar previamente que o segundo não consta na massa. Não mudar identificadores, valores ou tributos.
+
+**Controle.** Confirmar TEMPOR local sem redirecionamento. Criar vazio por criação exclusiva, sem truncar ou substituir. Se já existir, se houver corrida ou consulta inconclusiva, parar. Registrar identidade de volume e arquivo, conservar o vínculo com o objeto criado e verificar que o emissor pode consultá-lo. Não depender apenas de nome, tamanho, horário ou proprietário Windows. Se a posse não puder ser garantida até a remoção, não criar o controle. A aplicação da 002-B permanece somente para consulta.
+
+**Primeiro alerta.** Correlacionar um único arquivo novo com a ação, a loja, a janela e a massa. Nenhuma escolha pelo arquivo mais recente. Divergência, mais de um candidato, evento perdido ou origem desconhecida impedem abrir ou alterar. Conferir a identidade do objeto, conclusão da escrita, leituras estáveis com mesmo hash, XML íntegro até o fim e conteúdo compatível com os itens e totais esperados da massa sintética. Confirmar que o alerta permanece aberto. Instabilidade, XML parcial, assinatura, protocolo, autorização ou estado inconclusivo impedem editar. Ausência de assinatura no arquivo observado precisa ser relacionada à sequência do emissor para sustentar C04.
+
+**Nome.** Em evidência local restrita, registrar a extensão, os comprimentos dos grupos contíguos de algarismos ASCII e a presença de prefixo ou sufixo. Distinguir um grupo de 35 de um nome composto só de 35 dígitos. Uma sequência de 44 não contém um grupo independente de 35 e o comprimento por si só não comprova chave fiscal. Registrar divergência sem renomear. Um nome compatível não comprova origem.
+
+**Alteração e retomada.** Preservar original e hash em pasta temporária exclusiva fora do diretório monitorado. Comparar a edição em memória com o original e revisar exatamente uma descrição sintética. Revalidar a sessão, o arquivo e o estado sem proteção antes da gravação. Exigir substituição segura, releitura integral e confirmação de que só o campo previsto mudou. Não liberar se falhar. Revalidar o vínculo do controle e retirar pelo próprio objeto da sessão, sem janela de troca entre conferência e exclusão. Se o nome voltar a existir, não remover novamente. Registrar separadamente a retirada, a situação do alerta, o OK **manual** e a retomada. Retomada antecipada ou alerta inesperado invalida a sequência proposta.
+
+**Resultado.** Correlacionar o consumo da nova versão com a prévia da mesma sessão exibindo o marcador exclusivo, ausente na entrada e sem outra fonte de alteração. A releitura do técnico não demonstra consumo pelo emissor. Verificar modo, comandos e retornos pertinentes, filas e atividade dos processos envolvidos, inclusive filhos e monitor, até o fim da visualização. Não provocar envio para testar. Se houver lacunas de observação, manter ausência de transmissão inconclusiva. Não extrapolar resultados da auditoria do editor R03 para o emissor.
+
+**Registro por sessão.** Usar identificador sintético, data e hora local, operador, emissor e versões, associação conferida, evidência de exclusividade, ID, esperado, observado, resultado, limitações e referência local de evidência. Ordenar criação, visualização, alerta, leitura, edição, verificação, retirada, OK e prévia. Manter nome real, hashes de documentos, dados operacionais, capturas e logs fora do GitHub. Não registrar execução em AFM e SGL a partir de um ensaio de apenas um deles.
+
+## Verificação do instrumento de C05
+
+O [instrumento de observação](../tests/002-C/Medir-AmostraVisualizacao.ps1) recebe nome sem caminho e bytes de uma amostra sintética já identificada, somente em memória. Não procura arquivos, edita, grava, remove controle ou interage com janelas. Usa System.Xml com DTD proibida, resolução externa desativada e limite local de 16 MiB. Relata indicadores mínimos de estrutura e proteção. Não comprova origem, validade fiscal, esquema completo, ausência de assinatura externa ou completude do processamento.
+
+Comando executado em PowerShell 7.7.1 na raiz da árvore de continuação.
+
+```powershell
+pwsh -NoProfile -File tests/002-C/Testar-AmostraVisualizacao.ps1
+```
+
+Em 23/12/2026 o Codex executou os [15 controles artificiais](../tests/002-C/Testar-AmostraVisualizacao.ps1), todos aprovados. V01 a V05 e V14 distinguiram nome simples, prefixo, extensão, grupos de 35, 36 e 44 dígitos. V06, V07 e V15 recusaram truncamento, DTD e raiz adicional. V08 e V09 detectaram sinais de assinatura ou protocolo. V10 a V12 distinguiram estrutura incompleta, modelo diferente e amostra vazia. V13 conferiu que a saída não reproduz o nome ou o conteúdo do exemplo. Nenhum resultado conta como execução de C04 a C08 ou como regressão da 002-B.
+
+## Histórico anterior ao esclarecimento
+
+O registro abaixo corresponde ao levantamento inicial em 23/12. O roteiro e a matriz acima substituem as condições de retomada anteriores.
 
 A estação atual é o único ambiente autorizado. Windows Professional 26H2 x64 26300.10251, usuário sem elevação. Branch `feature/002-c-homologacao-acbr`, base interna `acb8333068875e2d0657f39cabd0a9a5a863357a`. A [configuração da 002-B](VALIDACAO_002_B_ESTACAO.md) foi validada para consulta e simulação. O inventário compara as instalações sem depender da seleção automática da loja, sem executar o editor para emitir e sem usar os diretórios fiscais para teste.
 
-## Resultado por critério
+### Resultado histórico por critério
 
 | ID | Esperado | Observado em 23/12 | Resultado |
 | --- | --- | --- | --- |
@@ -17,7 +77,7 @@ A estação atual é o único ambiente autorizado. Windows Professional 26H2 x64
 | C07 | Retomada da mesma operação sem transmissão | Sem liberação de controle. | Não executado, depende de C06 |
 | C08 | Confirmação do conteúdo no emissor | Sem resultado de emissor. | Não executado, depende de C07 |
 
-## Método e limites
+### Método e limites do inventário inicial
 
 1. Consultas locais por Get-Process, Get-Service, Get-Item e Get-ChildItem. Inspeção dos metadados de versão dos executáveis e de presença de INI nos diretórios de instalação. Nenhum serviço com o nome do monitor foi identificado. A diferença entre as leituras de processos ocorreu sem comando nosso de início ou encerramento. Revalidar sempre antes de outro ensaio.
 2. Leitura compartilhada dos INIs, sem bloquear gravação ou remoção, filtrando indicadores de modo, ambiente, entrada, saída e pastas. Comparação de caminhos por normalização textual com System.IO.Path, sem seguir destinos configurados ou ler arquivos de canal. A indicação de ambiente usa código numérico. Não se inferiu autorização para teste ou garantia de ausência de envio a partir desse código.
@@ -28,11 +88,4 @@ A estação atual é o único ambiente autorizado. Windows Professional 26H2 x64
 
 **Decisão.** Não iniciar uma instalação inativa para experimentar. O compartilhamento de destinos, a falta de vínculo do controle com uma sessão e a ausência de uma barreira comprovada antes da transmissão tornam inseguro acionar o fluxo. Clonar uma configuração operacional em TEMP pode preservar referências absolutas a diretórios em uso. Não fazer essa cópia. Os testes do editor em memória não exercitam a releitura do emissor.
 
-## Roteiro mínimo para retomar na própria estação
-
-O responsável técnico deve identificar, se existir, o modo ou procedimento do emissor local que aceita somente massa sintética, interrompe antes de qualquer assinatura ou envio e permite concluir a verificação sem transmissão. Indicar como a instância separa os canais, a pasta de depuração e o controle das operações normais. Não enviar INI, XML real, certificados ou senhas.
-
-- **Antes de C04**, comprovar em leitura a associação da instância, loja e diretórios. Confirmar que somente a sessão sintética pode consumir comandos ou reagir ao controle. Repetir o inventário e verificar a proibição de transmissão. Se depender de troca de configuração operacional, escrita fora do escopo, risco para outro processo ou identificação automática ainda inconclusiva, manter a atividade bloqueada.
-- **C04 e C05** exigem evidência de sequência temporal, identidade da sessão, documento sintético completo e estado ainda sem assinatura. Não considerar presença ou tamanho estável prova suficiente.
-- **C06 a C08** exigem original sintético preservado, diferença conhecida, prova de que o fluxo real consumiu a versão alterada e retomou a mesma sessão, com confirmação no emissor e sem envio. Não presumir sucesso por um retorno genérico ou por alteração do arquivo.
-- Para cada ID registrar data, operador, programa e versão, origem da evidência, estado do controle, resultado, ressalvas e integridade antes e depois. Registrar apenas informações sanitizadas. Manter 002-D a 002-H bloqueadas até a demonstração real completa. Não gerar novo candidato do editor nesta avaliação documental.
+Consultar o [roteiro único atualizado](#roteiro-único-para-o-operador). Manter 002-D a 002-H bloqueadas até a demonstração real completa.

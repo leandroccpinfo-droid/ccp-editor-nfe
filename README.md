@@ -1,6 +1,6 @@
 # CCP Editor NF-e
 
-Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e exclusivo do suporte técnico da CCP, **antes da assinatura e da transmissão**. A integração pretendida é com o fluxo de depuração do ACBrMonitorPLUS; o editor não será o emissor da nota.
+Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e exclusivo do suporte técnico da CCP, **antes da assinatura e da transmissão**. A integração pretendida envolve a depuração do emissor AFM-3000 ou SGL-3000 e a pasta XML da instalação ACBrMonitorPLUS da loja.
 
 ## Estado atual
 
@@ -39,7 +39,7 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 
 **002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15), integrado somente na branch interna. A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente.
 
-**002-C com prova real bloqueada.** A [avaliação passiva](docs/TESTES_002_C.md) identificou destinos compartilhados entre instalações. Antes de acionar o fluxo, é necessário comprovar isolamento de sessão e um procedimento de teste sem transmissão na estação. Não acionar emissão.
+**002-C em preparação para a prova real.** O responsável informou o modo **Visualização da NF-e** no AFM-3000 ou SGL-3000. A execução aguarda a vinculação da loja, exclusividade, massa sintética autorizada e recuperação segura. Não emitir ou transmitir. Consulte o [roteiro único para o operador](docs/TESTES_002_C.md#roteiro-único-para-o-operador) e a [matriz C01 a C08](docs/TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 

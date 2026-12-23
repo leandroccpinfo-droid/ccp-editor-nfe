@@ -21,21 +21,28 @@ A configuração é volátil. Cada troca de loja restaura o XML padrão, inclusi
 
 **Premissa informada pelo responsável técnico:** cada loja tem seu ambiente de depuração e existe somente o XML da nota em emissão na pasta correspondente. Isso não comprova que um arquivo encontrado pertence à sessão: se a identificação for ambígua, não prosseguir.
 
+## Depuração no emissor e ensaio da 002-C
+
+**Informação do responsável em 23/12/2026, ainda sem comprovação no ensaio.** AFM-3000 e SGL-3000 consultam o controle vazio antes de iniciar a operação. O emissor apresenta alertas de depuração. A primeira janela permitiria editar o XML temporário já gerado na pasta da loja. O nome conteria uma sequência de 35 dígitos e extensão .xml. Confirmar o formato sem presumir que seja a chave de acesso de 44 dígitos. Não usar o nome como critério único de associação.
+
+Para a 002-C usar exclusivamente **Visualização da NF-e** com massa sintética autorizada e sem transmissão. O responsável informa que a visualização utiliza a mesma pasta da emissão. Esse modo é distinto da configuração de ambiente fiscal. Não emitir, assinar para teste ou transmitir à SEFAZ. O [roteiro de comprovação](TESTES_002_C.md) separa as hipóteses da evidência observada.
+
 ## Fluxo pretendido (não homologado)
 
 1. Abrir a ferramenta na máquina responsável pela emissão.
 2. Identificar ou selecionar a loja e conferir os caminhos.
 3. Acionar **Iniciar depuração**.
 4. Criar o arquivo de controle vazio, sem sobrescrever um existente.
-5. Aguardar o ACBr gerar o XML da nota.
-6. Identificar o arquivo da sessão e carregá-lo somente quando completo.
+5. Na 002-C, o operador solicita a visualização no emissor e mantém o primeiro alerta aberto.
+6. Identificar o XML temporário da sessão e carregá-lo somente quando completo e sem proteção. Verificar o estado anterior à assinatura.
 7. Editar em memória, sem alterar o arquivo monitorado.
 8. Revisar as diferenças e confirmar as alterações.
 9. Preservar uma cópia do original fora da pasta monitorada.
 10. Gravar o XML corrigido e verificar o arquivo gravado.
 11. Remover o controle da própria sessão apenas após confirmação e sucesso das verificações.
-12. Conferir no sistema emissor a continuidade da emissão.
-13. Encerrar e remover manualmente o executável.
+12. Conferir o estado da janela após a remoção. Aguardar o **OK manual** do operador no primeiro alerta. Nunca automatizar o clique.
+13. Comprovar retomada, releitura da mudança e reflexo na visualização da mesma nota, sem transmissão. A retirada do controle isoladamente não comprova retomada.
+14. Encerrar e remover manualmente a cópia de teste identificada, respeitando a política de recuperação.
 
 ## Política de edição
 

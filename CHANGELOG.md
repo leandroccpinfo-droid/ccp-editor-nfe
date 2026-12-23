@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 002-C — Preparação da visualização sem transmissão (23/12/2026)
+
+- [Critérios C01 a C08 e roteiro do operador](docs/TESTES_002_C.md). O procedimento informado distingue a pausa no emissor, a retirada do controle próprio e o OK manual. Ensaio real pendente.
+- Adicionados dois scripts de observação e teste com amostras sintéticas em memória. Sem alteração no aplicativo, na publicação ou nos caminhos da 002-B.
+
 ### 002-C — Avaliação inicial na estação (23/12/2026)
 
 - [Inventário passivo e condições para homologação](docs/TESTES_002_C.md). Há destinos compartilhados e o isolamento do emissor permanece sem comprovação. Nenhuma mudança funcional ou emissão.
