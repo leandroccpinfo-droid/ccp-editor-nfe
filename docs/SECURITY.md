@@ -13,6 +13,8 @@ Requisitos para a implementação futura, não controles já implementados.
 
 ## Encerramento e recuperação
 
+Na [visualização da 002-C](TESTES_002_C.md), a retirada do controle próprio e o OK manual do primeiro alerta são eventos separados. O operador só confirma depois da verificação da alteração e da retirada segura. **OK não é cancelamento.** O responsável confirmou a existência de recuperação segura. Antes de criar o controle compartilhado, confirmar com o operador os passos concretos diante de falha, inclusive após a edição. Revalidar a exclusividade entre emissores e lojas e o vínculo com uma massa sintética autorizada. Em falha, parar o ensaio e seguir exclusivamente a sequência confirmada. Diante de dúvida, preservar a janela, o controle e os arquivos e comunicar o responsável. Não automatizar o alerta ou apagar o controle por caminho sem comprovar identidade e posse.
+
 Fechar a aplicação não deve remover silenciosamente o controle. Em sessão interrompida, apresentar ao suporte a loja, os caminhos e o estado verificável do XML, do backup e do controle. Não retomar por mera presença do arquivo nem repetir automaticamente a substituição. Quando a posse ou o estado não puder ser comprovado, preservar os arquivos e solicitar conferência do operador.
 
 ## Dados e repositório

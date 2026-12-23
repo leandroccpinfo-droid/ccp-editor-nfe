@@ -17,7 +17,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
 | 002-B | Configuração operacional de loja, caminhos e parâmetros | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação consultiva](VALIDACAO_002_B_ESTACAO.md) |
-| 002-C | Homologação técnica do fluxo de depuração do ACBr | PLANEJADA |
+| 002-C | Comprovação do fluxo de depuração do emissor com ACBrMonitorPLUS | BLOQUEADA · [visualização preparada, prova real pendente](TESTES_002_C.md) |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
 | 002-E | Leitura segura do XML e preservação do original | PLANEJADA |
 | 002-F | Editor funcional baseado no conteúdo real do XML | PLANEJADA |
@@ -105,7 +105,7 @@ Consultar [PORTABILIDADE.md](PORTABILIDADE.md) para as evidências e os resultad
 
 ## Pendências e riscos
 
-- **ACBr:** comprovar em homologação, com nota sintética, se o controle pausa a emissão antes da assinatura, quando o XML fica completo, se o ACBr relê o arquivo modificado e se a remoção do controle permite retomada e assinatura do conteúdo corrigido. Conferir o resultado no emissor; gravar um arquivo não comprova retomada.
+- **Depuração no emissor.** Na 002-C, usar apenas a visualização de uma nota sintética no AFM-3000 ou SGL-3000. Observar XML temporário, primeiro alerta, estado sem assinatura, alteração controlada, remoção do controle próprio e OK manual. Comprovar releitura, retomada, reflexo na prévia e ausência de transmissão. Não inferir assinatura, autorização fiscal ou comportamento de emissão a partir da prévia.
 - **Lojas e sessões:** verificar isolamento dos caminhos e vínculo entre controle, XML e sessão. O padrão do arquivo de controle não contém número de loja; não presumir que lojas na mesma máquina estejam isoladas. Definir evidência de posse e procedimento de recuperação.
 - **Integridade:** definir e testar critérios de completude, detecção de concorrência, preservação de conteúdo não editado, backup e substituição segura, inclusive sob falha de acesso ou interrupção.
 - **Regras fiscais:** delimitar validações estruturais e de consistência, identificação de documentos protegidos e dependências de chave, tributos e totais antes de produção.
