@@ -1,10 +1,11 @@
 #requires -Version 7.0
-# Apoio à coleta de C05. Recebe somente uma amostra sintética já vinculada à sessão.
+# C05. Para metadados use -SomenteNome. Reserve -Amostra para bytes sintéticos autorizados.
 # Não abre arquivos nem determina se o documento pode ser editado.
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName = 'Conteudo')]
 param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Nome,
-    [Parameter(Mandatory)][AllowEmptyCollection()][byte[]]$Amostra
+    [Parameter(Mandatory, ParameterSetName = 'Conteudo')][AllowEmptyCollection()][byte[]]$Amostra,
+    [Parameter(Mandatory, ParameterSetName = 'Nome')][switch]$SomenteNome
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,11 +19,18 @@ $resultado = [ordered]@{
     ContemGrupo35 = $grupos -contains 35
     Apenas35 = $base -cmatch '\A[0-9]{35}\z'
     ContemGrupo44 = $grupos -contains 44
-    Bytes = $Amostra.Length
+    Formato44NFe = $Nome -imatch '\A[0-9]{44}-nfe\.xml\z'
+    Bytes = $null
     Leitura = 'Inconclusiva'
     EstruturaMinima = $null
     SinalDeProtecao = $null
 }
+
+if ($PSCmdlet.ParameterSetName -eq 'Nome') {
+    $resultado.Leitura = 'Não solicitada'
+    return [pscustomobject]$resultado
+}
+$resultado.Bytes = $Amostra.Length
 
 # Limite da análise local, sem alterar os requisitos de produto.
 if ($Amostra.Length -eq 0 -or $Amostra.Length -gt 16MB) {

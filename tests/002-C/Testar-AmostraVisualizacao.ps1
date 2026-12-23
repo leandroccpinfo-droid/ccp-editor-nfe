@@ -42,3 +42,12 @@ $m = Medir-Exemplo "9$n35.xml" $xml
 Testar-Condicao 'V14' (!$m.ContemGrupo35 -and !$m.Apenas35)
 $n = Medir-Exemplo "$n35.xml" ($xml + '<extra/>')
 Testar-Condicao 'V15' ($n.Leitura -eq 'XML recusado')
+$nome = & $ferramenta -Nome "$n44-nfe.xml" -SomenteNome
+Testar-Condicao 'V16' ($nome.Formato44NFe -and $nome.ContemGrupo44 -and !$nome.ContemGrupo35 -and ($nome.Comprimentos -join ',') -eq '44')
+Testar-Condicao 'V17' ($nome.Leitura -eq 'Não solicitada' -and $null -eq $nome.Bytes -and $null -eq $nome.EstruturaMinima -and $null -eq $nome.SinalDeProtecao)
+Testar-Condicao 'V18' (!(($nome | ConvertTo-Json -Compress).Contains($n44)) -and !$c.Formato44NFe)
+$outros = @("$n35-nfe.xml", "9$n44-nfe.xml", "x$n44-nfe.xml", "$n44-nfe.xml.tmp", "$n44-nfexxml")
+foreach ($outro in $outros) {
+    if ((& $ferramenta -Nome $outro -SomenteNome).Formato44NFe) { throw 'V19 REPROVADO' }
+}
+Testar-Condicao 'V19' ((& $ferramenta -Nome "$n44-NFe.XML" -SomenteNome).Formato44NFe)
