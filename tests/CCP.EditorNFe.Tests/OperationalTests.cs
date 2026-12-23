@@ -116,17 +116,4 @@ internal static class OperationalTests
             network.Events == 0);
         Console.WriteLine($"Eventos gerenciados de rede nas rejeições: {network.Events}");
     }
-
-    internal sealed class NetworkObserver : System.Diagnostics.Tracing.EventListener
-    {
-        private int events;
-        public int Events => Volatile.Read(ref events);
-        protected override void OnEventSourceCreated(System.Diagnostics.Tracing.EventSource source)
-        {
-            if (source.Name is "System.Net.Sockets" or "System.Net.NameResolution" or "System.Net.Http")
-                EnableEvents(source, System.Diagnostics.Tracing.EventLevel.Verbose);
-        }
-        protected override void OnEventWritten(System.Diagnostics.Tracing.EventWrittenEventArgs e) =>
-            Interlocked.Increment(ref events);
-    }
 }

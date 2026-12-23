@@ -53,18 +53,12 @@ internal static class WindowsTests
             Test("S06", WindowsOperationalEnvironment.ProbeControl(control).Status == Outcome.Failed);
             Test("N03", WindowsOperationalEnvironment.ProbeControl(Path.Combine(root.FullName, "missing", "DEBUG.txt")).Status == Outcome.Unknown);
             // Junção inteiramente local, criada só pelo executor de testes.
-            var start = new System.Diagnostics.ProcessStartInfo("powershell.exe")
-            {
-                WorkingDirectory = root.FullName, UseShellExecute = false, CreateNoWindow = true,
-                Arguments = "-NoProfile -NonInteractive -Command \"New-Item -ItemType Junction -Path link -Target (Resolve-Path DEBUG.txt).Path -ErrorAction Stop | Out-Null\""
-            };
-            using var process = System.Diagnostics.Process.Start(start)!;
-            process.WaitForExit();
             var link = Path.Combine(root.FullName, "link");
+            JunctionTests.Link(link, control);
             var final = windows.DirectoryAt(link);
             var middle = WindowsOperationalEnvironment.ProbeControl(Path.Combine(link, "DEBUG.txt"));
             Console.WriteLine($"Junção: {final.Reason}; intermediária: {middle.Reason}");
-            Test("N04", process.ExitCode == 0 && !final.Passed && !middle.Passed);
+            Test("N04", !final.Passed && !middle.Passed);
             using var user = WindowsIdentity.GetCurrent();
             Test("TE-09", !new WindowsPrincipal(user).IsInRole(WindowsBuiltInRole.Administrator));
         }

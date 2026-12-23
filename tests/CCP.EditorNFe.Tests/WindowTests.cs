@@ -9,7 +9,7 @@ using static CCP.EditorNFe.Tests.SyntheticEnvironment;
 
 namespace CCP.EditorNFe.Tests;
 
-internal static class WindowTests
+internal static partial class WindowTests
 {
     private static MainWindow window = null!;
 
@@ -19,6 +19,7 @@ internal static class WindowTests
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(app.Dispatcher));
         try
         {
+            VerifyLocalScenario();
             var empty = new SyntheticEnvironment();
             empty.Folders.Clear();
             Show(empty);
@@ -91,12 +92,10 @@ internal static class WindowTests
             Simulate(env);
             Edit(dialog => { dialog.FolderInput.Text = Custom; Click(dialog.Apply); });
             window.Close();
-            using var restart = Process.Start(new ProcessStartInfo(Environment.ProcessPath!, "--nova-janela")
-                { UseShellExecute = false, CreateNoWindow = true })!;
-            if (!restart.WaitForExit(20000)) throw new TimeoutException("Reabertura do executor.");
-            Test("TD-10", restart.ExitCode == 0);
-            Test("TD-11", restart.ExitCode == 0);
-            Test("TE-10", restart.ExitCode == 0);
+            int restart = RunChild("--nova-janela");
+            Test("TD-10", restart == 0);
+            Test("TD-11", restart == 0);
+            Test("TE-10", restart == 0);
         }
         finally { app.Shutdown(); }
     }
@@ -175,7 +174,7 @@ internal static class WindowTests
     }
 
     private static int modals;
-    private static void Show(SyntheticEnvironment env)
+    private static void Show(IOperationalEnvironment env)
     {
         window = new MainWindow(env) { ShowInTaskbar = false, ShowActivated = false, Opacity = 0, Width = 640, Height = 460 };
         window.Show();

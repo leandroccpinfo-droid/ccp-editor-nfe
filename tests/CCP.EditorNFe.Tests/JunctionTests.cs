@@ -242,7 +242,7 @@ namespace CCP.EditorNFe.Tests
             return buffer;
         }
 
-        private static void Link(string link, string target)
+        internal static void Link(string link, string target)
         {
             var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"))
             {
