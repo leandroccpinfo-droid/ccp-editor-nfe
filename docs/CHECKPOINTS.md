@@ -58,9 +58,9 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
-| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM HOMOLOGAÇÃO (registro da R02 na branch separada) |
+| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação na estação](#validação-na-estação-atual) |
 
-Até a aprovação e integração do [protocolo](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) à `main`, manter as regras integradas e a autorização específica vigente. O primeiro ciclo ainda exigirá autorização expressa. Aplicar os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica) somente nos ciclos autorizados. Preservar os estados históricos abaixo.
+Desde a integração do [protocolo REV02](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) e a autorização do ciclo em 22/12/2026, aplicam-se os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica). Os registros anteriores preservam a classificação de cada época.
 
 ## 002-A — Incorporação do ícone oficial da CCP
 
@@ -243,6 +243,25 @@ Nenhuma etapa posterior deverá ser iniciada automaticamente.
 
 O CKP-002 permanece EM ANDAMENTO.
 
+## 002-B — Configuração operacional de lojas, caminhos e validação do ambiente
+
+**21/12/2026 — IMPLEMENTADA, EM REVISÃO. Homologação independente pendente.**
+
+O registro anterior descreve o encerramento de 002-A. Depois desse marco, o responsável técnico aprovou a análise da Fase 1, as decisões [DT-01 a DT-09](ARCHITECTURE.md) e autorizou expressamente a Fase 2 da [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11).
+
+- Baseline de trabalho: `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c` (registro documental pós-002-A).
+- Branch: `feature/002-b-configuracao-operacional`.
+- Identificação, escolha em janela modal, caminho XML local e diagnóstico preliminar. Substituída a configuração do controle pelo caminho fixo compartilhado `C:\TEMPOR\DEBUG.txt`.
+- Execução sintética preservada: não há geração de controle, comunicação com ACBr nem manipulação de XML fiscal.
+- [Matriz da etapa](TESTES_002_B.md): 63 casos principais automatizados e 20 complementares aprovados na execução final. Mais duas verificações de publicação aprovadas; sete casos principais pendentes. O registro não substitui a revisão humana.
+- [Publicação local](PORTABILIDADE.md) sem release. Aguardar revisão técnica, homologação independente e autorização específica para integração e encerramento. 002-C a 002-I não iniciadas.
+
+### 22/12/2026 — 002-B em homologação: R01 e R02
+
+- [R01](TESTES_002_B.md#homologação-r01): ocorrência HI-04-OC01 na identificação via Junction da TROCA-ARQ; seleção manual funcional. O responsável aprovou a exceção restrita e as seis decisões da R02.
+- [R02 local](TESTES_002_B_R02.md): correção no adaptador e leitor inicial; 103/103 verificações automatizadas no escopo declarado, incluindo J01–J20. [Publicação independente da R01](PORTABILIDADE.md#publicação-r02) a partir de HEAD 3b8507c com alterações locais ainda não commitadas.
+- Pendente: revisão técnica da entrega, validação TROCA-ARQ e HR02 em laboratório independente CCP, auditorias e fechamento dos critérios aplicáveis. A Issue #11 está aberta e o PR #12 segue Draft. Não houve integração, release ou início de 002-C.
+
 ## Preparação da governança em 22/12/2026
 
 **Estado na preparação inicial** — preparação documental local para revisão. Naquele marco, o protocolo dependia de aprovação humana e integração à `main`. O registro de 18/12 acima conserva a decisão tomada naquela data.
@@ -287,6 +306,8 @@ Em 22/12/2026, após revisão técnica independente favorável, o responsável t
 - Conferir a validade das evidências sempre que mudar a base. Não usar o HEAD da 002-B sozinho como origem da sucessora enquanto o diff local necessário à R02 não estiver identificado em commit validado.
 
 ## Pendências da R02
+
+Esta matriz conserva a situação anterior à retomada. A [revisão R03](TESTES_002_B_R03.md) atualiza a cobertura e os impedimentos de cada grupo.
 
 **Classificação proposta para o próximo ciclo.** O registro de origem permanece “em homologação”. Pela nova escala, a 002-B está **em desenvolvimento**, com **progressão para a 002-C bloqueada** até comprovar os pré-requisitos abaixo e obter autorização. Não há declaração de validação técnica integral, homologação ou conclusão. Nenhum teste funcional foi executado nesta revisão. Os totais originais permanecem inalterados.
 
@@ -357,3 +378,33 @@ As classes indicam o tratamento principal de cada pendência. Para casos mistos,
 Para iniciar a 002-C em ciclo futuro, exigir escopo autorizado, Issue e branch próprias, base validada e rastreável, revisão técnica, testes técnicos obrigatórios aprovados e comprovação das dependências do cenário. Incluir identificação e revalidação corretas, proteção do controle, segurança dos caminhos e isolamento do laboratório. Para a identificação automática via TROCA-ARQ, exigir também a confirmação de HI-04-OC01. Se o cenário não depender dessa via, documentar a independência e manter a ocorrência aberta. Não presumir essa independência.
 
 Manter o relatório original de 72 casos, 56 critérios e os complementares, inclusive J01 a J20. Reconciliar cada pendência com sua evidência e o candidato da entrega final. O aceite independente, a revisão técnica e a atualização documental definitiva permanecem condições de encerramento da Issue #11. A homologação técnica real do ACBr na 002-C continua obrigatória antes de implementar mecanismos dependentes.
+
+## Ciclo funcional CKP-002 — 002-B a 002-I
+
+**Autorização registrada em 22/12/2026 às 17:49:59 (São Paulo)**, horário da primeira conferência local após a confirmação expressa do responsável técnico. Proposta `PROPOSTA-CICLO-CKP-002-B-I-REV02.md`, SHA-256 `2E6F8A38FBA1B64A9B1AEEE0CED65610A1E8174FAEE8010F933E36A1033FD7F2`. Governança vigente em `328196c6fe925c48faa3cf8fe683526e6560b40e`. A autorização vale para a retomada deste ciclo, inclusive repetições previstas. Conferir o estado efetivo antes de escrever.
+
+- Integração interna `integration/ckp-002-continuo`, criada na baseline da governança. Continuação da #11 em `feature/002-b-continuacao-r02`, worktree própria. Carga inicial autorizada do SHA `3b8507c1fc13610c1379352e4a4e9a6b7c0ea105`. O PR #12 e a árvore original permanecem preservados.
+- Conciliar o histórico da 002-B com a REV02 em README, CHECKPOINTS, PORTABILIDADE e ROADMAP. Recuperar seletivamente o delta R02 sem os rascunhos de governança. Validar inventários, revisar fontes e testar em ambiente sintético.
+- Autorizados commits, push normal das branches do ciclo, Issues, PRs Draft, candidatos locais exclusivos e merges internos delimitados na proposta após revisão e comprovação técnica. Sem merge na main, fechamento definitivo, release, clientes, elevação, instalação, alteração de ACL ou rede.
+- A 002-C exige pré-requisitos técnicos e laboratório identificado. A prova real do ACBr é obrigatória para 002-D a 002-H. Manter homologação independente final na 002-I. Nenhuma autorização para presumir resultados.
+
+### Recuperação da R02
+
+Carga inicial `306411294ae5e81f31a3c7551ac4c10755789c80`. A recuperação seletiva reproduziu os manifestos dos 17 arquivos de fontes e sete arquivos de testes da [publicação R02](PORTABILIDADE.md#publicação-r02) após preservar os finais de linha originais em dez arquivos. O SDK 10.0.405 restaurou a solução. Build Release sem avisos ou erros. O executor integral passou nos mesmos 103 IDs em 22/12/2026. Sem execução do ACBr, aceite independente ou alteração dos resultados históricos. Próximo passo do ciclo autorizado, aprofundar os testes dos controles impeditivos e a auditoria local.
+
+### Retomada R03
+
+**23/12/2026 · 002-B em desenvolvimento.** O responsável confirmou a continuidade integral do mesmo ciclo de 22/12, sem ampliação. Em futuras retomadas, conferir a validade, o hash da proposta acima, os limites e o estado efetivo. Com esses elementos comprovados, prosseguir sem solicitar de novo a autorização integral. Usar somente a árvore funcional `ccp-editor-nfe-002b-ciclo` para esta continuação. Preservar a origem da R02, o PR #12, os artefatos anteriores e a main.
+
+- [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). Branch `feature/002-b-continuacao-r02`, base `integration/ckp-002-continuo` em `328196c6fe925c48faa3cf8fe683526e6560b40e`. Conferidos `git status -sb`, `git rev-parse HEAD`, `git ls-remote` e diffs da etapa. Partida limpa em `6bb319444f587c60a14dea4b2f3453b4f07f59d3`.
+- Revisão do delta R02 concluída. Commit testado `d9d971394de1f0de589696825d37381a117c6e94`, sete arquivos de testes, 251 inserções e 35 remoções. Alterados Program, OperationalTests, WindowTests, WindowsTests e JunctionTests. Adicionados NetworkObserver e LocalScenario. Sem mudança nas fontes da aplicação. Documentação da rodada em README, CHANGELOG, ROADMAP, CHECKPOINTS, PORTABILIDADE e nos três registros de testes da 002-B.
+- [Comandos, ambiente, evidências e limites por ID](TESTES_002_B_R03.md). Restore e build Release aprovados. Windows Professional 26H2 x64 26300.10251, SDK 10.0.405. Executor com 114/114, controles com código 20 e zero eventos gerenciados nas execuções normais. [EXE R03](PORTABILIDADE.md#publicação-r03) com 140.633.124 bytes e SHA-256 `016B97338EB757C07FFE4D92535856913F2A250AB0E4DD99248443DD6266C8E9`.
+- **Progressão bloqueada.** Falta comprovar o cenário TROCA-ARQ usado pela sucessora e completar auditorias de comunicação, persistência e resíduos em laboratório CCP identificado. Manter HI-04-OC01, HR02-01 a 15, TE-11, TF-03/04/06/07/08/10 e os oito critérios abertos. Preservar a homologação independente final. Próxima ação no laboratório conforme [roteiro](TESTES_002_B_R03.md#pendências-e-roteiro-para-o-laboratório). Sem integração interna, início da 002-C, teste do ACBr, encerramento ou release.
+
+### Validação na estação atual
+
+**23/12/2026 · Continuidade autorizada.** O responsável determinou o uso exclusivo da estação disponível durante o ciclo. Não instalar ferramentas, elevar privilégios, modificar políticas, ACL, rede, arquivos fiscais, INI, configurações ou Junctions operacionais. Não solicitar VM ou infraestrutura adicional. Não interferir em processos ativos. Permitir leitura passiva das estruturas existentes e reservar criações e alterações de teste a diretórios temporários exclusivos. A determinação atual substitui a exigência anterior de laboratório separado para a progressão técnica.
+
+**002-B tecnicamente validada no alcance consultivo em 23/12 e aguardando homologação final.** [Matriz dos 30 IDs e seis verificações de revisão, ocorrência e auditoria](VALIDACAO_002_B_ESTACAO.md). Partida `a10a24196cd1de83d4b40e7d63a646de7e76db1c` na branch do PR #15. Mesmo R03 de `d9d971394de1f0de589696825d37381a117c6e94`. Seis aberturas do EXE e saídas 0, 114/114 verificações automatizadas. Delta documental em README, CHANGELOG, ROADMAP, CHECKPOINTS, PORTABILIDADE, TESTES_002_B_R03 e VALIDACAO_002_B_ESTACAO. Sem alteração da aplicação ou novo binário.
+
+O EXE leu o INI via Junction e rejeitou um valor de loja inválido. O contexto manual foi confirmado. Não depender da identificação automática positiva em TROCA-ARQ. A avaliação passiva da 002-C pode prosseguir após integração interna conferida, com Issue e branch próprias. Para ensaio real, faltam isolamento dos destinos, fluxo sintético seguro e comprovação dos cinco elos do ACBr. Preservar pendências de auditoria e homologação, principalmente HI-04-OC01, TE-11 e TF-10. Manter #11 aberta, PR #12 preservado e main intacta.

@@ -37,17 +37,27 @@ O protótipo continua simulando depuração, edição de descrições e revisão
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-**Situação em 22/12/2026.** A baseline `abc485a` registra o encerramento da 002-A. A 002-B consta como “em homologação” em branch separada ([Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11), [PR #12 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12)). O candidato R02 é local, ainda sem validação técnica integral ou homologação independente. Consulte as [pendências individuais](docs/CHECKPOINTS.md#pendências-da-r02). As etapas 002-C a 002-I continuam planejadas.
+**002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente. O próximo passo é a avaliação passiva da 002-C. Não acionar emissão.
+
+**Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
+
+A [R02](docs/TESTES_002_B_R02.md) trata a ocorrência HI-04-OC01 da TROCA-ARQ. Apenas na identificação inicial, ARQ pode ser uma única Junction local validada. Se a origem for insegura ou inconclusiva, selecione a loja manualmente. A exceção não vale para as pastas operacionais ou para o controle.
+
+Ao abrir, confira a loja identificada e o diagnóstico. Em **Configurações**, selecione uma das lojas encontradas, ajuste a pasta XML local se necessário e clique em **Aplicar**. Cancelar ou fechar a janela descarta a alteração. Trocar de loja restaura a pasta padrão. Nada é salvo para a próxima execução.
+
+**Revalidar ambiente** pesquisa as lojas e confere a seleção vigente sem reler o INI. Não remova um controle preexistente para contornar o bloqueio. Mesmo com o ambiente aprovado, o início e a repetição apenas simulam uma sessão com dados sintéticos. A aplicação não cria o controle nem monitora a pasta XML.
 
 ## Governança de desenvolvimento
 
-A preparação documental e a aprovação humana precedem a integração autorizada à `main`. O [protocolo](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) passa a vigorar nessa integração. O primeiro ciclo só começa com autorização expressa após a conferência da versão integrada. Ver [situação da revisão](docs/CHECKPOINTS.md#revisão-final-da-governança).
+O [protocolo REV02](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) está vigente desde a integração em `328196c`. Consultar o [ciclo autorizado](docs/CHECKPOINTS.md#ciclo-funcional-ckp-002--002-b-a-002-i) e o último registro de retomada antes de trabalhar.
 
 Uma única autorização pode abranger as etapas e as repetições previstas de commit, push, criação e atualização de Issues e PRs Draft e publicação local de candidatos. Dentro dos limites aprovados, o agente prossegue sem renovar pedidos. Branches dependentes permitem trabalhar sem merge intermediário na `main`. Integrações internas precisam estar expressas no ciclo. Ações de maior risco, merge na `main`, encerramento definitivo e release oficial exigem decisão humana específica.
 
 Com testes técnicos obrigatórios e dependências comprovados, uma etapa autorizada pode avançar mesmo com verificações humanas diferidas. Preservar pendências por ID até a homologação independente final. O fluxo real do ACBr precisa ser comprovado na 002-C antes das implementações dependentes. Consulte os [estados e critérios de progressão](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica).
 
 ## Ambiente corporativo de homologação
+
+Em 23/12/2026 o responsável determinou usar exclusivamente a estação atual. A descrição a seguir é histórica. A [matriz atual](docs/VALIDACAO_002_B_ESTACAO.md) distingue as verificações locais e as condições pendentes de homologação final.
 
 A publicação da etapa 002-A foi homologada em ambiente independente, utilizando a ISO padrão da CCP.
 

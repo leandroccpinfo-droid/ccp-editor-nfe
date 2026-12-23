@@ -16,7 +16,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 | Etapa | Entrega pretendida | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
-| 002-B | Configuração operacional de loja, caminhos e parâmetros | EM HOMOLOGAÇÃO (registro da R02 na branch separada) |
+| 002-B | Configuração operacional de loja, caminhos e parâmetros | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação consultiva](VALIDACAO_002_B_ESTACAO.md) |
 | 002-C | Homologação técnica do fluxo de depuração do ACBr | PLANEJADA |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
 | 002-E | Leitura segura do XML e preservação do original | PLANEJADA |
@@ -58,9 +58,13 @@ O registro definitivo de encerramento e as evidências da etapa 002-A estão doc
 | 002-E a 002-H | Respeitar a sequência de leitura segura, edição, revisão e gravação. Comprovar vínculo com a sessão, completude, preservação do original e proteção contra concorrência antes das operações dependentes. Exigir backup, verificação da gravação e confirmação de posse antes de liberar o controle. |
 | 002-I | Concentrar a homologação humana independente do produto final no padrão CCP. Reconciliar por ID todas as verificações diferidas e exigir aceite antes da conclusão. |
 
+A implementação original da 002-B segue a [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e a [matriz de testes](TESTES_002_B.md). Ver a [R02 em homologação](TESTES_002_B_R02.md) e o [ciclo autorizado](CHECKPOINTS.md#ciclo-funcional-ckp-002--002-b-a-002-i).
+
 O CKP-002 permanece EM ANDAMENTO.
 
 ### Padrão corporativo de homologação
+
+**Atualização de 23/12/2026.** O responsável determinou desenvolvimento e validações exclusivamente na estação atual. O padrão anterior fica como referência histórica e de critérios pendentes. Não exigir infraestrutura separada para progressão técnica. Registrar o ambiente efetivo, conservar a homologação humana final e deixar pendente cada condição sem evidência, inclusive operação offline ou ausência prévia de runtime. Ver [decisão e limites](CHECKPOINTS.md#validação-na-estação-atual).
 
 Decisão confirmada pelo responsável técnico em 16/12/2026.
 

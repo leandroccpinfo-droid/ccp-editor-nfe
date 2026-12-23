@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+### 002-B — Validação do candidato na estação (23/12/2026)
+
+- Seis execuções do R03 com saída normal, seleção manual, revalidação, bloqueios e edição simulada. [Cobertura e limitações](docs/VALIDACAO_002_B_ESTACAO.md). Identificação automática positiva e aceite final pendentes.
+
+### 002-B — Validação local R03 (23/12/2026)
+
+- O executor reprova eventos de rede gerenciados na execução principal e na reabertura. Dois controles HTTP em memória confirmam a saída de erro.
+- Regressão WPF com Junction, INI, controle e diretórios sintéticos no Windows. [Relatório R03](docs/TESTES_002_B_R03.md) com 114/114 verificações locais, 65/72 casos e 48/56 critérios com evidência local. Fontes da aplicação preservadas. Sem homologação ou release.
+
+### 002-B — R02 local em homologação (22/12/2026)
+
+- HI-04-OC01: identificação inicial pelo INI fixo com uma única Junction local validada em ARQ. Demais caminhos continuam estritos. Sem mudanças de interface ou de distribuição.
+- [Regressão e pendências R02](docs/TESTES_002_B_R02.md): 103 verificações automatizadas sem falhas, incluindo 20 novos casos J. Publicação local separada da R01. Sem homologação independente nem release.
+
+### 002-B — Implementação inicial em revisão, sem homologação independente
+
+- Identificação inicial da loja, seleção manual e personalização da pasta XML em memória, com configuração modal e descarte ao cancelar.
+- Diagnóstico preliminar com permissões passivas, proteção contra redirecionamentos e revalidação obrigatória antes do início e da repetição simulados.
+- A regra anterior de controle configurável foi substituída pelo caminho fixo `C:\TEMPOR\DEBUG.txt`, compartilhado e somente para consulta.
+- [Matriz de testes da Issue #11](docs/TESTES_002_B.md). Sem integração com o ACBr, sem XML fiscal real e sem release.
+
+### Histórico anterior à 002-B
+
 ### Adicionado
 
 - Etapa 002-A (Issue #8): incorporação do ícone oficial da CCP (`logo-ccp2.ico`) ao executável e à janela WPF, com versionamento público autorizado pelo responsável técnico em 14/12/2026.
