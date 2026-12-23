@@ -360,6 +360,8 @@ Somente o EXE na pasta da cópia. Hash novamente conferido antes da remoção. A
 
 ## Publicação R03
 
+**Atualização posterior à publicação.** Ver [seis execuções e extração efetiva na estação](VALIDACAO_002_B_ESTACAO.md). As limitações no fim desta seção descrevem o momento da publicação.
+
 **23/12/2026 · Candidato local de desenvolvimento.** Branch `feature/002-b-continuacao-r02`, commit `d9d971394de1f0de589696825d37381a117c6e94`, árvore e índice limpos ao publicar. Windows Professional 26H2 x64 26300.10251, SDK 10.0.405. [Execução e pendências](TESTES_002_B_R03.md). Destino novo na árvore de continuação. Não repetir o comando no mesmo destino.
 
 ```powershell

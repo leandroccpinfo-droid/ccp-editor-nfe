@@ -37,7 +37,7 @@ O protótipo continua simulando depuração, edição de descrições e revisão
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-**002-B em desenvolvimento em 23/12/2026.** A [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) continua no [PR #15 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). O [PR #12 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/12) preserva a origem. A revisão do código R02 foi concluída. O [relatório R03](docs/TESTES_002_B_R03.md) registra 114 verificações locais aprovadas e o candidato local. As auditorias e a confirmação em laboratório continuam pendentes. A etapa 002-C está bloqueada.
+**002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente. O próximo passo é a avaliação passiva da 002-C. Não acionar emissão.
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 
@@ -56,6 +56,8 @@ Uma única autorização pode abranger as etapas e as repetições previstas de 
 Com testes técnicos obrigatórios e dependências comprovados, uma etapa autorizada pode avançar mesmo com verificações humanas diferidas. Preservar pendências por ID até a homologação independente final. O fluxo real do ACBr precisa ser comprovado na 002-C antes das implementações dependentes. Consulte os [estados e critérios de progressão](docs/PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica).
 
 ## Ambiente corporativo de homologação
+
+Em 23/12/2026 o responsável determinou usar exclusivamente a estação atual. A descrição a seguir é histórica. A [matriz atual](docs/VALIDACAO_002_B_ESTACAO.md) distingue as verificações locais e as condições pendentes de homologação final.
 
 A publicação da etapa 002-A foi homologada em ambiente independente, utilizando a ISO padrão da CCP.
 

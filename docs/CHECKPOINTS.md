@@ -58,7 +58,7 @@ Não houve release público. Integração com o ACBr e validações fiscais e es
 | Etapa | Descrição | Estado |
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
-| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | EM DESENVOLVIMENTO · [retomada R03](#retomada-r03) |
+| 002-B | Configuração operacional de lojas, caminhos e validação do ambiente | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação na estação](#validação-na-estação-atual) |
 
 Desde a integração do [protocolo REV02](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#vigência) e a autorização do ciclo em 22/12/2026, aplicam-se os [estados de progressão técnica](PROTOCOLO_DESENVOLVIMENTO_AUTONOMO.md#estados-e-progressão-técnica). Os registros anteriores preservam a classificação de cada época.
 
@@ -400,3 +400,11 @@ Carga inicial `306411294ae5e81f31a3c7551ac4c10755789c80`. A recuperação seleti
 - Revisão do delta R02 concluída. Commit testado `d9d971394de1f0de589696825d37381a117c6e94`, sete arquivos de testes, 251 inserções e 35 remoções. Alterados Program, OperationalTests, WindowTests, WindowsTests e JunctionTests. Adicionados NetworkObserver e LocalScenario. Sem mudança nas fontes da aplicação. Documentação da rodada em README, CHANGELOG, ROADMAP, CHECKPOINTS, PORTABILIDADE e nos três registros de testes da 002-B.
 - [Comandos, ambiente, evidências e limites por ID](TESTES_002_B_R03.md). Restore e build Release aprovados. Windows Professional 26H2 x64 26300.10251, SDK 10.0.405. Executor com 114/114, controles com código 20 e zero eventos gerenciados nas execuções normais. [EXE R03](PORTABILIDADE.md#publicação-r03) com 140.633.124 bytes e SHA-256 `016B97338EB757C07FFE4D92535856913F2A250AB0E4DD99248443DD6266C8E9`.
 - **Progressão bloqueada.** Falta comprovar o cenário TROCA-ARQ usado pela sucessora e completar auditorias de comunicação, persistência e resíduos em laboratório CCP identificado. Manter HI-04-OC01, HR02-01 a 15, TE-11, TF-03/04/06/07/08/10 e os oito critérios abertos. Preservar a homologação independente final. Próxima ação no laboratório conforme [roteiro](TESTES_002_B_R03.md#pendências-e-roteiro-para-o-laboratório). Sem integração interna, início da 002-C, teste do ACBr, encerramento ou release.
+
+### Validação na estação atual
+
+**23/12/2026 · Continuidade autorizada.** O responsável determinou o uso exclusivo da estação disponível durante o ciclo. Não instalar ferramentas, elevar privilégios, modificar políticas, ACL, rede, arquivos fiscais, INI, configurações ou Junctions operacionais. Não solicitar VM ou infraestrutura adicional. Não interferir em processos ativos. Permitir leitura passiva das estruturas existentes e reservar criações e alterações de teste a diretórios temporários exclusivos. A determinação atual substitui a exigência anterior de laboratório separado para a progressão técnica.
+
+**002-B tecnicamente validada no alcance consultivo em 23/12 e aguardando homologação final.** [Matriz dos 30 IDs e seis verificações de revisão, ocorrência e auditoria](VALIDACAO_002_B_ESTACAO.md). Partida `a10a24196cd1de83d4b40e7d63a646de7e76db1c` na branch do PR #15. Mesmo R03 de `d9d971394de1f0de589696825d37381a117c6e94`. Seis aberturas do EXE e saídas 0, 114/114 verificações automatizadas. Delta documental em README, CHANGELOG, ROADMAP, CHECKPOINTS, PORTABILIDADE, TESTES_002_B_R03 e VALIDACAO_002_B_ESTACAO. Sem alteração da aplicação ou novo binário.
+
+O EXE leu o INI via Junction e rejeitou um valor de loja inválido. O contexto manual foi confirmado. Não depender da identificação automática positiva em TROCA-ARQ. A avaliação passiva da 002-C pode prosseguir após integração interna conferida, com Issue e branch próprias. Para ensaio real, faltam isolamento dos destinos, fluxo sintético seguro e comprovação dos cinco elos do ACBr. Preservar pendências de auditoria e homologação, principalmente HI-04-OC01, TE-11 e TF-10. Manter #11 aberta, PR #12 preservado e main intacta.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 002-B — Validação do candidato na estação (23/12/2026)
+
+- Seis execuções do R03 com saída normal, seleção manual, revalidação, bloqueios e edição simulada. [Cobertura e limitações](docs/VALIDACAO_002_B_ESTACAO.md). Identificação automática positiva e aceite final pendentes.
+
 ### 002-B — Validação local R03 (23/12/2026)
 
 - O executor reprova eventos de rede gerenciados na execução principal e na reabertura. Dois controles HTTP em memória confirmam a saída de erro.

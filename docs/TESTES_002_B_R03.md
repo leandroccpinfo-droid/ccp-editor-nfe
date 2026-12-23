@@ -1,5 +1,7 @@
 # 002-B · R03 — revisão técnica e auditoria local
 
+**Continuidade na própria estação.** A [validação posterior](VALIDACAO_002_B_ESTACAO.md) registra os ensaios do EXE e substitui a condição anterior de retomada. Preservam-se os resultados deste relatório.
+
 **23/12/2026 · Codex · Etapa em desenvolvimento. Progressão bloqueada.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15) contra `integration/ckp-002-continuo`. Base `328196c6fe925c48faa3cf8fe683526e6560b40e`. Código da R02 em `6bb319444f587c60a14dea4b2f3453b4f07f59d3`. Testes e [candidato R03](PORTABILIDADE.md#publicação-r03) em `d9d971394de1f0de589696825d37381a117c6e94`. Windows Professional 26H2 x64 26300.10251, token não elevado, SDK 10.0.405. Ambiente de desenvolvimento.
 
 ## Revisão do diff
