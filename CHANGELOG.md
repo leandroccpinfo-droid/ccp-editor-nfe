@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 002-C — Preparação do ensaio acompanhado no SGL-3000 (23/12/2026)
+
+- [Observação passiva e testes de posse](docs/TESTES_002_C.md#preparação-do-ensaio-acompanhado). Testes da instrumentação em separado do ensaio real. Sem ativação do controle operacional ou mudança no editor.
+
 ### 002-C — Preparação da visualização sem transmissão (23/12/2026)
 
 - [Critérios C01 a C08 e roteiro do operador](docs/TESTES_002_C.md). O procedimento informado distingue a pausa no emissor, a retirada do controle próprio e o OK manual. Ensaio real pendente.

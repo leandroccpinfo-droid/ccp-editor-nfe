@@ -4,12 +4,12 @@
 
 ## Roteiro único para o operador
 
-1. **Antes de abrir a nota**, indicar emissor, loja NN, pasta XML e identificação da massa sintética autorizada. Reservar a estação e o controle comum a todas as lojas para uma única sessão. Combinar com o técnico como interromper com segurança se houver falha. Aguardar a conferência do técnico. Não criar o DEBUG manualmente.
+1. **Antes de abrir a nota no SGL-3000**, indicar a descrição fictícia que identifica a massa e combinar a mudança visível. Explicar ao técnico a sequência de recuperação antes e depois de uma alteração, inclusive como verificar a interrupção sem envio. Manter a reserva e aguardar a conferência do técnico. Não criar o DEBUG manualmente.
 2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher exclusivamente **Visualização da NF-e** da massa combinada. Se a tela oferecer emissão ou envio, não prosseguir.
 3. **No primeiro alerta, parar.** Avisar o técnico e manter a janela aberta, sem clicar em OK. Aguardar a identificação do XML, a revisão da mudança sintética e a conferência da retirada do controle próprio.
 4. **Somente após a confirmação explícita do técnico**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Informar o resultado, a presença ou ausência do texto combinado na visualização e qualquer aviso adicional. Não confirmar outras ações automaticamente.
 
-**Se surgir uma divergência em qualquer passo**, interromper as ações e avisar o técnico. Não clicar em OK para cancelar, não fechar à força e não apagar arquivos. Ainda não foi informado um procedimento seguro de cancelamento. Não iniciar uma sessão que possa ficar sem recuperação.
+**Se surgir uma divergência em qualquer passo**, interromper as ações, avisar o técnico e seguir exclusivamente a recuperação previamente confirmada. Não usar OK para cancelar, não fechar à força nem apagar arquivos por iniciativa própria.
 
 ## Relato operacional e alcance
 
@@ -30,13 +30,44 @@ Incluir a entrada na linha de base antes de novo ensaio. Não abrir, remover, re
 | ID | Prova mínima na estação | Situação após o esclarecimento |
 | --- | --- | --- |
 | C01 | Conferir versões, instâncias, processos e canais novamente antes de iniciar. Identificar o emissor efetivo. | Inventário anterior preservado. AFM e SGL presentes. Inicialmente sem processos candidatos. Depois, dois associados ao SGL e um monitor. Controle e canais consultados ausentes nos dois momentos. |
-| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial. Loja, instalação do monitor e pasta conferidas. Falta vincular a visualização ao processo emissor da sessão. |
-| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | Modo informado e operador disponível. Pendentes reserva exclusiva, massa e marcador sintéticos autorizados e conduta segura diante de falha. |
+| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial. Vínculo SGL, loja e monitor confirmado pelo responsável. Processos na mesma sessão e diretórios locais conferidos. Revalidar e correlacionar a geração com a operação acompanhada. |
+| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | Reserva, operador, massa autorizada e existência de recuperação confirmados. Aguardar sequência concreta de recuperação e identificação da amostra. Revalidar imediatamente antes de armar. |
 | C04 | Registrar instante da solicitação, geração do XML e primeiro alerta no emissor. Observar o alerta parado e confirmar que o XML da sessão já existe, sem assinatura, antes de qualquer edição. | Não executado. |
 | C05 | Comprovar origem e completude, caracterizar nome e extensão reais, verificar modelo 55 e ausência de assinatura e autorização. | Apenas o nome preexistente foi conferido. Prova no primeiro alerta pendente. |
 | C06 | Revisar uma única mudança autorizada, verificar persistência em disco e demonstrar que o fluxo consumiu a nova versão. Concluir a prova de releitura somente após C07 e C08. | Não executado. |
 | C07 | Verificar posse, remover apenas o controle próprio e confirmar ausência. Observar estado da janela antes do OK manual e registrar a retomada depois dele. | Não executado. A retirada sozinha não demonstra retomada. |
 | C08 | Confirmar visualização da mesma nota com o marcador novo e verificar ausência de transmissão em toda a operação. | Não executado. A confirmação verbal do modo não comprova o resultado. |
+
+## Preparação do ensaio acompanhado
+
+**23/12/2026 · Codex · estação atual, Windows x64, PowerShell 7.7.1.** Autorização específica para acompanhar somente a visualização no SGL-3000 da loja indicada. Não executar o AFM nem comandos fiscais. Preservar todos os arquivos anteriores. A raiz XML que antes continha um arquivo estava vazia na nova consulta. A quantidade de processos do SGL passou de dois para um. Desconhecemos a causa dessas mudanças. A sessão anterior não constitui linha de base da próxima.
+
+O monitor ativo estava na instalação confirmada. O gerenciador do SGL e o monitor compartilhavam a sessão do Windows. Sem redirecionamento observado nas pastas examinadas, sem controle comum e sem arquivos de canal nas bases consultadas. O responsável garantiu exclusividade. A conferência local é pontual e precisa ser renovada.
+
+**Sondagem em repouso, 17h15min26s a 17h15min31s, horário de Brasília.** A [sonda passiva](../tests/002-C/Observar-Visualizacao.ps1) acompanhou a raiz XML da loja e os nomes ENT.TXT e SAI.TXT em quatro bases do monitor e na do SGL. Nove coletas, maior intervalo medido de 950 ms incluindo a primeira coleta. Sem eventos nesses arquivos, descendentes identificados, conexões TCP ou pontos UDP observados nos processos acompanhados. Nenhum acionamento. Sem leitura de XML, comandos ou retornos operacionais.
+
+Para repetir, usar uma tabela sincronizada vazia por sessão e iniciar a sonda em Start-ThreadJob com os parâmetros PastaXml, Bases, Raizes (IDs dos processos) e Estado, nessa ordem. Verificar a primeira amostra antes da ação. Registrar o resumo em cada transição. Incluir a operação inteira até a prévia e conferência final. Sinalizar Estado.Parar, aguardar o término e conferir Estado.Encerrado, Resumo.Falha, RaizAusente, contagens e intervalos. Falha, perda de processo ou evento ambíguo exigem interrupção e avaliação. Usar só pastas locais previamente conferidas.
+
+**Cobertura.** FileSystemWatcher recebe notificações de nomes e gravações, sem identificar o autor, o conteúdo ou leituras. Eventos podem se repetir ou se perder. Get-CimInstance identifica descendentes por amostragem. Um PID reutilizado pode causar atribuição indevida. Get-NetTCPConnection e Get-NetUDPEndpoint mostram pontos de rede, sem identificar operação ou destino fiscal. Processos breves, caminhos não cobertos, filas internas e conexões entre coletas podem escapar. O log Security estava sem acesso, Sysmon indisponível na consulta e o canal operacional DNS desativado. Não houve mudança de configuração. Correlacionar com evidências da mesma operação, inclusive comandos, retornos e filas. Na falta de cobertura suficiente manter C08 inconclusivo.
+
+### Testes dos instrumentos
+
+Executados na raiz da árvore de continuação em processos separados.
+
+```powershell
+pwsh -NoProfile -File tests/002-C/Testar-Observacao.ps1
+pwsh -NoProfile -File tests/002-C/Testar-PosseTemporaria.ps1
+pwsh -NoProfile -File tests/002-C/Testar-AmostraVisualizacao.ps1
+```
+
+| Teste | Esperado e observado | Resultado |
+| --- | --- | --- |
+| [O01 a O07](../tests/002-C/Testar-Observacao.ps1) | Pasta exclusiva inicialmente sem eventos. Detectadas criação, alteração, renomeação, exclusão e atividade nos dois canais artificiais. Saída sem nomes da massa. Pasta inexistente sinalizou falha. | 7/7 no Windows |
+| O08 a O11 | Tabelas simuladas associaram TCP ao descendente e UDP à raiz, ignoraram outro PID, sinalizaram ausência da raiz e falha de consulta. | 4/4 simulados, sem envio |
+| [F01 a F07](../tests/002-C/Testar-PosseTemporaria.ps1) | Arquivo vazio em TEMP exclusivo. Conferidos volume, índice, tamanho e vínculo único. Segunda criação, escrita e exclusão concorrentes recusadas. Retirada pelo handle original e ausência confirmadas. Fechar sem retirar preservou o arquivo. Handle encerrado recusado. | 7/7 no Windows |
+| [V01 a V19](#verificação-do-instrumento-de-c05) | Regressão da análise de nomes e bytes sintéticos. | 19/19 em memória |
+
+Na preparação de F01 a F07, uma constante ocultou o tipo Directory e impediu a compilação do ensaio. Renomeada para BackupSemantics antes da rodada aprovada. Nenhuma pasta residual dos ensaios detectada em TEMP. O teste F não aceita caminho operacional. Não demonstra compatibilidade do compartilhamento com o SGL ou posse em sessão real. Os resultados acima não aprovam C04 a C08 e não alteram a contagem da 002-B.
 
 ## Coleta técnica do ensaio mínimo
 

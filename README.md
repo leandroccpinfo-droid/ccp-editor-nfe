@@ -39,7 +39,7 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 
 **002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15), integrado somente na branch interna. A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente.
 
-**002-C em preparação para a prova real.** O responsável informou o modo **Visualização da NF-e** no AFM-3000 ou SGL-3000. Loja, instalação do monitor e pasta conferidas. A execução aguarda o vínculo com o emissor, exclusividade, massa sintética autorizada e recuperação segura. Não emitir ou transmitir. Consulte o [roteiro único para o operador](docs/TESTES_002_C.md#roteiro-único-para-o-operador) e a [matriz C01 a C08](docs/TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
+**002-C em preparação para a prova real.** Ensaio acompanhado autorizado exclusivamente na **Visualização da NF-e do SGL-3000**, com massa sintética e sessão exclusiva. Antes de criar o controle, combinar a recuperação passo a passo com o operador, identificar a amostra e repetir a conferência local. Não emitir ou transmitir. Consulte o [roteiro único para o operador](docs/TESTES_002_C.md#roteiro-único-para-o-operador) e a [matriz C01 a C08](docs/TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 
