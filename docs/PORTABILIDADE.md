@@ -293,3 +293,90 @@ Uma única autorização pode incluir as repetições previstas de publicação 
 1. Preparar cópia identificada do candidato final e roteiro por ID, incluindo as verificações diferidas. Usar o [padrão CCP](ROADMAP.md) em laboratório independente já offline, como usuário comum. Registrar ISO, edição, versão, build, arquitetura e inventário que comprove ausência prévia do Desktop Runtime .NET 10. Não alterar a estação, rede ou ACLs para obter o resultado.
 2. Registrar regressão funcional e visual, abertura, código de saída, extração de DLLs, arquivos auxiliares e resíduos. Remover apenas a cópia de teste identificada no roteiro, preservando publicações e caches compartilhados. Distinguir extração do runtime, persistência de preferências e tentativas de comunicação. Documentar limites da auditoria.
 3. Comparar as evidências anteriores com a versão final, repetir por impacto, registrar o parecer humano e preservar o histórico de cada candidato. Um novo hash exige nova avaliação da cobertura. Não transferir o aceite humano entre publicações.
+
+---
+
+# Publicação local e portabilidade — 002-B
+
+**21/12/2026 — publicação de desenvolvimento; homologação independente pendente.**
+
+Saída exclusiva: `artifacts/002-B/win-x64/CCP.EditorNFe.exe` · 140.624.932 bytes · SHA-256 `5615C2B34A801905D9B610C7B0D4F46F776A6FA6C12D63374B76DD9002B2D472`.
+
+Windows 11 Pro 26H2 26300.10251 x64, SDK 10.0.405, usuário sem elevação. Restore bem-sucedido e build Release da solução com zero avisos e zero erros. Comandos e resultados por caso em [TESTES_002_B.md](TESTES_002_B.md). Publicação local às 16:04:14 pelo perfil WinX64 inalterado, com apenas o destino de saída explícito para preservar as publicações anteriores.
+
+- `dotnet publish src/CCP.EditorNFe/CCP.EditorNFe.csproj -c Release -p:PublishProfile=WinX64 -o artifacts/002-B/win-x64` terminou com sucesso, sem avisos ou erros reportados.
+- Distribuição: somente o EXE self-contained single-file, win-x64, sem trimming, com extração nativa habilitada. Nenhum PDB, DLL ou ICO ao lado. Não distribuir o executor de testes.
+- O SHA-256 da cópia em pasta temporária exclusiva coincidiu com a publicação. A cópia foi removida sem execução e a publicação foi preservada. ICO original conferido: `F780CD2102D86F55E3E3D18EAC651EBADB0B4380268B229A5FF1FBFDF803BA27`.
+- A automação WPF foi executada pelo projeto de testes, com ambiente sintético. O EXE distribuível não foi aberto na estação para evitar consultar caminhos operacionais reais. Extração, código de saída do EXE, funcionamento offline e sem runtime, conferência visual e remoção após uso ainda dependem do laboratório corporativo. Não extrapolar os resultados de 001-G ou 002-A.
+
+## Publicação R02
+
+**22/12/2026, 15:34:57 (horário local) — desenvolvimento, sem release.** Windows Professional 26H2, 26300.10251 x64, SDK 10.0.405. [Regressão e homologação pendente](TESTES_002_B_R02.md). Perfil WinX64, projeto da aplicação, XAML e ícone preservados. Self-contained, single-file, extração nativa habilitada, sem trimming. Não distribuir o executor.
+
+| Rodada | Caminho relativo | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| R01 | `artifacts/002-B/win-x64/CCP.EditorNFe.exe` | 140.624.932 | `5615C2B34A801905D9B610C7B0D4F46F776A6FA6C12D63374B76DD9002B2D472` |
+| R02 | `artifacts/002-B/R02/win-x64/CCP.EditorNFe.exe` | 140.633.124 | `AB479F71F6A74FE1BC73E2F856515252E77846A4C6B6BE8FFC58DD64C82D973D` |
+
+Cada saída continha somente o EXE. O destino R02 não existia antes da publicação. A R01 teve tamanho, inventário e hash idênticos antes e depois. Na R01 o EXE veio de ed2a681; o ajuste de TE-12 posterior não alterou a aplicação. O uso humano de outra cópia da R01 consta em [HI-08](TESTES_002_B.md#homologação-r01).
+
+```powershell
+dotnet publish src/CCP.EditorNFe/CCP.EditorNFe.csproj -c Release -p:PublishProfile=WinX64 -o artifacts/002-B/R02/win-x64
+Get-ChildItem -Force -LiteralPath artifacts/002-B/R02/win-x64
+Get-FileHash -LiteralPath artifacts/002-B/R02/win-x64/CCP.EditorNFe.exe -Algorithm SHA256
+```
+
+Publicação concluída (saída 0, sem erro ou aviso reportado). Comando histórico: não reutilizar o diretório já preenchido.
+
+### Procedência local sem commit
+
+Branch `feature/002-b-configuracao-operacional`, HEAD `3b8507c1fc13610c1379352e4a4e9a6b7c0ea105`, main `abc485a41391fa2203c6e6cdad0821f9b4a8ce4c`. **O HEAD sozinho não reproduz esta publicação.** Duas diferenças locais em src, ambas incorporadas:
+
+| Fonte | Estado contra HEAD | SHA-256 dos bytes locais |
+| --- | --- | --- |
+| [InitialIni.cs](../src/CCP.EditorNFe/InitialIni.cs) | Novo | `F2A7B06E85DC9EABD53E2B6D17895E184061F3A3EE6160910D0CDB0F2542F501` |
+| [WindowsOperationalEnvironment.cs](../src/CCP.EditorNFe/WindowsOperationalEnvironment.cs) | Modificado | `6D9FF834C6916D01BFD1CD361CB1A36EFBAD144172D20AD047B206971CBBB723` |
+
+Inventários conferidos antes e depois da publicação. Para cada escopo, usar `git ls-files --cached --others --exclude-standard -- <escopo>` na raiz, ordenar os caminhos relativos com barras / por ordem ordinal, concatenar por arquivo o SHA-256 hexadecimal maiúsculo dos bytes locais, dois espaços, caminho e LF (inclusive no último). Calcular SHA-256 do manifesto UTF-8 sem BOM. Conversão de finais de linha altera esses identificadores.
+
+- src (17 arquivos): `DB724157C77B8EC262BAB8D6F4DCADE7AE7C68953B41D8A91A7AF616E754C06F`.
+- tests (7 arquivos, não distribuídos): `7E4101C5ECEE02561CD0E9C9AF5EB39F89C978A8AAC8D011B91405718D2B5A66`. Novo JunctionTests.cs; alterações no projeto de testes, OperationalTests.cs, Program.cs, SyntheticEnvironment.cs e WindowsTests.cs. Documentação consolidada após a publicação.
+- Assembly da aplicação win-x64: 601.600 bytes, SHA-256 `B9A3FDC338B8F76CD3862CA1F5347D650303A8778D5072346039A41473F0F4D8`. Sequência integral encontrada no EXE a partir do deslocamento 10.260.480 (base zero). Inspeção de metadados: origem literal igual à constante operacional, Read sem argumentos, sem métodos parciais de sincronização e sem a classe de fixture. O nome parcial BeforeReading encontrado fora do assembly é parte de CloseXamlWriterBeforeReading do framework; não é o método do executor.
+
+### Extração controlada e remoção
+
+Em uma raiz temporária local exclusiva, cópia e publicação tiveram o mesmo hash. Somente no processo filho, `DOTNET_BUNDLE_EXTRACT_BASE_DIR` apontou para outra pasta da fixture, com diagnósticos habilitados e `DOTNET_DefaultDiagnosticPortSuspend=1` para aguardar antes do código gerenciado. Observou-se a porta diagnóstica local do PID e nenhuma janela. Não houve comando de retomada. A amostra de módulos não confirmou CoreCLR, nem houve mensagem textual de suspensão. O executor externo interrompeu deliberadamente a cópia (código -1); **não foi teste de abertura WPF ou saída normal do EXE**. Ver [suspensão do runtime](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/diagnostic-port) e [extração single-file](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview).
+
+| DLL extraída | Bytes |
+| --- | ---: |
+| D3DCompiler_47_cor3.dll | 4.741.488 |
+| PenImc_cor3.dll | 157.992 |
+| PresentationNative_cor3.dll | 1.235.240 |
+| vcruntime140_cor3.dll | 124.544 |
+| wpfgfx_cor3.dll | 1.956.648 |
+| **Total (5)** | **8.215.912** |
+
+Somente o EXE na pasta da cópia. Hash novamente conferido antes da remoção. A cópia, a extração dedicada e a raiz foram removidas por comando, com ausência confirmada e publicação íntegra. Nenhum cache compartilhado foi removido. A extração do runtime não é persistência de loja ou XML. Registros e caches do Windows não foram auditados globalmente; a origem de eventuais resíduos exige atribuição por processo e operação. TF-09 local não encerra HR02-15, TE-11 ou TF-10.
+
+## Publicação R03
+
+**Atualização posterior à publicação.** Ver [seis execuções e extração efetiva na estação](VALIDACAO_002_B_ESTACAO.md). As limitações no fim desta seção descrevem o momento da publicação.
+
+**23/12/2026 · Candidato local de desenvolvimento.** Branch `feature/002-b-continuacao-r02`, commit `d9d971394de1f0de589696825d37381a117c6e94`, árvore e índice limpos ao publicar. Windows Professional 26H2 x64 26300.10251, SDK 10.0.405. [Execução e pendências](TESTES_002_B_R03.md). Destino novo na árvore de continuação. Não repetir o comando no mesmo destino.
+
+```powershell
+dotnet publish src/CCP.EditorNFe/CCP.EditorNFe.csproj -c Release -p:PublishProfile=WinX64 -o artifacts/002-B/R03/win-x64
+Get-ChildItem -Force artifacts/002-B/R03/win-x64
+Get-FileHash artifacts/002-B/R03/win-x64/CCP.EditorNFe.exe -Algorithm SHA256
+```
+
+Saída 0. Único arquivo `artifacts/002-B/R03/win-x64/CCP.EditorNFe.exe` com **140.633.124 bytes**, SHA-256 `016B97338EB757C07FFE4D92535856913F2A250AB0E4DD99248443DD6266C8E9`. Mesmo tamanho da R02 e hash distinto. Cópia exclusiva conferida por tamanho e hash, removida sem execução, ausência e hash da publicação reconferidos. Sem anexos binários.
+
+Manifestos pelo método da R02, calculados sobre os bytes locais.
+
+- 17 arquivos de fontes, `DB724157C77B8EC262BAB8D6F4DCADE7AE7C68953B41D8A91A7AF616E754C06F`.
+- 9 arquivos de testes, `076736A9EF20494A9BFDFFB225EB3EB65D2C2A71547A37D399FFE0ABF14C4074`.
+
+**Inspeção estática.** Cabeçalho PE AMD64. Perfil WinX64 autocontido preservado. Localizados no EXE os bytes de runtimeconfig com Microsoft.NETCore.App e Microsoft.WindowsDesktop.App 10.0.16, System.Private.CoreLib e as cinco bibliotecas nativas listadas na R02. O assembly da aplicação de 601.600 bytes coincide integralmente no deslocamento 10.260.480 e tem SHA-256 `33A49AC8EDB79FB7B7860CFFFCC8461E8DE256FF95FB5989BF8E4B6B04530454`. A consulta por PEReader encontrou o leitor InitialIni. Não encontrou tipos do executor ou referências diretas a System.Net, Registry ou Process no assembly da aplicação. Os imports nativos inspecionados dizem respeito a consultas de arquivo, volumes, token e permissões. A inspeção não cobre chamadas indiretas do framework.
+
+A busca pela sequência completa da DLL avulsa coreclr.dll não encontrou cópia literal. O prefixo de 10.258.944 bytes comparado a singlefilehost.exe difere em quatro bytes. A conferência de empacotamento não comprova a execução sem runtime prévio. Não se abriu o EXE nos caminhos operacionais da estação. Extração efetiva, abertura, operação offline, saída normal, resíduos e homologação independente da R03 estão pendentes.
