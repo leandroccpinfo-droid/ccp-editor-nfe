@@ -17,15 +17,23 @@ Segundo o responsável, a presença de `C:\TEMPOR\DEBUG.txt` vazio antes de visu
 
 O emissor coordena o fluxo informado. Atribuir cada evento ao processo de fato observado. Não presumir que o ACBrMonitorPLUS pausa, relê ou retoma. O inventário anterior de INIs continua pertinente para concorrência. Não substitui o caminho aprovado na 002-B. A simulação do R03 não cria o controle e não serve como acionamento da 002-C.
 
+### Conferência posterior do nome informado
+
+Em 23/12/2026 o responsável indicou a loja, a pasta padrão correspondente e um arquivo atribuído a uma visualização anterior. Confirmou disponibilidade do operador. Em leitura, o executável do monitor ativo pertencia à instalação indicada. A pasta XML era local e convencional. O único XML na raiz correspondia exatamente ao nome informado. Havia dois processos associados ao SGL e um monitor. As sondagens não encontraram o controle nem os arquivos de canal nas bases consultadas. A presença dos processos não identifica quem produziu o arquivo nem demonstra exclusividade.
+
+**Formato observado em uma entrada preexistente** — um grupo de **44 dígitos** seguido de `-nfe.xml`, sem grupo independente de 35. Este exemplo diverge da hipótese inicial. Não validar uma chave por comprimento nem impor esse padrão a outros arquivos. Não foram coletados o conteúdo, o hash do documento ou os dígitos para publicação. A geração e o estado no primeiro alerta ainda não foram observados.
+
+Incluir a entrada na linha de base antes de novo ensaio. Não abrir, remover, renomear ou alterar o arquivo preexistente. Não usá-lo como massa sintética por inferência. Se a operação puder sobrescrevê-lo, utilizar outra massa sintética autorizada com destino distinto e comprovado ou manter o ensaio bloqueado.
+
 ## Critérios revisados e evidências exigidas
 
 | ID | Prova mínima na estação | Situação após o esclarecimento |
 | --- | --- | --- |
 | C01 | Conferir versões, instâncias, processos e canais novamente antes de iniciar. Identificar o emissor efetivo. | Inventário anterior preservado. AFM e SGL presentes. Inicialmente sem processos candidatos. Depois, dois associados ao SGL e um monitor. Controle e canais consultados ausentes nos dois momentos. |
-| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial. Quatro pastas XML convencionais. Loja da sessão ainda sem confirmação. Não selecionar por conveniência. |
-| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | Modo informado. Bloqueado por falta das garantias da sessão e de conduta segura se a operação falhar. |
+| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial. Loja, instalação do monitor e pasta conferidas. Falta vincular a visualização ao processo emissor da sessão. |
+| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | Modo informado e operador disponível. Pendentes reserva exclusiva, massa e marcador sintéticos autorizados e conduta segura diante de falha. |
 | C04 | Registrar instante da solicitação, geração do XML e primeiro alerta no emissor. Observar o alerta parado e confirmar que o XML da sessão já existe, sem assinatura, antes de qualquer edição. | Não executado. |
-| C05 | Comprovar origem e completude, caracterizar nome e extensão reais, verificar modelo 55 e ausência de assinatura e autorização. | Não executado no emissor. Exercitado apenas o instrumento de observação. |
+| C05 | Comprovar origem e completude, caracterizar nome e extensão reais, verificar modelo 55 e ausência de assinatura e autorização. | Apenas o nome preexistente foi conferido. Prova no primeiro alerta pendente. |
 | C06 | Revisar uma única mudança autorizada, verificar persistência em disco e demonstrar que o fluxo consumiu a nova versão. Concluir a prova de releitura somente após C07 e C08. | Não executado. |
 | C07 | Verificar posse, remover apenas o controle próprio e confirmar ausência. Observar estado da janela antes do OK manual e registrar a retomada depois dele. | Não executado. A retirada sozinha não demonstra retomada. |
 | C08 | Confirmar visualização da mesma nota com o marcador novo e verificar ausência de transmissão em toda a operação. | Não executado. A confirmação verbal do modo não comprova o resultado. |
@@ -48,6 +56,8 @@ O emissor coordena o fluxo informado. Atribuir cada evento ao processo de fato o
 
 ## Verificação do instrumento de C05
 
+Para metadados, usar `-SomenteNome` com o nome local sem caminho, sem passar bytes. O indicador `Formato44NFe` exige exatamente 44 dígitos ASCII e sufixo `-nfe.xml`, sem distinguir maiúsculas. É descritivo e não seleciona o arquivo. Nessa modalidade, a leitura consta como não solicitada e os campos de tamanho, estrutura e proteção ficam nulos. Reservar `-Amostra` exclusivamente a bytes sintéticos já autorizados e vinculados.
+
 O [instrumento de observação](../tests/002-C/Medir-AmostraVisualizacao.ps1) recebe nome sem caminho e bytes de uma amostra sintética já identificada, somente em memória. Não procura arquivos, edita, grava, remove controle ou interage com janelas. Usa System.Xml com DTD proibida, resolução externa desativada e limite local de 16 MiB. Relata indicadores mínimos de estrutura e proteção. Não comprova origem, validade fiscal, esquema completo, ausência de assinatura externa ou completude do processamento.
 
 Comando executado em PowerShell 7.7.1 na raiz da árvore de continuação.
@@ -57,6 +67,8 @@ pwsh -NoProfile -File tests/002-C/Testar-AmostraVisualizacao.ps1
 ```
 
 Em 23/12/2026 o Codex executou os [15 controles artificiais](../tests/002-C/Testar-AmostraVisualizacao.ps1), todos aprovados. V01 a V05 e V14 distinguiram nome simples, prefixo, extensão, grupos de 35, 36 e 44 dígitos. V06, V07 e V15 recusaram truncamento, DTD e raiz adicional. V08 e V09 detectaram sinais de assinatura ou protocolo. V10 a V12 distinguiram estrutura incompleta, modelo diferente e amostra vazia. V13 conferiu que a saída não reproduz o nome ou o conteúdo do exemplo. Nenhum resultado conta como execução de C04 a C08 ou como regressão da 002-B.
+
+Na rodada complementar de 23/12, Codex executou o mesmo comando no PowerShell 7.7.1 com **19/19 aprovados**. V16 a V19 verificaram o novo formato sintético, ausência de leitura e de reprodução dos dígitos, sufixos e variantes recusadas. V01 a V15 passaram novamente. A aplicação de `-SomenteNome` à entrada indicada registrou grupo 44 e sufixo correspondente. Não somar rodadas nem registrar esse resultado como aprovação integral de C05.
 
 ## Histórico anterior ao esclarecimento
 
