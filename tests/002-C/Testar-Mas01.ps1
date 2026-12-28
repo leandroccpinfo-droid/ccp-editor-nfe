@@ -28,12 +28,13 @@ foreach ($caso in @(
     @('M08', $a.Replace('<total/>', '<total/><Signature/>')),
     @('M09', $a.Replace('<total/>', '<total/><protNFe/>')),
     @('M10', $a.Replace('</NFe>', '')),
-    @('M11', '<!DOCTYPE NFe>' + $exemplo),
+    @('M11', ('<!DOCTYPE NFe>' + $exemplo)),
     @('M12', $a.Replace($alfa, " $alfa")),
     @('M13', $a.Replace('Ação', $alfa)),
     @('M14', $a.Replace('<total/>', '<total>PRODUTO TESTE BET&#65;</total>')),
     @('M18', $a.Replace('</prod>', '<xProd>OUTRO</xProd></prod>'))
 )) {
+    if ($caso.Count -ne 2) { throw 'Par de teste inválido' }
     $id, $entrada = $caso
     Verificar-Resultado $id (!(Comparar-Exemplo $entrada $entrada.Replace($alfa, $beta)))
 }
