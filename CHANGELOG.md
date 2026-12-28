@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 002-C — Visualização acompanhada na loja 01 (28/12/2026)
+
+- [C05 reprovado por falta do item](docs/TESTES_002_C.md#visualização-acompanhada-na-loja-01). REC-01 concluída com o XML intacto e retomada manual. Sem comprovação de edição, releitura ou ausência de transmissão.
+- Instrumentos MAS-01 parametrizados para a loja 01 e regressão histórica da 04. A mudança de cenário não altera o aplicativo.
+
 ### 002-C — Recuperação e massa de visualização (28/12/2026)
 
 - Registrados [REC-01, REC-02 e MAS-01](docs/REQUIREMENTS.md#recuperação-e-massa-do-ensaio) e seus efeitos na 002-D e na 002-H. Restauração após falha de gravação permanece pendente.

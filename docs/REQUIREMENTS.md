@@ -35,7 +35,9 @@ Para a 002-C usar exclusivamente **Visualização da NF-e** com massa sintética
 | --- | --- |
 | REC-01 | Se a edição não puder ser feita, o processamento já iniciado deve chegar ao estado terminal sem a alteração pretendida. Nem o emissor nem o monitor oferecem cancelamento intermediário. |
 | REC-02 | Após editar, o processamento também segue até o fim. Um erro pode aparecer só no término. Não encerrar processos, parar serviços ou forçar o fechamento de janelas. A restauração do original após falha de gravação permanece sem comprovação. |
-| MAS-01 | Alterar uma única descrição sintética de produto de `PRODUTO TESTE ALFA` para `PRODUTO TESTE BETA`. Preservar integralmente os demais campos. Conferir BETA na prévia da mesma operação. |
+| MAS-01 | Na loja 01, trocar uma única descrição sintética de `PRODUTO 1` para `PRODUTO TESTE BETA`. Preservar integralmente os demais campos. Conferir BETA na prévia da mesma operação. |
+
+**Alteração de cenário de 28/12/2026.** O responsável substituiu a loja 04 pela 01 para este ensaio. A entrada anterior `PRODUTO TESTE ALFA` permanece na regressão histórica da loja 04. Não alterar a seleção de loja, os caminhos padrão ou as regras de negócio da 002-B. Na loja 01 usar somente **Visualizar NF** no SGL0525 em HML, sem emissão ou envio. A configuração de homologação não bloqueia transmissões por si. Resultado em [C05](TESTES_002_C.md#visualização-acompanhada-na-loja-01).
 
 Descartar uma mudança em memória não interrompe o emissor. A conclusão operacional não autoriza envio, remoção automática do controle nem restauração. Aplicar a [conduta por estado](SECURITY.md#encerramento-e-recuperação). Um erro final não demonstra ausência de transmissão.
 

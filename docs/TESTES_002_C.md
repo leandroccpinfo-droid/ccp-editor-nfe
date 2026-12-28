@@ -1,15 +1,52 @@
 # 002-C · Depuração na visualização do AFM-3000 ou SGL-3000
 
-**28/12/2026 · Codex · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Procedimento e massa definidos. SGL e monitor ausentes na nova conferência. Criar o controle somente após confirmar C02 e C03 na sessão ativa.
+**28/12/2026 · Codex e operador · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Ensaio acompanhado encerrado por REC-01. C05 reprovado. Etapas dependentes bloqueadas.
 
 ## Roteiro único para o operador
 
-1. **Preparar o SGL-3000 na loja reservada** com a massa `PRODUTO TESTE ALFA`, sem iniciar a operação. Manter a estação e o controle comuns às lojas em uso exclusivo. Avisar quando estiver pronto. Não criar o DEBUG manualmente.
-2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher exclusivamente **Visualização da NF-e** da massa combinada. Se a tela oferecer emissão ou envio, não prosseguir.
+1. **Antes de repetir**, conferir no SGL0525 da loja 01 por que o item não apareceu na prévia. Preparar outra nota sintética com destino livre, produto efetivamente incluído uma única vez na grade, quantidade e valor conferidos, descrição `PRODUTO 1` e BETA ausente. Reservar a estação e o controle entre lojas. Aguardar o técnico sem criar DEBUG.
+2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher uma vez **Visualizar NF** em HML. Se a tela oferecer emissão ou envio, não prosseguir.
 3. **No primeiro alerta, parar.** Avisar o técnico e manter a janela aberta, sem clicar em OK. Aguardar a identificação do XML, a revisão da mudança sintética e a conferência da retirada do controle próprio.
 4. **Somente após a confirmação explícita do técnico no fluxo normal**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Conferir `PRODUTO TESTE BETA` na prévia da mesma nota. Informar o resultado terminal, inclusive eventual erro, aviso ou indicação de envio. Não confirmar outras ações automaticamente.
 
 **Se surgir uma divergência**, manter a pausa se ainda existir e informar o estado ao técnico. Aplicar [REC-01 ou REC-02](SECURITY.md#encerramento-e-recuperação) conforme o arquivo e o controle verificados. A operação iniciada deve chegar ao término mesmo sem a edição. Não há cancelamento intermediário. Não fechar à força, parar serviços ou apagar arquivos por iniciativa própria.
+
+## Visualização acompanhada na loja 01
+
+**28/12/2026 · MAS-01 · horário de Brasília.** Ao retomar o cenário da loja 04, Get-Process e Get-CimInstance identificaram o único monitor na instalação 01. A divergência impediu o acionamento na 04. O responsável alterou explicitamente o ensaio para a loja 01. A 04 continua como histórico e regressão sintética. Não houve troca automática de loja no editor.
+
+| Hora | Evidência observada |
+| --- | --- |
+| 12h24 a 12h27 | SGL 1.0.0 e monitor 1.4.0.531 na mesma sessão, instalação 01 e diretórios convencionais confirmados. SGL0525 identificada por título, sem leitura da grade pelo agente. Operador confirmou o produto uma vez, BETA ausente, botão disponível, reserva exclusiva e ausência de fila. Verificações nativas da 002-B aprovadas. Pasta XML vazia, controle e canais consultados ausentes. |
+| 12h27min34s a 12h27min57s | Observação ativa antes do acionamento. Revalidados processos, configuração, controle e diretórios. Criado DEBUG vazio por criação exclusiva. Mantido o handle original. Nenhuma interação automatizada com janelas. |
+| 12h28min30s | Após a solicitação de visualização ao operador, uma criação de XML e uma notificação de alteração. O instante exato do clique não foi capturado. Nome com 44 dígitos e sufixo `-nfe.xml`, sem grupo independente de 35. Parte numérica coerente com o Id interno. |
+| 12h28min39s em diante | Operador confirmou a primeira pausa. Observadas janelas adicionais do SGL e indicação de HML. Leituras locais por handle sem seguir redirecionamento, um vínculo, pares estáveis por identidade e comparação integral de bytes. XML lido até o fim. Modelo 55 e tpAmb igual a 2. Sem item ou descrição. Nenhuma edição ou cópia para substituição. |
+| 12h32min03s | Após confirmação expressa do operador para REC-01, revalidados pausa, metadados e posse. Retirada manualmente comandada do único controle próprio pelo handle original. Ausência confirmada por ControlAbsent. A janela continuou aberta. Só então foi solicitado OK manual. |
+| 12h32min37s a 12h33min29s | Mudança nas janelas do SGL e do monitor. O operador confirmou a prévia após o OK, sem PRODUTO 1, BETA, erro ou indicação de envio. Releitura com o mesmo resultado estrutural e mesmos metadados. Controle ausente, arquivo preservado. Observação encerrada. |
+
+**Causa da recusa.** A raiz era `nfeProc` sem namespace. Dentro dela havia uma NFe e uma infNFe. Não havia `det`, `prod`, `cProd` ou `xProd`. O único nome iniciado por det era `detPag`, de pagamento. A abertura completa pelo parser não comprova completude da nota. Nenhum elemento de assinatura XMLDSig, Signature, SignatureValue, protNFe, infProt ou nProt foi encontrado. O envoltório mantém o bloqueio de segurança. Sua presença não demonstra assinatura ou autorização. Não houve validação fiscal nem determinação da causa da falta do produto.
+
+**Ambiente e comunicação.** A leitura compartilhada do INI indicou o código de homologação na seção WebService, coerente com a confirmação do operador, o título e o XML. O [manual do monitor](https://acbr.sourceforge.io/ACBrMonitor/WebServices.html) descreve a configuração do destino. Não confundir o [código do INI com o da nota](https://www.projetoacbr.com.br/forum/profile/2488-hintz/content/page/3/?type=forums_topic_post). Nenhum comando fiscal foi emitido pelo agente. A sonda terminou sem falha, com 766 amostras, intervalo máximo medido de 1015 ms, um descendente observado e 15 notificações em canais. Houve arquivo de saída durante a pausa. Não houve leitura do conteúdo dos canais. Nenhum ponto TCP ou UDP dos processos acompanhados apareceu nas amostras. Atividades breves e filas internas podem escapar. Não foi possível excluir transmissão por evidência independente.
+
+**Limitação do supervisor de ensaio.** A rotina normal de retirada reutilizava as condições iniciais de repouso. Eventos nos canais e um descendente impediam usar esse percurso. A REC-01 foi conduzida separadamente após confirmação do operador. Por diagnóstico local do próprio processo PowerShell de teste, o técnico recuperou a referência ao objeto ainda aberto, conferiu sua identidade, o arquivo vazio, a pausa e o destino sem alteração e solicitou a retirada pelo mesmo objeto. Não houve exclusão por caminho, depuração do SGL ou do monitor, ou liberação automática. Não contar como aprovação da rotina normal. Antes de repetir, separar a verificação inicial da recuperação assistida e testar os dois percursos com atividade simulada.
+
+**Correção posterior em teste.** O [parecer da sonda](../tests/002-C/Avaliar-Sonda.ps1) distingue início, revisão e REC-01. Atividade anterior ao início suspende o ensaio. Depois do acionamento exige-se conferência de processos e canais. Na recuperação, o parecer exige pausa, original e decisão confirmados antes de orientar a conferência da posse. Não há retirada automática. Os testes F08 a F16 reproduzem a decisão com contagens simuladas e objeto real em TEMP, incluindo bloqueios por rede e criação ambígua. O12 e O13 conferem atividade no início e sonda encerrada. Novas execuções dos scripts de posse e observação passaram em 16/16 e 13/13. O percurso assistido ainda precisa ser acompanhado na estação em eventual novo ensaio.
+
+**Próximo ensaio.** Preservar o arquivo desta sessão e toda entrada anterior. Só iniciar com destino distinto comprovado e item efetivamente incluído. Não inventar produto ausente, reconstruir o documento, remover o envoltório ou enfraquecer a validação para viabilizar C06. Caso se repita o formato incompatível, identificar a etapa em que o emissor disponibiliza o documento completo antes de propor outra intervenção.
+
+### Instrumentos parametrizados
+
+Os [perfis de teste](../tests/002-C/Massas-Mas01.psd1) limitam os pares autorizados. Passar `-Loja 01` ou `-Loja 04` ao comparador e à análise com `-Mas01`. Na 01 a substituição acrescenta nove bytes UTF-8. Comparar a proposta integral com a única troca prevista. Exigir ambiente HML inequívoco no XML padrão. O diagnóstico por nome local permite compreender uma recusa, sem autorizar gravação. O perfil 04 só reproduz os testes anteriores.
+
+```powershell
+pwsh -NoProfile -File tests/002-C/Testar-Mas01.ps1 -Loja 01
+pwsh -NoProfile -File tests/002-C/Testar-Mas01.ps1 -Loja 04
+pwsh -NoProfile -File tests/002-C/Testar-AmostraVisualizacao.ps1
+pwsh -NoProfile -File tests/002-C/Testar-PosseTemporaria.ps1
+pwsh -NoProfile -File tests/002-C/Testar-Observacao.ps1
+```
+
+Em 28/12, Windows x64 e PowerShell 7.7.1, Codex executou M01 a M30 da 01 (30/30), M01 a M20 da 04 (20/20), V01 a V25 (25/25), F01 a F07 (7/7) e O01 a O11 (11/11). M21 a M30 verificaram extensão, HML ausente, duplicado, contraditório ou de produção, texto parcial, perfil incorreto, byte adicional, envoltório e sinal de assinatura. V20 a V25 distinguiram pagamento, itens, proteção, ambiente e diagnóstico indisponível. Dados artificiais em memória e TEMP. Os testes compartilhados não devem ser somados como critérios novos. As regressões após a pausa complementam o diagnóstico e não substituem a observação original.
 
 ## Reavaliação em 28 de dezembro
 
@@ -60,14 +97,14 @@ Incluir a entrada na linha de base antes de novo ensaio. Não abrir, remover, re
 
 | ID | Prova mínima na estação | Situação após o esclarecimento |
 | --- | --- | --- |
-| C01 | Conferir versões, instâncias, processos e canais novamente antes de iniciar. Identificar o emissor efetivo. | Inventário anterior preservado. AFM e SGL presentes. Inicialmente sem processos candidatos. Depois, dois associados ao SGL e um monitor. Controle e canais consultados ausentes nos dois momentos. |
-| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial em 28/12. Associação confirmada pelo responsável e caminhos conferidos. Aguardar processos ativos na sessão reservada e confirmar a instalação efetiva. |
-| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | REC-01, REC-02 e MAS-01 definidos. Pendente a prontidão atual do SGL para concluir em visualização, reserva efetiva e observação ativa de processos, canais, filas e rede. |
-| C04 | Registrar instante da solicitação, geração do XML e primeiro alerta no emissor. Observar o alerta parado e confirmar que o XML da sessão já existe, sem assinatura, antes de qualquer edição. | Não executado. |
-| C05 | Comprovar origem e completude, caracterizar nome e extensão reais, verificar modelo 55 e ausência de assinatura e autorização. | Apenas o nome preexistente foi conferido. Prova no primeiro alerta pendente. |
-| C06 | Revisar uma única mudança autorizada, verificar persistência em disco e demonstrar que o fluxo consumiu a nova versão. Concluir a prova de releitura somente após C07 e C08. | Não executado. |
-| C07 | Verificar posse, remover apenas o controle próprio e confirmar ausência. Observar estado da janela antes do OK manual e registrar a retomada depois dele. | Não executado. A retirada sozinha não demonstra retomada. |
-| C08 | Confirmar visualização da mesma nota com o marcador novo e verificar ausência de transmissão em toda a operação. | Não executado. A confirmação verbal do modo não comprova o resultado. |
+| C01 | Conferir versões, instâncias, processos e canais antes de iniciar. | Aprovado para o inventário. SGL e um monitor correspondente. |
+| C02 | Vincular a loja, o emissor e o diretório convencional. Verificar consumidores e redirecionamentos. | Aprovado para a sessão 01. Diretórios conferidos, pasta inicialmente vazia e uma criação correlacionada à visualização. Não identifica o processo gravador isoladamente. |
+| C03 | Confirmar reserva, massa sintética, visualização, operador, acompanhamento e recuperação. | Atendido para iniciar. Grade e exclusividade confirmadas pelo operador, HML coerente e sonda ativa. A presença do produto no XML falhou em C05. |
+| C04 | Observar geração e pausa no primeiro alerta antes da assinatura. | Parcial. Primeiro alerta mantido com XML disponível e sem elementos de assinatura. Ordem exata no emissor e fase anterior à assinatura não demonstradas. |
+| C05 | Comprovar origem, padrão, completude e estado sem proteção. | Reprovado. Grupo de 44 e sufixo confirmados, modelo 55 em HML. Sem itens ou descrição e com envoltório bloqueado. |
+| C06 | Revisar, alterar uma descrição e demonstrar consumo da nova versão após C07 e C08. | Não executado por C05. Sem gravação e sem prova de releitura. |
+| C07 | Conferir posse, retirar controle próprio, observar pausa, OK manual e retomada. | Parcial. REC-01 observada até a prévia com retirada assistida e ausência confirmada. Falta o percurso normal após alteração. |
+| C08 | Confirmar BETA na mesma prévia e ausência de transmissão em toda a operação. | Não comprovado. Prévia sem os dois textos. Sem indício de envio nas medições disponíveis, com cobertura insuficiente para excluí-lo. |
 
 ## Preparação do ensaio acompanhado
 
