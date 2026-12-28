@@ -55,6 +55,31 @@ if ($Loja -eq '01') {
     Verificar-Resultado M29 (!(Comparar-Exemplo $a.Replace('<total/>','<total/><SignedInfo/>') $b.Replace('<total/>','<total/><SignedInfo/>')))
     $conflito = '<tpAmb>2</tpAmb><tpAmb xmlns="">1</tpAmb>'
     Verificar-Resultado M30 (!(Comparar-Exemplo $a.Replace($hml,$conflito) $b.Replace($hml,$conflito)))
+
+    function Medir-Quantidade([string]$Texto) {
+        & (Join-Path $PSScriptRoot 'Medir-AmostraVisualizacao.ps1') -Nome 'amostra.xml' -Mas01 -Loja 01 -Amostra ([Text.Encoding]::UTF8.GetBytes($Texto))
+    }
+    $comQuantidade = $exemplo.Replace('</prod>', '<qCom>1.2500</qCom></prod>')
+    Verificar-Resultado M31 ((Medir-Quantidade $comQuantidade).QuantidadeComercialOriginal -eq 'Positiva')
+    Verificar-Resultado M32 ((Medir-Quantidade $exemplo).QuantidadeComercialOriginal -eq 'Ausente')
+    Verificar-Resultado M33 ((Medir-Quantidade $comQuantidade.Replace('1.2500','0.0000')).QuantidadeComercialOriginal -eq 'Zero')
+    Verificar-Resultado M34 ((Medir-Quantidade $comQuantidade.Replace('1.2500','1,25')).QuantidadeComercialOriginal -eq 'Inconclusiva')
+    Verificar-Resultado M35 ((Medir-Quantidade $comQuantidade.Replace('</prod>','<qCom>2</qCom></prod>')).QuantidadeComercialOriginal -eq 'Inconclusiva')
+    Verificar-Resultado M36 ((Medir-Quantidade $comQuantidade.Replace($alfa,'OUTRO')).QuantidadeComercialOriginal -eq 'Produto ausente')
+    $outro = $varios.Replace('OUTRO</xProd>', 'OUTRO</xProd><qCom>1</qCom>')
+    Verificar-Resultado M37 ((Medir-Quantidade $outro).QuantidadeComercialOriginal -eq 'Ausente')
+    Verificar-Resultado M38 ((Medir-Quantidade $outro.Replace('OUTRO',$alfa)).QuantidadeComercialOriginal -eq 'Inconclusiva')
+    $protegido = Medir-Quantidade "<nfeProc>$comQuantidade</nfeProc>"
+    Verificar-Resultado M39 ($protegido.QuantidadeComercialOriginal -eq 'Positiva' -and $protegido.SinalDeProtecao -and $protegido.Marcador -eq 'Inconclusivo')
+    Verificar-Resultado M40 (($protegido | ConvertTo-Json) -notmatch '1\.2500|PRODUTO 1')
+    $dois = $exemplo.Replace($item, $item + $item.Replace("'1'", "'2'").Replace($alfa, 'OUTRO')).Replace('</prod>', '<qCom>2</qCom></prod>')
+    $envolvido = "<nfeProc>$dois</nfeProc>"
+    $medida = Medir-Quantidade $envolvido
+    Verificar-Resultado M41 ($medida.ItensDet -eq 2 -and $medida.DescricoesXProd -eq 2 -and $medida.QuantidadeComercialOriginal -eq 'Positiva' -and $medida.EnvoltorioNfeProc -and !$medida.SinalDeProtocolo -and !$medida.SinalDeAssinatura)
+    Verificar-Resultado M42 (!(Comparar-Exemplo $envolvido $envolvido.Replace($alfa,$beta)))
+    Verificar-Resultado M43 ((Medir-Quantidade $comQuantidade.Replace('<qCom>','<qCom xmlns="">')).QuantidadeComercialOriginal -eq 'Inconclusiva')
+    Verificar-Resultado M44 ((Medir-Quantidade $comQuantidade.Replace($alfa,"<texto>$alfa</texto>")).QuantidadeComercialOriginal -eq 'Inconclusiva')
+    Verificar-Resultado M45 (!(Comparar-Exemplo $dois $dois.Replace($alfa,$beta).Replace('<qCom>2</qCom>','<qCom>3</qCom>')))
 }
 
 # Exercício local da substituição, inclusive uma falha por compartilhamento.

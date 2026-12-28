@@ -44,6 +44,7 @@ if ($Mas01) {
     $massa = (Import-PowerShellDataFile (Join-Path $PSScriptRoot 'Massas-Mas01.psd1'))[$Loja]
     $resultado.Marcador = 'Inconclusivo'
     $resultado.HmlXml = $null
+    $resultado.QuantidadeComercialOriginal = 'Inconclusiva'
 }
 
 # Limite da análise local, sem alterar os requisitos de produto.
@@ -79,6 +80,30 @@ try {
     $resultado.SinalDeProtecao = $resultado.EnvoltorioNfeProc -or $resultado.SinalDeAssinatura -or $resultado.SinalDeProtocolo
     $resultado.EstruturaMinima = $null -ne $minimo
     $resultado.Leitura = 'Fim do XML'
+    if ($Mas01) {
+        # Evidência da massa, inclusive em documentos recusados. Nunca expor o valor.
+        $descricoes = $doc.SelectNodes("//*[local-name()='infNFe']/*[local-name()='det']/*[local-name()='prod']/*[local-name()='xProd']")
+        $originais = @($descricoes | Where-Object { $_.InnerText.Equals($massa.Original, [StringComparison]::Ordinal) })
+        if ($originais.Count -eq 0) {
+            $resultado.QuantidadeComercialOriginal = 'Produto ausente'
+        } elseif ($originais.Count -eq 1) {
+            $produto = $originais[0].ParentNode
+            $quantidades = $produto.SelectNodes("*[local-name()='qCom']")
+            if ($originais[0].ChildNodes.Count -eq 1 -and $originais[0].FirstChild.NodeType -eq 'Text' -and
+                $originais[0].NamespaceURI -ceq $produto.NamespaceURI -and
+                $produto.SelectNodes("*[local-name()='xProd']").Count -eq 1 -and
+                $produto.ParentNode.SelectNodes("*[local-name()='prod']").Count -eq 1) {
+                if (!$quantidades.Count) {
+                    $resultado.QuantidadeComercialOriginal = 'Ausente'
+                } elseif ($quantidades.Count -eq 1 -and $quantidades[0].NamespaceURI -ceq $produto.NamespaceURI -and
+                    $quantidades[0].ChildNodes.Count -eq 1 -and
+                    $quantidades[0].FirstChild.NodeType -eq 'Text' -and
+                    $quantidades[0].InnerText -cmatch '\A[0-9]+(?:\.[0-9]+)?\z') {
+                    $resultado.QuantidadeComercialOriginal = if ($quantidades[0].InnerText -match '[1-9]') { 'Positiva' } else { 'Zero' }
+                }
+            }
+        }
+    }
     if ($Mas01 -and $minimo -and !$resultado.SinalDeProtecao) {
         $itens = $minimo.SelectNodes('n:det[count(n:prod)=1]/n:prod[count(n:xProd)=1]/n:xProd', $ns)
         $ambiente = $minimo.SelectSingleNode("self::n:infNFe[count(n:ide)=1]/n:ide[count(n:tpAmb)=1]/n:tpAmb", $ns)
