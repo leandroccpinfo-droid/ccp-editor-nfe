@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 002-C — Investigação do envoltório nfeProc (28/12/2026)
+
+- [Relatório técnico e proposta DT-C05-01](docs/INVESTIGACAO_002_C_NFEPROC.md) com cronologia do monitor, evidências dos componentes, código de referência e XSD locais. Mantida a recusa de edição.
+- Adicionados E01 a E20 e corrigida a montagem da entrada com DTD em M11. Sem mudança no analisador ou aplicativo.
+
 ### 002-C — Conferência da quantidade após nova visualização (28/12/2026)
 
 - [Amostra sintética posterior](docs/TESTES_002_C.md#conferência-após-a-correção-da-quantidade) conferida somente em leitura. Diagnóstico de quantidade do produto-alvo incluído nos testes, com bloqueio de edição preservado.

@@ -39,7 +39,7 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 
 **002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15), integrado somente na branch interna. A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente.
 
-**002-C bloqueada em C05.** Em 28/12/2026, a primeira visualização acompanhada terminou sem edição por REC-01. Após a correção da quantidade, a [amostra posterior](docs/TESTES_002_C.md#conferência-após-a-correção-da-quantidade) apresentou dois produtos com quantidades positivas. O XML continua com envoltório `nfeProc` e a edição permanece bloqueada. Preservar o arquivo e identificar uma etapa segura de intervenção no emissor. Não emitir ou transmitir, inclusive em homologação. Consulte a [matriz C01 a C08](docs/TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
+**002-C bloqueada em C05.** A [investigação do envoltório nfeProc](docs/INVESTIGACAO_002_C_NFEPROC.md) indica que o SGL provavelmente prepara esse formato para a prévia. Ainda faltam a comprovação da etapa anterior à assinatura e o consumo de uma alteração. A DT-C05-01 é uma proposta. A edição permanece bloqueada. Não iniciar outra visualização, criar controle, emitir ou transmitir. Consulte a [matriz C01 a C08](docs/TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 
