@@ -23,6 +23,8 @@ A configuração é volátil. Cada troca de loja restaura o XML padrão, inclusi
 
 ## Depuração no emissor e ensaio da 002-C
 
+**Atualização de 28/12/2026.** As [regras RO-11 a RO-18](RETOMADA_002_C_LOJA_01.md#ro-11-a-ro-18) registram o relato sobre a geração por solicitação, a pasta temporária e o primeiro alerta do SGL0502B. Uma nova visualização da mesma nota pode gerar conteúdo diferente. Exigir pasta inicialmente vazia, criação nova e integridade restrita à mesma sessão. A presença na pasta não prova origem. A revisão da DT-C05-01 está limitada ao ensaio sintético da loja 01. Não alterar a regra do aplicativo ou extrapolar o resultado para emissão.
+
 **Informação do responsável em 23/12/2026, ainda sem comprovação no ensaio.** AFM-3000 e SGL-3000 consultam o controle vazio antes de iniciar a operação. O emissor apresenta alertas de depuração. A primeira janela permitiria editar o XML temporário já gerado na pasta da loja. O relato inicial mencionou 35 dígitos. A [conferência de um arquivo preexistente](TESTES_002_C.md#conferência-posterior-do-nome-informado) encontrou 44 dígitos seguidos de `-nfe.xml`. Confirmar o formato no primeiro alerta. Não inferir validade da chave, origem ou posse pelo nome.
 
 Para a 002-C usar exclusivamente **Visualização da NF-e** com massa sintética autorizada e sem transmissão. O responsável informa que a visualização utiliza a mesma pasta da emissão. Esse modo é distinto da configuração de ambiente fiscal. Não emitir, assinar para teste ou transmitir à SEFAZ. O [roteiro de comprovação](TESTES_002_C.md) separa as hipóteses da evidência observada.

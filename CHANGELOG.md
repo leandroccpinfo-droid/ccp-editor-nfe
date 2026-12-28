@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 002-C — Preparação da retomada na loja 01 (28/12/2026)
+
+- Registrados [RO-11 a RO-18, DT-C05-01 revisada e diagnóstico de esquema](docs/RETOMADA_002_C_LOJA_01.md).
+- Instrumento restrito à massa sintética, backup externo, revalidação e acompanhamento da resposta final. Regressão de 221 casos aprovada. Aplicativo e proteções gerais preservados. Ensaio operacional suspenso até confirmação específica.
+
 ### 002-C — Investigação do envoltório nfeProc (28/12/2026)
 
 - [Relatório técnico e proposta DT-C05-01](docs/INVESTIGACAO_002_C_NFEPROC.md) com cronologia do monitor, evidências dos componentes, código de referência e XSD locais. Mantida a recusa de edição.

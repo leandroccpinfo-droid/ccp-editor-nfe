@@ -80,6 +80,8 @@ O [analisador atual](../tests/002-C/Medir-AmostraVisualizacao.ps1) usa nomes loc
 
 ## DT-C05-01 — Proposta para decisão técnica
 
+**Registro histórico.** A [revisão posterior da DT-C05-01](RETOMADA_002_C_LOJA_01.md#dt-c05-01-revisada) prepara uma exceção exclusiva no instrumento sintético da loja 01. O aplicativo e o analisador geral permanecem inalterados.
+
 **Estado proposto, sem aprovação ou implementação.** Manter toda edição bloqueada neste formato. Reconhecer separadamente, em diagnóstico, uma possível representação intermediária do SGL. A classificação serve para investigar um fluxo documentado e não pode por si habilitar ações. Não remover nfeProc do conjunto de sinais de proteção.
 
 **Motivo e impacto.** O contrato atual recusa os dois exemplos antes de C06. Usar a conformidade de um documento final assinado como requisito único para identificar um rascunho excluiria também o estágio pretendido de edição. Aceitar um envoltório pelo nome ou pela falta de protocolo poderia, por outro lado, admitir uma cópia alterada de documento processado. A proposta afeta a classificação de C05 e os testes de 002-D, 002-E e 002-H. Não muda a 002-B, o editor, o modo de operação, a recuperação ou as autorizações do ciclo.

@@ -17,7 +17,7 @@ Iniciado em 14/12/2026, após a conclusão do CKP-001.
 | --- | --- | --- |
 | 002-A | Incorporação do ícone oficial da CCP | CONCLUÍDA |
 | 002-B | Configuração operacional de loja, caminhos e parâmetros | AGUARDANDO HOMOLOGAÇÃO FINAL · [validação consultiva](VALIDACAO_002_B_ESTACAO.md) |
-| 002-C | Comprovação do fluxo de depuração do emissor com ACBrMonitorPLUS | BLOQUEADA · [C05, estágio do XML e DT-C05-01 em análise](INVESTIGACAO_002_C_NFEPROC.md) |
+| 002-C | Comprovação do fluxo de depuração do emissor com ACBrMonitorPLUS | BLOQUEADA · [Retomada preparada, aguarda confirmação específica e condições de segurança](RETOMADA_002_C_LOJA_01.md) |
 | 002-D | Controle, identificação e isolamento de sessão | PLANEJADA |
 | 002-E | Leitura segura do XML e preservação do original | PLANEJADA |
 | 002-F | Editor funcional baseado no conteúdo real do XML | PLANEJADA |

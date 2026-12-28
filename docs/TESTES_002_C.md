@@ -2,15 +2,19 @@
 
 **28/12/2026 · Codex e operador · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Ensaio acompanhado encerrado por REC-01. C05 reprovado. Etapas dependentes bloqueadas.
 
+## Preparação da retomada na loja 01
+
+**Aguardar confirmação específica do responsável.** Não criar DEBUG, iniciar visualização ou usar arquivo preexistente. A [revisão DT-C05-01 e as regras RO-11 a RO-18](RETOMADA_002_C_LOJA_01.md) aplicam-se ao instrumento de ensaio sintético. Os 221 casos de preparação e regressão passaram. A pasta continha duas amostras na conferência. Ambas permaneceram somente em leitura. Revalidar C01 a C03 na retomada. C04 a C08 continuam sem comprovação integral.
+
 ## Investigação posterior do envoltório
 
 O [relatório técnico de 28/12](INVESTIGACAO_002_C_NFEPROC.md) correlaciona os dois registros da loja 01 com o log, os componentes presentes, os XSD e o código de referência do monitor. A hipótese mais forte é uma representação de trabalho preparada pelo SGL para a prévia. A [DT-C05-01](INVESTIGACAO_002_C_NFEPROC.md#dt-c05-01--proposta-para-decisão-técnica) não altera os critérios em vigor. E01 a E20 passaram com fragmentos em memória, preservada a recusa do envoltório. **O roteiro abaixo está suspenso durante a investigação. Não visualizar nem armar o controle.**
 
 ## Roteiro único para o operador
 
-1. **Antes de repetir**, identificar com o técnico a etapa do SGL0525 que disponibiliza um XML apto para edição. Reservar a estação e o controle entre lojas. Preparar na loja 01 outra nota sintética com destino livre, quantidade e valor conferidos, `PRODUTO 1` uma única vez e BETA ausente. Aguardar o técnico sem criar DEBUG.
+1. **Depois da confirmação específica**, reservar a estação e o controle entre lojas, sem fila. Pode usar a mesma nota sintética na loja 01. Conferir dois produtos, quantidades, valores e totais, `PRODUTO 1` uma única vez e BETA ausente. Aguardar a pasta vazia e a orientação do técnico. Não apagar arquivos nem criar DEBUG.
 2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher uma vez **Visualizar NF** em HML. Se a tela oferecer emissão ou envio, não prosseguir.
-3. **No primeiro alerta, parar.** Avisar o técnico e manter a janela aberta, sem clicar em OK. Aguardar a identificação do XML, a revisão da mudança sintética e a conferência da retirada do controle próprio.
+3. **Parar no primeiro alerta de SGL0502B.** Confirmar título ATIVO, mensagem RENOMEANDO ARQUIVO e botão OK. Avisar o técnico sem clicar. Manter a pausa para revisão e conferência da retirada do controle próprio. Se o alerta diferir, informar a divergência sem confirmar.
 4. **Somente após a confirmação explícita do técnico no fluxo normal**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Conferir `PRODUTO TESTE BETA` na prévia da mesma nota. Informar o resultado terminal, inclusive eventual erro, aviso ou indicação de envio. Não confirmar outras ações automaticamente.
 
 **Se surgir uma divergência**, manter a pausa se ainda existir e informar o estado ao técnico. Aplicar [REC-01 ou REC-02](SECURITY.md#encerramento-e-recuperação) conforme o arquivo e o controle verificados. A operação iniciada deve chegar ao término mesmo sem a edição. Não há cancelamento intermediário. Não fechar à força, parar serviços ou apagar arquivos por iniciativa própria.
@@ -122,7 +126,7 @@ Incluir a entrada na linha de base antes de novo ensaio. Não abrir, remover, re
 | C02 | Vincular a loja, o emissor e o diretório convencional. Verificar consumidores e redirecionamentos. | Aprovado para a sessão 01. Diretórios conferidos, pasta inicialmente vazia e uma criação correlacionada à visualização. Não identifica o processo gravador isoladamente. |
 | C03 | Confirmar reserva, massa sintética, visualização, operador, acompanhamento e recuperação. | Atendido para iniciar. Grade e exclusividade confirmadas pelo operador, HML coerente e sonda ativa. A presença do produto no XML falhou em C05. |
 | C04 | Observar geração e pausa no primeiro alerta antes da assinatura. | Parcial. Primeiro alerta mantido com XML disponível e sem elementos de assinatura. Ordem exata no emissor e fase anterior à assinatura não demonstradas. |
-| C05 | Comprovar origem, padrão, completude e estado sem proteção. | Reprovado na sessão acompanhada. A amostra posterior contém os dois produtos, mas mantém o envoltório bloqueado e não comprova o estado no alerta. |
+| C05 | Comprovar origem, padrão, completude e estado sem proteção. | Reprovado na sessão acompanhada. [Perfil sintético preparado](RETOMADA_002_C_LOJA_01.md#dt-c05-01-revisada). Nenhuma amostra preexistente comprova o estado no alerta ou permite edição. |
 | C06 | Revisar, alterar uma descrição e demonstrar consumo da nova versão após C07 e C08. | Não executado por C05. O comando recebe um caminho e há carga de arquivo no código de referência. Falta provar o consumo de bytes alterados no executável instalado. |
 | C07 | Conferir posse, retirar controle próprio, observar pausa, OK manual e retomada. | Parcial. REC-01 observada até a prévia com retirada assistida e ausência confirmada. Falta o percurso normal após alteração. |
 | C08 | Confirmar BETA na mesma prévia e ausência de transmissão em toda a operação. | Não comprovado. Prévia sem os dois textos. Não apareceu envio no trecho examinado. A primeira sonda terminou 15 segundos antes da resposta de impressão e não exclui transmissão. |
