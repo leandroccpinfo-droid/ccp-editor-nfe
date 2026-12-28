@@ -1,15 +1,46 @@
 # 002-C · Depuração na visualização do AFM-3000 ou SGL-3000
 
-**23/12/2026 · Codex · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Preparação técnica realizada. C02 e C03 ainda impedem criar o controle ou acionar a visualização.
+**28/12/2026 · Codex · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Procedimento e massa definidos. SGL e monitor ausentes na nova conferência. Criar o controle somente após confirmar C02 e C03 na sessão ativa.
 
 ## Roteiro único para o operador
 
-1. **Antes de abrir a nota no SGL-3000**, indicar a descrição fictícia que identifica a massa e combinar a mudança visível. Explicar ao técnico a sequência de recuperação antes e depois de uma alteração, inclusive como verificar a interrupção sem envio. Manter a reserva e aguardar a conferência do técnico. Não criar o DEBUG manualmente.
+1. **Preparar o SGL-3000 na loja reservada** com a massa `PRODUTO TESTE ALFA`, sem iniciar a operação. Manter a estação e o controle comuns às lojas em uso exclusivo. Avisar quando estiver pronto. Não criar o DEBUG manualmente.
 2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher exclusivamente **Visualização da NF-e** da massa combinada. Se a tela oferecer emissão ou envio, não prosseguir.
 3. **No primeiro alerta, parar.** Avisar o técnico e manter a janela aberta, sem clicar em OK. Aguardar a identificação do XML, a revisão da mudança sintética e a conferência da retirada do controle próprio.
-4. **Somente após a confirmação explícita do técnico**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Informar o resultado, a presença ou ausência do texto combinado na visualização e qualquer aviso adicional. Não confirmar outras ações automaticamente.
+4. **Somente após a confirmação explícita do técnico no fluxo normal**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Conferir `PRODUTO TESTE BETA` na prévia da mesma nota. Informar o resultado terminal, inclusive eventual erro, aviso ou indicação de envio. Não confirmar outras ações automaticamente.
 
-**Se surgir uma divergência em qualquer passo**, interromper as ações, avisar o técnico e seguir exclusivamente a recuperação previamente confirmada. Não usar OK para cancelar, não fechar à força nem apagar arquivos por iniciativa própria.
+**Se surgir uma divergência**, manter a pausa se ainda existir e informar o estado ao técnico. Aplicar [REC-01 ou REC-02](SECURITY.md#encerramento-e-recuperação) conforme o arquivo e o controle verificados. A operação iniciada deve chegar ao término mesmo sem a edição. Não há cancelamento intermediário. Não fechar à força, parar serviços ou apagar arquivos por iniciativa própria.
+
+## Reavaliação em 28 de dezembro
+
+**Estação atual, 28/12/2026, a partir das 12h05 de Brasília.** O responsável esclareceu [REC-01, REC-02 e MAS-01](REQUIREMENTS.md#recuperação-e-massa-do-ensaio). Essas decisões substituem as pendências de definição de recuperação e de escolha de textos de 23/12. As medições anteriores continuam históricas.
+
+Get-Item, Get-ChildItem, Get-Process, Get-CimInstance e Get-Service localizaram os executáveis instalados do gerenciador SGL 1.0.0 e do monitor 1.4.0.531. Não foram encontrados processos candidatos nas sondagens nem serviço correspondente pelo nome consultado. A pasta XML estava vazia. Nenhum controle ou canal padrão nas bases examinadas. O INI consultado em leitura compartilhada ainda indica nomes relativos de entrada e saída. A localização efetivamente usada pelo processo permanece por conferir.
+
+As consultas da 002-B na DLL Release local passaram em DirectoryAt e Permissions na base do monitor, XML e TEMPOR, e em ControlAbsent. Disco local NTFS. Essas verificações não reservam as pastas nem garantem direitos sobre um XML futuro. Nenhum arquivo de prova foi criado nesses locais.
+
+**Decisão antes de armar.** A conclusão sem edição é compatível com a visualização informada se o original estiver íntegro e o operador conseguir manter a pausa e acompanhar a mesma operação sem envio. Após gravação, comprovar a versão persistida. Em falha, cessar intervenções automáticas e aplicar a [conduta por estado](SECURITY.md#encerramento-e-recuperação). Não depender de restauração para prosseguir. Sem o SGL e o monitor ativos, não foi possível associar os processos à sessão reservada, verificar o estado do emissor e das filas ou iniciar a observação da operação. Não criar DEBUG com base apenas nas pastas existentes. Não houve início de visualização ou interação automatizada.
+
+### Verificação de MAS-01
+
+Em Windows x64, PowerShell 7.7.1, executar na raiz da árvore funcional.
+
+```powershell
+pwsh -NoProfile -File tests/002-C/Testar-Mas01.ps1
+pwsh -NoProfile -File tests/002-C/Testar-AmostraVisualizacao.ps1
+pwsh -NoProfile -File tests/002-C/Testar-PosseTemporaria.ps1
+pwsh -NoProfile -File tests/002-C/Testar-Observacao.ps1
+```
+
+O [comparador](../tests/002-C/Comparar-Mas01.ps1) recebe somente bytes de duas amostras já identificadas. Exige um alvo literal único em det/prod/xProd no namespace previsto, o outro marcador ausente e igualdade byte a byte com a única substituição autorizada. O [analisador](../tests/002-C/Medir-AmostraVisualizacao.ps1) usa a opção `-Mas01` para classificar o marcador. A comparação cobre a representação em UTF-8 testada, sem reserialização. Não comprova validade fiscal, completude da nota, releitura pelo emissor ou autorização para gravar.
+
+| IDs | Verificação e resultado em 28/12, Codex |
+| --- | --- |
+| [M01 a M14, M18 a M20](../tests/002-C/Testar-Mas01.ps1) | 17/17 em memória. Aceitou só a troca prevista nos exemplos de um e vários produtos. Recusou ausência de alteração, alterações adicionais, campo ou marcador ambíguo, proteção, truncamento e DTD. |
+| M15 a M17 | 3/3 no Windows em TEMP exclusivo. Backup com hash igual. Substituição recusada por compartilhamento, código 32, e destino com hash original. Depois de retirar o bloqueio artificial, substituição e releitura corretas, backup preservado. |
+| V01 a V19, F01 a F07 e O01 a O11 | Regressões dos instrumentos anteriores com 19/19, 7/7 e 11/11 aprovados, respectivamente. O08 a O11 usam tabelas simuladas. Sem diretórios residuais desses testes na consulta a TEMP. |
+
+A primeira tentativa de M16 encontrou argumento de caminho vazio antes de exercitar o bloqueio. O PowerShell converteu `$null` em texto vazio. O teste passou a usar `[NullString]::Value` no terceiro parâmetro de File.Replace, pois a cópia já havia sido criada separadamente. A nova execução chegou ao erro de compartilhamento esperado. Não foi ensaiada restauração após falha parcial. Não repetir tentativas automaticamente no emissor.
 
 ## Relato operacional e alcance
 
@@ -30,8 +61,8 @@ Incluir a entrada na linha de base antes de novo ensaio. Não abrir, remover, re
 | ID | Prova mínima na estação | Situação após o esclarecimento |
 | --- | --- | --- |
 | C01 | Conferir versões, instâncias, processos e canais novamente antes de iniciar. Identificar o emissor efetivo. | Inventário anterior preservado. AFM e SGL presentes. Inicialmente sem processos candidatos. Depois, dois associados ao SGL e um monitor. Controle e canais consultados ausentes nos dois momentos. |
-| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial. Vínculo SGL, loja e monitor confirmado pelo responsável. Processos na mesma sessão e diretórios locais conferidos. Revalidar e correlacionar a geração com a operação acompanhada. |
-| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | Reserva, operador, massa autorizada e existência de recuperação confirmados. Aguardar sequência concreta de recuperação e identificação da amostra. Revalidar imediatamente antes de armar. |
+| C02 | Vincular a loja indicada pelo operador ao emissor e ao diretório convencional da instalação. Conferir ausência de redirecionamento, pasta de depuração e possíveis consumidores simultâneos. | Parcial em 28/12. Associação confirmada pelo responsável e caminhos conferidos. Aguardar processos ativos na sessão reservada e confirmar a instalação efetiva. |
+| C03 | Confirmar uso exclusivo entre lojas e emissores, massa sintética autorizada, modo de visualização, observação de eventual envio, operador e recuperação segura. Criar o controle somente após essas verificações. | REC-01, REC-02 e MAS-01 definidos. Pendente a prontidão atual do SGL para concluir em visualização, reserva efetiva e observação ativa de processos, canais, filas e rede. |
 | C04 | Registrar instante da solicitação, geração do XML e primeiro alerta no emissor. Observar o alerta parado e confirmar que o XML da sessão já existe, sem assinatura, antes de qualquer edição. | Não executado. |
 | C05 | Comprovar origem e completude, caracterizar nome e extensão reais, verificar modelo 55 e ausência de assinatura e autorização. | Apenas o nome preexistente foi conferido. Prova no primeiro alerta pendente. |
 | C06 | Revisar uma única mudança autorizada, verificar persistência em disco e demonstrar que o fluxo consumiu a nova versão. Concluir a prova de releitura somente após C07 e C08. | Não executado. |
@@ -71,7 +102,7 @@ Na preparação de F01 a F07, uma constante ocultou o tipo Directory e impediu a
 
 ## Coleta técnica do ensaio mínimo
 
-**Antes do acionamento.** Repetir as sondagens e validar a reserva com o operador. Registrar o conjunto inicial de arquivos apenas por metadados locais, sem abrir XMLs preexistentes. Preparar observação da pasta, dos processos, das filas de envio e da rede antes de visualizar. Definir dois textos fictícios distintos e curtos, visíveis na prévia, por exemplo `AMOSTRA ALFA` e `AMOSTRA BETA`. Confirmar previamente que o segundo não consta na massa. Não mudar identificadores, valores ou tributos.
+**Antes do acionamento.** Repetir as sondagens e validar a reserva com o operador. Registrar o conjunto inicial de arquivos apenas por metadados locais, sem abrir XMLs preexistentes. Preparar observação da pasta, dos processos, das filas de envio e da rede antes de visualizar. Usar exclusivamente MAS-01. Confirmar que BETA não consta na massa antes da alteração. Não mudar identificadores, valores ou tributos.
 
 **Controle.** Confirmar TEMPOR local sem redirecionamento. Criar vazio por criação exclusiva, sem truncar ou substituir. Se já existir, se houver corrida ou consulta inconclusiva, parar. Registrar identidade de volume e arquivo, conservar o vínculo com o objeto criado e verificar que o emissor pode consultá-lo. Não depender apenas de nome, tamanho, horário ou proprietário Windows. Se a posse não puder ser garantida até a remoção, não criar o controle. A aplicação da 002-B permanece somente para consulta.
 

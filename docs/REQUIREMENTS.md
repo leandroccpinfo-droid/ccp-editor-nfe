@@ -27,6 +27,18 @@ A configuração é volátil. Cada troca de loja restaura o XML padrão, inclusi
 
 Para a 002-C usar exclusivamente **Visualização da NF-e** com massa sintética autorizada e sem transmissão. O responsável informa que a visualização utiliza a mesma pasta da emissão. Esse modo é distinto da configuração de ambiente fiscal. Não emitir, assinar para teste ou transmitir à SEFAZ. O [roteiro de comprovação](TESTES_002_C.md) separa as hipóteses da evidência observada.
 
+## Recuperação e massa do ensaio
+
+**28/12/2026 · Decisões operacionais do responsável técnico.** Aplicam-se à visualização acompanhada no SGL-3000 da loja reservada. A prova do comportamento real continua na [matriz da 002-C](TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
+
+| ID | Conduta informada |
+| --- | --- |
+| REC-01 | Se a edição não puder ser feita, o processamento já iniciado deve chegar ao estado terminal sem a alteração pretendida. Nem o emissor nem o monitor oferecem cancelamento intermediário. |
+| REC-02 | Após editar, o processamento também segue até o fim. Um erro pode aparecer só no término. Não encerrar processos, parar serviços ou forçar o fechamento de janelas. A restauração do original após falha de gravação permanece sem comprovação. |
+| MAS-01 | Alterar uma única descrição sintética de produto de `PRODUTO TESTE ALFA` para `PRODUTO TESTE BETA`. Preservar integralmente os demais campos. Conferir BETA na prévia da mesma operação. |
+
+Descartar uma mudança em memória não interrompe o emissor. A conclusão operacional não autoriza envio, remoção automática do controle nem restauração. Aplicar a [conduta por estado](SECURITY.md#encerramento-e-recuperação). Um erro final não demonstra ausência de transmissão.
+
 ## Fluxo pretendido (não homologado)
 
 1. Abrir a ferramenta na máquina responsável pela emissão.

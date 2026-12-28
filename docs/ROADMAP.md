@@ -54,8 +54,9 @@ O registro definitivo de encerramento e as evidências da etapa 002-A estão doc
 | --- | --- |
 | 002-B | Revisar o diff da R02, comprovar os controles necessários ao próximo cenário e registrar a cobertura por ID na [matriz de pendências](CHECKPOINTS.md#pendências-da-r02). Não encerrar a Issue #11 antes da homologação independente. |
 | 002-C | Exigir autorização e base tecnicamente validada da 002-B. Levar adiante apenas pendências sem impacto impeditivo. Comprovar em ambiente autorizado o fluxo real do ACBr descrito em [pendências e riscos](#pendências-e-riscos). |
-| 002-D | Comprovar o fluxo do ACBr na 002-C e definir posse, isolamento, concorrência e recuperação antes das operações de controle. |
+| 002-D | Comprovar a 002-C e validar posse, isolamento e concorrência. Conforme [REC-01 e REC-02](REQUIREMENTS.md#recuperação-e-massa-do-ensaio), acompanhar o emissor até o estado terminal, inclusive sem edição. Não liberar automaticamente falhas ou estados incertos. |
 | 002-E a 002-H | Respeitar a sequência de leitura segura, edição, revisão e gravação. Comprovar vínculo com a sessão, completude, preservação do original e proteção contra concorrência antes das operações dependentes. Exigir backup, verificação da gravação e confirmação de posse antes de liberar o controle. |
+| 002-H | Em falha de substituição, distinguir original intacto, mudança verificada e destino inconclusivo. Preservar backup e controle. Avaliar a restauração em separado antes de depender dela. Não presumir reversão nem cancelamento. |
 | 002-I | Concentrar a homologação humana independente do produto final no padrão CCP. Reconciliar por ID todas as verificações diferidas e exigir aceite antes da conclusão. |
 
 A implementação original da 002-B segue a [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e a [matriz de testes](TESTES_002_B.md). Ver a [R02 em homologação](TESTES_002_B_R02.md) e o [ciclo autorizado](CHECKPOINTS.md#ciclo-funcional-ckp-002--002-b-a-002-i).
@@ -105,7 +106,7 @@ Consultar [PORTABILIDADE.md](PORTABILIDADE.md) para as evidências e os resultad
 
 ## Pendências e riscos
 
-- **Depuração no emissor.** Na 002-C, usar apenas a visualização de uma nota sintética no AFM-3000 ou SGL-3000. Observar XML temporário, primeiro alerta, estado sem assinatura, alteração controlada, remoção do controle próprio e OK manual. Comprovar releitura, retomada, reflexo na prévia e ausência de transmissão. Não inferir assinatura, autorização fiscal ou comportamento de emissão a partir da prévia.
+- **Depuração no emissor.** No ensaio atual da 002-C, usar apenas a visualização da MAS-01 no SGL-3000. Observar XML temporário, primeiro alerta, estado sem assinatura, alteração controlada, remoção do controle próprio e OK manual. Comprovar releitura, retomada, reflexo na prévia e ausência de transmissão. Não inferir assinatura, autorização fiscal ou comportamento de emissão a partir da prévia.
 - **Lojas e sessões:** verificar isolamento dos caminhos e vínculo entre controle, XML e sessão. O padrão do arquivo de controle não contém número de loja; não presumir que lojas na mesma máquina estejam isoladas. Definir evidência de posse e procedimento de recuperação.
 - **Integridade:** definir e testar critérios de completude, detecção de concorrência, preservação de conteúdo não editado, backup e substituição segura, inclusive sob falha de acesso ou interrupção.
 - **Regras fiscais:** delimitar validações estruturais e de consistência, identificação de documentos protegidos e dependências de chave, tributos e totais antes de produção.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 002-C — Recuperação e massa de visualização (28/12/2026)
+
+- Registrados [REC-01, REC-02 e MAS-01](docs/REQUIREMENTS.md#recuperação-e-massa-do-ensaio) e seus efeitos na 002-D e na 002-H. Restauração após falha de gravação permanece pendente.
+- Adicionada comparação da alteração sintética em memória e exercitada a substituição em diretório temporário exclusivo. Sem mudança no aplicativo.
+
 ### 002-C — Preparação do ensaio acompanhado no SGL-3000 (23/12/2026)
 
 - [Observação passiva e testes de posse](docs/TESTES_002_C.md#preparação-do-ensaio-acompanhado). Testes da instrumentação em separado do ensaio real. Sem ativação do controle operacional ou mudança no editor.

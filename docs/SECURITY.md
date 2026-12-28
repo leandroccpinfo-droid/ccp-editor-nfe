@@ -13,7 +13,18 @@ Requisitos para a implementação futura, não controles já implementados.
 
 ## Encerramento e recuperação
 
-Na [visualização da 002-C](TESTES_002_C.md), a retirada do controle próprio e o OK manual do primeiro alerta são eventos separados. O operador só confirma depois da verificação da alteração e da retirada segura. **OK não é cancelamento.** O responsável confirmou a existência de recuperação segura. Antes de criar o controle compartilhado, confirmar com o operador os passos concretos diante de falha, inclusive após a edição. Revalidar a exclusividade entre emissores e lojas e o vínculo com uma massa sintética autorizada. Em falha, parar o ensaio e seguir exclusivamente a sequência confirmada. Diante de dúvida, preservar a janela, o controle e os arquivos e comunicar o responsável. Não automatizar o alerta ou apagar o controle por caminho sem comprovar identidade e posse.
+Segundo [REC-01 e REC-02](REQUIREMENTS.md#recuperação-e-massa-do-ensaio), a recuperação operacional é acompanhar a conclusão pelo emissor, inclusive se a edição falhar. Não há cancelamento intermediário. **OK é uma ação manual de continuidade.** A retirada do controle não substitui o OK. Não forçar janelas, processos ou serviços.
+
+**Antes de armar**, revalidar loja, diretórios, reserva entre lojas, ausência de controle e de operações concorrentes, massa MAS-01, modo exclusivamente de visualização e possibilidade de acompanhar o fluxo até o fim sem envio. O operador deve poder manter a pausa durante a conferência. Se houver risco de emissão, fila de envio ou avanço sem possibilidade de conferir o arquivo, não iniciar. O ensaio não induz falhas no emissor. Testar falhas apenas em TEMP.
+
+| Situação observada | Conduta durante a visualização |
+| --- | --- |
+| Antes do início | Sem acionamento, não há processamento a concluir. Não assumir controle alheio. |
+| REC-01 ou edição só em memória | Interromper a edição. Verificar se o original da sessão segue íntegro e inalterado. Informar ao operador que a visualização deverá terminar com o original. Não registrar alteração ou releitura como aprovada. |
+| REC-02 com gravação verificada | Distinguir a alteração conferida do resultado no emissor. No percurso normal, após revisão, backup e releitura, retirar exclusivamente o controle próprio por identidade, conferir ausência e observar a pausa até o OK manual. Acompanhar até o resultado terminal. |
+| Falha de gravação, perda de posse, arquivo inesperado ou resultado inconclusivo | Parar intervenções automáticas. Preservar controle, destino, backup e evidências. Informar o último estado verificável. Não apagar, repetir a gravação, restaurar, liberar ou orientar OK às cegas. O responsável conduz a resolução conforme o estado observado antes da continuidade manual segura. |
+
+Em qualquer falha, não retirar automaticamente o controle. Uma substituição recusada só permite afirmar que o original permaneceu íntegro após comparação com a cópia verificada. O backup é uma salvaguarda. Sua existência não comprova restauração nem permite sobrescrever o destino. Se a pausa já terminou, registrar o resultado efetivo e não repetir a operação. Verificar a ausência de transmissão independentemente de sucesso, erro ou prévia visível.
 
 Fechar a aplicação não deve remover silenciosamente o controle. Em sessão interrompida, apresentar ao suporte a loja, os caminhos e o estado verificável do XML, do backup e do controle. Não retomar por mera presença do arquivo nem repetir automaticamente a substituição. Quando a posse ou o estado não puder ser comprovado, preservar os arquivos e solicitar conferência do operador.
 
