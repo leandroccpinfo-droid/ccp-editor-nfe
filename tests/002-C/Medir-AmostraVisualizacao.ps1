@@ -5,6 +5,7 @@
 param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Nome,
     [Parameter(Mandatory, ParameterSetName = 'Conteudo')][AllowEmptyCollection()][byte[]]$Amostra,
+    [Parameter(ParameterSetName = 'Conteudo')][switch]$Mas01,
     [Parameter(Mandatory, ParameterSetName = 'Nome')][switch]$SomenteNome
 )
 
@@ -31,6 +32,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Nome') {
     return [pscustomobject]$resultado
 }
 $resultado.Bytes = $Amostra.Length
+if ($Mas01) { $resultado.Marcador = 'Inconclusivo' }
 
 # Limite da análise local, sem alterar os requisitos de produto.
 if ($Amostra.Length -eq 0 -or $Amostra.Length -gt 16MB) {
@@ -55,6 +57,25 @@ try {
     $resultado.SinalDeProtecao = $null -ne $protecao
     $resultado.EstruturaMinima = $null -ne $minimo
     $resultado.Leitura = 'Fim do XML'
+    if ($Mas01 -and $minimo -and !$protecao) {
+        $itens = $minimo.SelectNodes('n:det[count(n:prod)=1]/n:prod[count(n:xProd)=1]/n:xProd', $ns)
+        $alfa = 'PRODUTO TESTE ALFA'
+        $beta = 'PRODUTO TESTE BETA'
+        # Correlacionar o texto literal com um único campo simples, sem reserializar.
+        $texto = $doc.DocumentElement.InnerText
+        foreach ($par in @(@($alfa, $beta, 'Original'), @($beta, $alfa, 'Alterado'))) {
+            $valor, $outro, $estado = $par
+            $alvos = @($itens | Where-Object {
+                $_.ChildNodes.Count -eq 1 -and $_.FirstChild.NodeType -eq 'Text' -and
+                $_.InnerText.Equals($valor, [StringComparison]::Ordinal)
+            })
+            if ($alvos.Count -eq 1 -and !$texto.Contains($outro) -and
+                $texto.IndexOf($valor, [StringComparison]::Ordinal) -eq
+                $texto.LastIndexOf($valor, [StringComparison]::Ordinal)) {
+                $resultado.Marcador = $estado
+            }
+        }
+    }
 }
 catch [Xml.XmlException] {
     # Mensagens do parser podem conter dados da amostra.
