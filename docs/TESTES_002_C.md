@@ -4,12 +4,29 @@
 
 ## Roteiro único para o operador
 
-1. **Antes de repetir**, conferir no SGL0525 da loja 01 por que o item não apareceu na prévia. Preparar outra nota sintética com destino livre, produto efetivamente incluído uma única vez na grade, quantidade e valor conferidos, descrição `PRODUTO 1` e BETA ausente. Reservar a estação e o controle entre lojas. Aguardar o técnico sem criar DEBUG.
+1. **Antes de repetir**, identificar com o técnico a etapa do SGL0525 que disponibiliza um XML apto para edição. Reservar a estação e o controle entre lojas. Preparar na loja 01 outra nota sintética com destino livre, quantidade e valor conferidos, `PRODUTO 1` uma única vez e BETA ausente. Aguardar o técnico sem criar DEBUG.
 2. **Só após a confirmação do técnico de que o controle próprio foi criado**, escolher uma vez **Visualizar NF** em HML. Se a tela oferecer emissão ou envio, não prosseguir.
 3. **No primeiro alerta, parar.** Avisar o técnico e manter a janela aberta, sem clicar em OK. Aguardar a identificação do XML, a revisão da mudança sintética e a conferência da retirada do controle próprio.
 4. **Somente após a confirmação explícita do técnico no fluxo normal**, clicar pessoalmente uma vez em **OK** no primeiro alerta. Conferir `PRODUTO TESTE BETA` na prévia da mesma nota. Informar o resultado terminal, inclusive eventual erro, aviso ou indicação de envio. Não confirmar outras ações automaticamente.
 
 **Se surgir uma divergência**, manter a pausa se ainda existir e informar o estado ao técnico. Aplicar [REC-01 ou REC-02](SECURITY.md#encerramento-e-recuperação) conforme o arquivo e o controle verificados. A operação iniciada deve chegar ao término mesmo sem a edição. Não há cancelamento intermediário. Não fechar à força, parar serviços ou apagar arquivos por iniciativa própria.
+
+## Conferência após a correção da quantidade
+
+**28/12/2026 · Loja 01 · leitura autorizada de amostra sintética preexistente.** O operador esclareceu que havia omitido a quantidade na primeira tentativa. Informou ter corrigido a quantidade, reaberto o SGL, incluído um segundo produto e realizado nova visualização. A geração das 12h38 ocorreu fora do acompanhamento. A conferência posterior não permite determinar o estado desse arquivo no primeiro alerta.
+
+Na consulta das 12h39, a instância do SGL tinha mudado. Havia um XML com metadados diferentes da primeira execução. A entrada anterior já não era identificável pelos metadados registrados. Não foi possível estabelecer se houve substituição, exclusão ou mudança de nome. O agente não realizou essas operações. Após confirmação do escopo pelo operador, foram feitas leituras compartilhadas por handle, sem seguir redirecionamento, com identidade e bytes iguais em cada par. Tamanho e horário de gravação permaneceram estáveis nas verificações. Nenhuma criação de DEBUG ou solicitação de visualização pelo agente nessa conferência.
+
+| Verificação | Observado |
+| --- | --- |
+| Documento | Modelo 55, tpAmb de homologação, um grupo de 44 dígitos e sufixo esperado. Id interno coerente com o nome. |
+| Produtos | Dois elementos det com números de item distintos, duas descrições e duas quantidades comerciais positivas. Um único `PRODUTO 1` com quantidade positiva. BETA ausente. A quantidade exata não foi comparada com a grade do emissor. |
+| Estrutura | Raiz nfeProc sem namespace, NFe e infNFe internas no namespace esperado. Sem sinais de assinatura XML ou protocolo nas consultas. O envoltório mantém o bloqueio. |
+| Alcance | A inclusão dos produtos foi constatada na nova amostra. Não se observaram a pausa, a prévia nem os canais durante sua geração. Não classificar como uma segunda execução acompanhada, edição ou prova de ausência de envio. |
+
+O [analisador](../tests/002-C/Medir-AmostraVisualizacao.ps1) agora distingue quantidade positiva, zero, ausente, produto ausente ou resultado inconclusivo para a descrição original de MAS-01. Verifica o qCom no mesmo prod da descrição sem retornar o valor. Esse diagnóstico não autoriza alteração e não recalcula valores. Reutilizados os comandos dos [instrumentos parametrizados](#instrumentos-parametrizados) para Testar-Mas01 e Testar-AmostraVisualizacao. Em Windows x64, PowerShell 7.7.1, Codex confirmou 45/45 no perfil 01, 20/20 no 04 e 25/25 do analisador. M31 a M45 cobrem ausência, zero, quantidade ambígua, associação ao produto correto, múltiplos itens, namespace, preservação do bloqueio e recusa de alteração adicional. Sem diretório residual de MAS-01 em TEMP.
+
+**Pendência atual.** Identificar se há uma etapa da visualização que produza um XML completo, sem proteção e anterior à assinatura. Preservar esta amostra, não retirar o envoltório e não repetir a operação sobre o mesmo destino. A primeira execução e a matriz abaixo mantêm seus resultados históricos.
 
 ## Visualização acompanhada na loja 01
 
@@ -101,7 +118,7 @@ Incluir a entrada na linha de base antes de novo ensaio. Não abrir, remover, re
 | C02 | Vincular a loja, o emissor e o diretório convencional. Verificar consumidores e redirecionamentos. | Aprovado para a sessão 01. Diretórios conferidos, pasta inicialmente vazia e uma criação correlacionada à visualização. Não identifica o processo gravador isoladamente. |
 | C03 | Confirmar reserva, massa sintética, visualização, operador, acompanhamento e recuperação. | Atendido para iniciar. Grade e exclusividade confirmadas pelo operador, HML coerente e sonda ativa. A presença do produto no XML falhou em C05. |
 | C04 | Observar geração e pausa no primeiro alerta antes da assinatura. | Parcial. Primeiro alerta mantido com XML disponível e sem elementos de assinatura. Ordem exata no emissor e fase anterior à assinatura não demonstradas. |
-| C05 | Comprovar origem, padrão, completude e estado sem proteção. | Reprovado. Grupo de 44 e sufixo confirmados, modelo 55 em HML. Sem itens ou descrição e com envoltório bloqueado. |
+| C05 | Comprovar origem, padrão, completude e estado sem proteção. | Reprovado na sessão acompanhada. A amostra posterior contém os dois produtos, mas mantém o envoltório bloqueado e não comprova o estado no alerta. |
 | C06 | Revisar, alterar uma descrição e demonstrar consumo da nova versão após C07 e C08. | Não executado por C05. Sem gravação e sem prova de releitura. |
 | C07 | Conferir posse, retirar controle próprio, observar pausa, OK manual e retomada. | Parcial. REC-01 observada até a prévia com retirada assistida e ausência confirmada. Falta o percurso normal após alteração. |
 | C08 | Confirmar BETA na mesma prévia e ausência de transmissão em toda a operação. | Não comprovado. Prévia sem os dois textos. Sem indício de envio nas medições disponíveis, com cobertura insuficiente para excluí-lo. |

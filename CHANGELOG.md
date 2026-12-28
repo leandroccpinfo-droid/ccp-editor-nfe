@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 002-C — Conferência da quantidade após nova visualização (28/12/2026)
+
+- [Amostra sintética posterior](docs/TESTES_002_C.md#conferência-após-a-correção-da-quantidade) conferida somente em leitura. Diagnóstico de quantidade do produto-alvo incluído nos testes, com bloqueio de edição preservado.
+
 ### 002-C — Visualização acompanhada na loja 01 (28/12/2026)
 
 - [C05 reprovado por falta do item](docs/TESTES_002_C.md#visualização-acompanhada-na-loja-01). REC-01 concluída com o XML intacto e retomada manual. Sem comprovação de edição, releitura ou ausência de transmissão.
