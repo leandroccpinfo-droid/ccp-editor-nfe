@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory)][string]$PastaXml,
     [Parameter(Mandatory)][string[]]$Bases,
     [Parameter(Mandatory)][int[]]$Raizes,
-    [Parameter(Mandatory)][hashtable]$Estado
+    [Parameter(Mandatory)][hashtable]$Estado,
+    [string]$DiretorioSonda = $PSScriptRoot
 )
 $ErrorActionPreference = 'Stop'
 $vigias = [Collections.Generic.List[IO.FileSystemWatcher]]::new()
@@ -18,6 +19,7 @@ $resumo = [ordered]@{
     TcpObservado = $false; UdpObservado = $false
     CriacoesXml = 0; AlteracoesXml = 0; ExclusoesXml = 0; RenomeacoesXml = 0
     PrimeiraCriacao = $null; EventosCanal = 0; Falha = $false
+    Entradas = 0; Saidas = 0; EventosLog = 0; FimCoberto = $false
 }
 
 function Adicionar-Vigia([string]$Pasta, [string]$Grupo) {
@@ -33,6 +35,9 @@ function Adicionar-Vigia([string]$Pasta, [string]$Grupo) {
     else {
         $vigia.Filters.Add('ENT.TXT')
         $vigia.Filters.Add('SAI.TXT')
+        $vigia.Filters.Add('ENT.TMP')
+        $vigia.Filters.Add('SAI.TMP')
+        $vigia.Filters.Add('LOG.TXT')
     }
     foreach ($tipo in 'Created','Changed','Deleted','Renamed','Error') {
         $chave = [guid]::NewGuid().ToString()
@@ -47,7 +52,14 @@ function Ler-Eventos {
         $grupo = $fontes[$evento.SourceIdentifier]
         if (!$grupo) { continue }
         if ($evento.SourceEventArgs -is [IO.ErrorEventArgs]) { $resumo.Falha = $true }
-        elseif ($grupo -eq 'Canal') { $resumo.EventosCanal++ }
+        elseif ($grupo -eq 'Canal') {
+            $resumo.EventosCanal++
+            switch -Wildcard ($evento.SourceEventArgs.Name) {
+                'ENT.*' { $resumo.Entradas++ }
+                'SAI.*' { $resumo.Saidas++ }
+                'LOG.TXT' { $resumo.EventosLog++ }
+            }
+        }
         else {
             switch ($evento.SourceEventArgs.ChangeType) {
                 'Created' {
@@ -65,6 +77,9 @@ function Ler-Eventos {
 }
 
 try {
+    if ($Estado.AteRespostaFinal) {
+        $avaliador = Get-Command -Name (Join-Path $DiretorioSonda 'Avaliar-Encerramento.ps1') -CommandType ExternalScript
+    }
     foreach ($idRaiz in $Raizes) { [void]$ids.Add($idRaiz) }
     if (!$ids.Count) { throw 'Sem processo' }
     $inicio = @{}
@@ -105,16 +120,28 @@ try {
         $resumo.Amostras++
         $Estado.Resumo = [pscustomobject]([ordered]@{} + $resumo)
         if ($Estado.Parar -or $resumo.Falha -or $resumo.RaizAusente) { break }
+        # Só o condutor pode atestar o retorno correspondente. Uma prévia aberta
+        # ou um evento no TXT não concluem a operação. Parar é aborto explícito.
+        if ($Estado.AteRespostaFinal -and $Estado.Termino) {
+            $parecer = & $avaliador -Estado $Estado
+            if ($parecer -eq 'Fim acompanhado') { break }
+        }
         Start-Sleep -Milliseconds 100
     } while ($true)
 }
 catch {
     # Não publicar nomes de arquivos, endereços nem mensagens nativas.
+    $resumo.LinhaFalha = $_.InvocationInfo.ScriptLineNumber
+    $resumo.TipoFalha = $_.Exception.GetType().Name
     $resumo.Falha = $true
 }
 finally {
     foreach ($vigia in $vigias) { $vigia.Dispose() }
     Ler-Eventos
+    if ($Estado.AteRespostaFinal -and !$Estado.Parar -and !$resumo.Falha) {
+        $Estado.Resumo = [pscustomobject]([ordered]@{} + $resumo)
+        $resumo.FimCoberto = (& $avaliador -Estado $Estado) -eq 'Fim acompanhado'
+    }
     foreach ($chave in $fontes.Keys) { Unregister-Event -SourceIdentifier $chave }
     $Estado.Resumo = [pscustomobject]$resumo
     $Estado.Encerrado = $true

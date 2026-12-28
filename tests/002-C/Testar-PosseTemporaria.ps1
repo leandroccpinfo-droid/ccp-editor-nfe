@@ -1,5 +1,6 @@
 #requires -Version 7.3
 # Prova nativa descartável. Não recebe destino, não acessa pastas do emissor.
+param([switch]$NomeFicticio)
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows) { throw 'Requer Windows' }
 Add-Type -TypeDefinition @'
@@ -32,9 +33,11 @@ public sealed class ControleEnsaio : IDisposable
         return i;
     }
     public static readonly string Pasta=Directory.CreateTempSubdirectory("ccp-sessao-").FullName;
+    public static string Nome {get; private set;}="DEBUG.txt";
+    public static void UsarNomeFicticio(){Nome="posse-sintetica.tmp";}
     public ControleEnsaio() {
         string parent=Pasta;
-        path=Path.Combine(parent,"DEBUG.txt");
+        path=Path.Combine(parent,Nome);
         try {
             dir=CreateFileW(parent,0x80,3,IntPtr.Zero,3,BackupSemantics|NoFollow,IntPtr.Zero);
             Check(dir,true);
@@ -60,7 +63,8 @@ public sealed class ControleEnsaio : IDisposable
 }
 '@
 $t=[ControleEnsaio]::Pasta
-$localControle=Join-Path $t 'DEBUG.txt'
+if ($NomeFicticio) { [ControleEnsaio]::UsarNomeFicticio() }
+$localControle=Join-Path $t ([ControleEnsaio]::Nome)
 function Verificar-Resultado([string]$Id, [bool]$Ok) {
     if (!$Ok) { throw "$Id REPROVADO" }
     "$Id APROVADO"
