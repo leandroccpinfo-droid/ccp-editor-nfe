@@ -33,6 +33,8 @@ try {
     $r = $estado.Resumo
     Verificar-Resultado O02 ($r.CriacoesXml -eq 1 -and $r.PrimeiraCriacao -and $r.AlteracoesXml -gt 0)
     Verificar-Resultado O03 ($r.EventosCanal -gt 0)
+    $avaliar = Join-Path $PSScriptRoot 'Avaliar-Sonda.ps1'
+    Verificar-Resultado O12 ((& $avaliar Inicio $estado) -eq 'Suspender')
     [IO.File]::Move($primeiro,$segundo)
     [IO.File]::Delete($segundo)
     [IO.File]::WriteAllText($retorno, 'TESTE')
@@ -42,6 +44,7 @@ try {
     $fim = $estado.Resumo
     Verificar-Resultado O04 ($estado.Encerrado -and !$fim.Falha -and $fim.RenomeacoesXml -gt 0 -and $fim.ExclusoesXml -gt 0)
     Verificar-Resultado O05 ($fim.EventosCanal -gt $r.EventosCanal)
+    Verificar-Resultado O13 ((& $avaliar Revisao $estado -PausaConfirmada) -eq 'Suspender')
     $saida = @(Receive-Job -Job $tarefa)
     Verificar-Resultado O06 (!$saida.Count -and ($fim | ConvertTo-Json) -notmatch 'ficticio|renomeado|SIMULACAO|TESTE|\.txt|\.xml')
     $falha = [hashtable]::Synchronized(@{Parar=$true})

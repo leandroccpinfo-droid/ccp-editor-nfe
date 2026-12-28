@@ -90,6 +90,41 @@ try {
     $rejeitado=$false
     try {$null=$c.Retirar()}catch [IO.IOException] { $rejeitado=$true }
     Verificar-Resultado F07 ($rejeitado -and [IO.File]::Exists($localControle))
+
+    # Exercitar a separação das fases em TEMP. As confirmações são simuladas.
+    [IO.File]::Delete($localControle)
+    $criado=$false
+    $avaliar=Join-Path $PSScriptRoot 'Avaliar-Sonda.ps1'
+    $r=[pscustomobject]@{
+        Amostras=3; Filhos=0; EventosCanal=0; Falha=$false; RaizAusente=$false
+        TcpObservado=$false; UdpObservado=$false; CriacoesXml=0; AlteracoesXml=0
+        ExclusoesXml=0; RenomeacoesXml=0; PrimeiraCriacao=$null
+    }
+    $estado=@{Resumo=$r}
+    Verificar-Resultado F08 ((& $avaliar Inicio $estado) -eq 'Repouso observado')
+    $c=[ControleEnsaio]::new()
+    $criado=$true
+    $r.Filhos=1
+    $r.EventosCanal=2
+    Verificar-Resultado F09 ((& $avaliar Inicio $estado) -eq 'Suspender')
+    $r.CriacoesXml=1
+    $r.PrimeiraCriacao=Get-Date
+    $r.AlteracoesXml=1
+    Verificar-Resultado F10 ((& $avaliar Revisao $estado -PausaConfirmada) -eq 'Conferir canais e processos')
+    $argsRec=@{Fase='REC-01'; Estado=$estado; PausaConfirmada=$true; AtividadeConferida=$true}
+    Verificar-Resultado F11 ((& $avaliar @argsRec) -eq 'Suspender' -and $c.Conferir())
+    $argsRec.OriginalConferido=$true
+    Verificar-Resultado F12 ((& $avaliar @argsRec) -eq 'Suspender' -and $c.Conferir())
+    $argsRec.RecuperacaoConfirmada=$true
+    $r.TcpObservado=$true
+    Verificar-Resultado F13 ((& $avaliar @argsRec) -eq 'Suspender' -and $c.Conferir())
+    $r.TcpObservado=$false
+    $r.CriacoesXml=2
+    Verificar-Resultado F14 ((& $avaliar @argsRec) -eq 'Suspender' -and $c.Conferir())
+    $r.CriacoesXml=1
+    Verificar-Resultado F15 ((& $avaliar @argsRec) -eq 'Conferir posse para REC-01' -and $c.Conferir())
+    Verificar-Resultado F16 ($c.Retirar())
+    $criado=$false
 } finally {
     # Somente a massa criada neste diretório temporário exclusivo.
     if($c){$c.Dispose()}
