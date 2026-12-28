@@ -1,5 +1,6 @@
 #requires -Version 7.3
 # Apenas massa artificial e um diretório temporário exclusivo. Sem controle ou emissor.
+param([ValidateSet('01','04')][string]$Loja = '01')
 $ErrorActionPreference = 'Stop'
 $comparar = Join-Path $PSScriptRoot 'Comparar-Mas01.ps1'
 function Verificar-Resultado([string]$Id, [bool]$Ok) {
@@ -7,12 +8,13 @@ function Verificar-Resultado([string]$Id, [bool]$Ok) {
     "$Id APROVADO"
 }
 function Comparar-Exemplo([string]$A, [string]$B) {
-    & $comparar -Original ([Text.Encoding]::UTF8.GetBytes($A)) -Proposta ([Text.Encoding]::UTF8.GetBytes($B))
+    & $comparar -Loja $Loja -Original ([Text.Encoding]::UTF8.GetBytes($A)) -Proposta ([Text.Encoding]::UTF8.GetBytes($B))
 }
-$alfa = 'PRODUTO TESTE ALFA'
+$alfa = if ($Loja -eq '01') { 'PRODUTO 1' } else { 'PRODUTO TESTE ALFA' }
 $beta = 'PRODUTO TESTE BETA'
 $item = "<det nItem='1'><prod><xProd>$alfa</xProd></prod></det>"
 $exemplo = "<NFe xmlns='http://www.portalfiscal.inf.br/nfe'><infNFe><ide><mod>55</mod></ide>$item<total/></infNFe></NFe>"
+if ($Loja -eq '01') { $exemplo = $exemplo.Replace('</ide>', '<tpAmb>2</tpAmb></ide>') }
 $a = [char]0xfeff + "<!-- Ação -->`r`n" + $exemplo
 $b = $a.Replace($alfa, $beta)
 Verificar-Resultado M01 (Comparar-Exemplo $a $b)
@@ -40,6 +42,21 @@ $varios = $a.Replace($item, $item + $item.Replace("'1'", "'2'").Replace($alfa, '
 Verificar-Resultado M19 (Comparar-Exemplo $varios $varios.Replace($alfa, $beta))
 Verificar-Resultado M20 (!(Comparar-Exemplo $varios $varios.Replace($alfa, $beta).Replace('OUTRO', 'OUTRA')))
 
+if ($Loja -eq '01') {
+    $hml = '<tpAmb>2</tpAmb>'
+    Verificar-Resultado M21 ($b.Length -eq $a.Length + 9 -and (Comparar-Exemplo $a $b))
+    Verificar-Resultado M22 (!(Comparar-Exemplo $a.Replace($hml,'') $b.Replace($hml,'')))
+    Verificar-Resultado M23 (!(Comparar-Exemplo $a.Replace($hml,'<tpAmb>1</tpAmb>') $b.Replace($hml,'<tpAmb>1</tpAmb>')))
+    Verificar-Resultado M24 (!(Comparar-Exemplo $a.Replace($hml,$hml+$hml) $b.Replace($hml,$hml+$hml)))
+    Verificar-Resultado M25 (!(Comparar-Exemplo $a.Replace($alfa,'PRODUTO 10') $b.Replace($beta,$beta+'0')))
+    Verificar-Resultado M26 (!(Comparar-Exemplo $a.Replace($alfa,'PRODUTO TESTE ALFA') $b))
+    Verificar-Resultado M27 (!(Comparar-Exemplo $a ($b + ' ')))
+    Verificar-Resultado M28 (!(Comparar-Exemplo "<nfeProc>$exemplo</nfeProc>" "<nfeProc>$($exemplo.Replace($alfa,$beta))</nfeProc>"))
+    Verificar-Resultado M29 (!(Comparar-Exemplo $a.Replace('<total/>','<total/><SignedInfo/>') $b.Replace('<total/>','<total/><SignedInfo/>')))
+    $conflito = '<tpAmb>2</tpAmb><tpAmb xmlns="">1</tpAmb>'
+    Verificar-Resultado M30 (!(Comparar-Exemplo $a.Replace($hml,$conflito) $b.Replace($hml,$conflito)))
+}
+
 # Exercício local da substituição, inclusive uma falha por compartilhamento.
 # Nunca mexer no XML monitorado para induzir erro ou testar restauração.
 $pasta = [IO.Directory]::CreateTempSubdirectory('ccp-mas01-').FullName
@@ -60,7 +77,7 @@ try {
     finally { $leitura.Dispose() }
     Verificar-Resultado M16 ($recusado -and $hash -eq (Get-FileHash -LiteralPath $destino).Hash)
     [IO.File]::Replace($preparado, $destino, [NullString]::Value)
-    $ok = & $comparar -Original ([IO.File]::ReadAllBytes($backup)) -Proposta ([IO.File]::ReadAllBytes($destino))
+    $ok = & $comparar -Loja $Loja -Original ([IO.File]::ReadAllBytes($backup)) -Proposta ([IO.File]::ReadAllBytes($destino))
     Verificar-Resultado M17 ($ok -and $hash -eq (Get-FileHash -LiteralPath $backup).Hash)
 }
 finally {

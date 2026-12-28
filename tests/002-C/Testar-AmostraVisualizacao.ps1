@@ -51,3 +51,14 @@ foreach ($outro in $outros) {
     if ((& $ferramenta -Nome $outro -SomenteNome).Formato44NFe) { throw 'V19 REPROVADO' }
 }
 Testar-Condicao 'V19' ((& $ferramenta -Nome "$n44-NFe.XML" -SomenteNome).Formato44NFe)
+
+# Estrutura artificial de pagamento sem itens. Não copiar conteúdo da estação.
+$pagamento = '<nfeProc><NFe><infNFe><ide><mod>55</mod><tpAmb>2</tpAmb></ide><total/><pag><detPag/></pag></infNFe></NFe></nfeProc>'
+$p = Medir-Exemplo 'exemplo.xml' $pagamento
+Testar-Condicao V20 ($p.EnvoltorioNfeProc -and $p.SinalDeProtecao -and !$p.SinalDeAssinatura -and !$p.SinalDeProtocolo)
+Testar-Condicao V21 ($p.AmbienteHmlObservado -and $p.ItensDet -eq 0 -and $p.DescricoesXProd -eq 0 -and !$p.EstruturaMinima)
+Testar-Condicao V22 ($h.SinalDeAssinatura -and !$h.SinalDeProtocolo -and $i.SinalDeProtocolo -and !$i.SinalDeAssinatura)
+Testar-Condicao V23 ($a.ItensDet -eq 1 -and $a.DescricoesXProd -eq 1 -and $null -eq $a.AmbienteHmlObservado)
+Testar-Condicao V24 ($null -eq $nome.ItensDet -and $null -eq $f.DescricoesXProd -and $null -eq $g.SinalDeAssinatura)
+$duplicado = Medir-Exemplo 'exemplo.xml' ($pagamento.Replace('</ide>','<tpAmb>2</tpAmb></ide>'))
+Testar-Condicao V25 ($null -eq $duplicado.AmbienteHmlObservado)

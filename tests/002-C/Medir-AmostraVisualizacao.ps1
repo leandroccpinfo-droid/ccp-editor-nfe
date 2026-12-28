@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Nome,
     [Parameter(Mandatory, ParameterSetName = 'Conteudo')][AllowEmptyCollection()][byte[]]$Amostra,
     [Parameter(ParameterSetName = 'Conteudo')][switch]$Mas01,
+    [Parameter(ParameterSetName = 'Conteudo')][ValidateSet('01','04')][string]$Loja,
     [Parameter(Mandatory, ParameterSetName = 'Nome')][switch]$SomenteNome
 )
 
@@ -25,6 +26,12 @@ $resultado = [ordered]@{
     Leitura = 'Inconclusiva'
     EstruturaMinima = $null
     SinalDeProtecao = $null
+    EnvoltorioNfeProc = $null
+    SinalDeAssinatura = $null
+    SinalDeProtocolo = $null
+    ItensDet = $null
+    DescricoesXProd = $null
+    AmbienteHmlObservado = $null
 }
 
 if ($PSCmdlet.ParameterSetName -eq 'Nome') {
@@ -32,7 +39,12 @@ if ($PSCmdlet.ParameterSetName -eq 'Nome') {
     return [pscustomobject]$resultado
 }
 $resultado.Bytes = $Amostra.Length
-if ($Mas01) { $resultado.Marcador = 'Inconclusivo' }
+if ($Mas01) {
+    if (!$Loja) { throw 'Identifique a loja da amostra MAS-01.' }
+    $massa = (Import-PowerShellDataFile (Join-Path $PSScriptRoot 'Massas-Mas01.psd1'))[$Loja]
+    $resultado.Marcador = 'Inconclusivo'
+    $resultado.HmlXml = $null
+}
 
 # Limite da análise local, sem alterar os requisitos de produto.
 if ($Amostra.Length -eq 0 -or $Amostra.Length -gt 16MB) {
@@ -52,15 +64,29 @@ try {
     $doc.Load($leitor)
     $ns = [Xml.XmlNamespaceManager]::new($doc.NameTable)
     $ns.AddNamespace('n', 'http://www.portalfiscal.inf.br/nfe')
-    $protecao = $doc.SelectSingleNode("//*[local-name()='Signature' or local-name()='SignatureValue' or local-name()='protNFe' or local-name()='nfeProc' or local-name()='infProt' or local-name()='nProt' or namespace-uri()='http://www.w3.org/2000/09/xmldsig#']")
+    # Diagnóstico mesmo fora do leiaute previsto. Nunca autorizar uma edição por nome local.
+    $resultado.EnvoltorioNfeProc = $null -ne $doc.SelectSingleNode("//*[local-name()='nfeProc']")
+    $resultado.SinalDeAssinatura = $null -ne $doc.SelectSingleNode("//*[local-name()='Signature' or local-name()='SignatureValue' or local-name()='SignedInfo' or namespace-uri()='http://www.w3.org/2000/09/xmldsig#']")
+    $resultado.SinalDeProtocolo = $null -ne $doc.SelectSingleNode("//*[local-name()='protNFe' or local-name()='infProt' or local-name()='nProt']")
+    $resultado.ItensDet = $doc.SelectNodes("//*[local-name()='infNFe']/*[local-name()='det']").Count
+    $resultado.DescricoesXProd = $doc.SelectNodes("//*[local-name()='infNFe']/*[local-name()='det']/*[local-name()='prod']/*[local-name()='xProd']").Count
+    $ambientes = $doc.SelectNodes("//*[local-name()='infNFe']/*[local-name()='ide']/*[local-name()='tpAmb']")
+    if ($ambientes.Count -eq 1 -and $ambientes[0].ChildNodes.Count -eq 1 -and
+        $ambientes[0].FirstChild.NodeType -eq 'Text' -and $ambientes[0].InnerText -cin '1','2') {
+        $resultado.AmbienteHmlObservado = $ambientes[0].InnerText -ceq '2'
+    }
     $minimo = $doc.SelectSingleNode("/n:NFe[count(n:infNFe)=1]/n:infNFe[count(n:ide/n:mod)=1 and n:ide/n:mod='55' and n:det/n:prod/n:xProd and n:total]", $ns)
-    $resultado.SinalDeProtecao = $null -ne $protecao
+    $resultado.SinalDeProtecao = $resultado.EnvoltorioNfeProc -or $resultado.SinalDeAssinatura -or $resultado.SinalDeProtocolo
     $resultado.EstruturaMinima = $null -ne $minimo
     $resultado.Leitura = 'Fim do XML'
-    if ($Mas01 -and $minimo -and !$protecao) {
+    if ($Mas01 -and $minimo -and !$resultado.SinalDeProtecao) {
         $itens = $minimo.SelectNodes('n:det[count(n:prod)=1]/n:prod[count(n:xProd)=1]/n:xProd', $ns)
-        $alfa = 'PRODUTO TESTE ALFA'
-        $beta = 'PRODUTO TESTE BETA'
+        $ambiente = $minimo.SelectSingleNode("self::n:infNFe[count(n:ide)=1]/n:ide[count(n:tpAmb)=1]/n:tpAmb", $ns)
+        if ($ambiente -and $ambiente.ChildNodes.Count -eq 1 -and $ambiente.FirstChild.NodeType -eq 'Text') {
+            $resultado.HmlXml = $ambiente.InnerText -ceq '2'
+        }
+        $alfa = $massa.Original
+        $beta = $massa.Alterada
         # Correlacionar o texto literal com um único campo simples, sem reserializar.
         $texto = $doc.DocumentElement.InnerText
         foreach ($par in @(@($alfa, $beta, 'Original'), @($beta, $alfa, 'Alterado'))) {
