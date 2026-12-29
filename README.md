@@ -39,7 +39,7 @@ Não há release público nem cobertura integral dos campos. A homologação do 
 
 **002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15), integrado somente na branch interna. A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente.
 
-**002-C bloqueada em C05.** A [retomada na loja 01](docs/RETOMADA_002_C_LOJA_01.md) está preparada somente no instrumento sintético. A investigação indicou um possível formato intermediário do SGL. A edição no aplicativo continua bloqueada. Aguardar confirmação específica antes de qualquer nova visualização ou criação de controle. Não emitir nem transmitir. Consulte a [matriz C01 a C08](docs/TESTES_002_C.md#critérios-revisados-e-evidências-exigidas).
+**002-C bloqueada antes de iniciar nova visualização.** A autorização específica foi recebida. Na [conferência de 29/12](docs/TESTES_002_C.md#conferência-prévia-da-loja-01-em-29122026), a pasta XML da loja 01 continha duas entradas preexistentes. Não removê-las, mover arquivos, criar controle ou iniciar a prévia nessas condições. A edição no aplicativo continua bloqueada. Não emitir nem transmitir.
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 

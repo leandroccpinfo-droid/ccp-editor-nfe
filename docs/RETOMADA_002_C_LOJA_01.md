@@ -4,7 +4,7 @@
 
 [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18) · [Roteiro e matriz C01 a C08](TESTES_002_C.md) · [Investigação anterior](INVESTIGACAO_002_C_NFEPROC.md)
 
-**Somente preparação.** Aguardar confirmação específica do responsável antes de criar o controle ou iniciar a visualização. A pasta não estava vazia na conferência. Não apagar ou mover arquivos para satisfazer o requisito. Aguardar o encerramento normal dos processamentos e revalidar. A 002-C continua bloqueada. Não integrar ou iniciar 002-D.
+**Preparação de 28/12.** A autorização específica foi recebida em 29/12. A [conferência prévia](TESTES_002_C.md#conferência-prévia-da-loja-01-em-29122026) constatou duas entradas preexistentes. Não apagar ou mover arquivos para satisfazer o requisito. Aguardar o encerramento normal dos processamentos e revalidar. A 002-C continua bloqueada. Não integrar ou iniciar 002-D.
 
 ## RO-11 a RO-18
 

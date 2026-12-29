@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 002-C — Conferência operacional da loja 01 (29/12/2026)
+
+- [C01 a C08 e prova dirigida de concorrência](docs/TESTES_002_C.md#conferência-prévia-da-loja-01-em-29122026). Autorização recebida. Pasta ocupada e sessão não iniciada. Cinco casos adicionais aprovados somente em TEMP.
+
 ### 002-C — Preparação da retomada na loja 01 (28/12/2026)
 
 - Registrados [RO-11 a RO-18, DT-C05-01 revisada e diagnóstico de esquema](docs/RETOMADA_002_C_LOJA_01.md).

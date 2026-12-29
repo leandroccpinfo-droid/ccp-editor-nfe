@@ -2,13 +2,55 @@
 
 **28/12/2026 · Codex e operador · [Issue #16](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/16) · [PR #18 Draft](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/18).** Ensaio acompanhado encerrado por REC-01. C05 reprovado. Etapas dependentes bloqueadas.
 
+## Conferência prévia da loja 01 em 29/12/2026
+
+**Autorização específica recebida** para Visualizar NF no SGL-3000 com a [preparação de 28/12](RETOMADA_002_C_LOJA_01.md) em `b5e833b45a78901c9a6bbb66aa7bf5760a26477f`. Somente PRODUTO 1 para PRODUTO TESTE BETA na massa sintética. **Ensaio não iniciado.** A pasta da loja não estava vazia. Não houve criação de controle, abertura de XML operacional, movimentação de arquivo preexistente, acionamento do emissor, OK, alteração de configurações ou transmissão pelo agente.
+
+### Evidências da conferência
+
+- Horários de Brasília. Por volta das 10h26 estavam abertos o monitor 01 e o AFM. O SGL não estava presente. Após a preparação pelo operador, às 10h28 o SGL e o monitor estavam na mesma sessão. O AFM já não aparecia no inventário. A enumeração passiva de janelas identificou SGL0525 e SGL0502B. Nenhuma janela visível com título ATIVO foi detectada. Os prefixos SHA-256 de SGL0525, SGL0502B e ACBrMonitor coincidiram com os da [investigação](INVESTIGACAO_002_C_NFEPROC.md). A presença dos módulos não prova autoria do XML.
+- ACBrMonitorPLUS01 1.4.0.531, modo TXT ativo e modo TCP inativo na configuração consultada. Entrada e saída na base esperada. Indicador WebService compatível com HML registrado anteriormente. Sem confirmação pelo título do monitor. HML não impede transmissão. Havia metadados de ENT.TMP e SAI.TXT, sem leitura do conteúdo ou comprovação de fila vazia. Nenhum endpoint TCP ou UDP dos dois processos na consulta pontual. Não houve sonda de uma visualização.
+- Verificações nativas DirectoryAt e Permissions aprovadas para a base, XML e TEMPOR e ControlAbsent aprovado. Get-ChildItem com Force e Directory.EnumerateFileSystemEntries detectaram duas entradas XML, inclusive na reconferência às 10h31. Cada uma com 5122 bytes e horários do dia anterior às 18h00min04s e 18h01min40s. O exame foi limitado aos metadados. Esses dados não provam identidade, origem ou condição de descarte. A pasta deve estar efetivamente vazia antes de armar. Não apagar, mover ou renomear entradas para cumprir a condição.
+- O operador confirmou o SGL aberto e pronto. Reserva entre lojas, ausência de fila e conferência integral da massa atual não foram declaradas individualmente. Revalidar antes de qualquer início. Não transformar autorização em comprovação das condições. O registro de RO-11 a RO-18 está na preparação. A pesquisa por identificadores literais RO-01 a RO-10 na documentação da branch não encontrou uma tabela numerada. Preservar os controles operacionais descritos em requisitos, segurança e roteiro, sem inventar equivalências de numeração.
+
+### Resultado por critério nesta tentativa
+
+| Critério | Estado de 29/12 | Evidência ou pendência |
+| --- | --- | --- |
+| C01 | Atendido para o inventário passivo | Versões, sessão, processos, janelas, modo e canais identificados. Repetir a conferência imediatamente antes de uma operação. |
+| C02 | Impedido | Instalação e caminhos compatíveis. Duas entradas preexistentes impedem provar uma criação em pasta inicialmente vazia. |
+| C03 | Parcial | Autorização e disponibilidade do SGL recebidas. Falta reconfirmar exclusividade, fila, HML e os dois itens sintéticos na grade. |
+| C04 | Não executado | Sem controle, visualização, criação acompanhada ou pausa. |
+| C05 | Não executado | Sem novo objeto identificado na sessão. Nenhum documento anterior é elegível. |
+| C06 | Não executado no emissor | Prova de concorrência exclusivamente em TEMP. Sem edição ou evidência de releitura operacional. |
+| C07 | Não executado | Nenhum controle criado, retirado ou OK solicitado. |
+| C08 | Não executado | Sem prévia, resposta final ou cobertura de comunicação da operação. Não inferir ausência de envio por outros processos. |
+
+### Prova complementar de concorrência
+
+A [prova isolada](../tests/002-C/Testar-Concorrencia01.ps1) examinou especificamente o intervalo entre a última conferência e a substituição, não coberto pelas 221 verificações anteriores. Aquelas suítes não foram repetidas. Execução local Windows x64, PowerShell 7.7.1, mesmo volume NTFS da estação, em diretórios descartáveis exclusivos. Sem argumentos de caminho. O corpo executado em memória foi comparado com o script versionado. Para reprodução isolada usar `pwsh -NoProfile -File tests/002-C/Testar-Concorrencia01.ps1`.
+
+| Caso | Resultado |
+| --- | --- |
+| CC01 | Aprovado. Descarte da transação artificial deixou o destino original intacto. |
+| CC02 | Aprovado. Confirmação da troca com identidade e bytes da proposta, cópia externa intacta. |
+| CC03 | Aprovado. Objeto diferente contendo os mesmos bytes recusado antes da troca. |
+| CC04 | Aprovado. Alteração concorrente dos bytes do destino detectada e preservada. |
+| CC05 | Aprovado. Proposta adulterada recusada. |
+
+Em CC01 e CC02, aberturas independentes para escrever e tentativas de renomear ou excluir foram recusadas após a conferência dos dois objetos e novamente no destino antes da confirmação. Um leitor externo observou o original antes da confirmação. A primeira medição desse leitor falhou por compartilhamento incompatível. Foi corrigido somente o compartilhamento do leitor de teste e os cinco casos passaram. Não foram identificados diretórios residuais das provas na conferência final.
+
+A prova utilizou [MoveFileTransactedW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefiletransactedw) somente em TEMP. A Microsoft recomenda alternativas ao NTFS transacional e alerta sobre disponibilidade futura. Não se incorporou essa técnica ao aplicativo ou ao fluxo operacional. A prova não atesta direitos sobre o destino real, compatibilidade com o emissor, proteção contra todos os agentes concorrentes ou recuperação operacional. Antes de gravar é indispensável demonstrar a proteção por identidade e bytes do original, proposta e backup da mesma sessão até a troca. Nunca substituir por caminho desprotegido. A volta atrás de uma transação artificial não é cancelamento da operação no SGL.
+
+**Retomada.** A autorização recebida permanece registrada. Aguardar a condição de pasta vazia sem manipular preexistentes. Revalidar C01 a C03, a grade, a exclusividade e o acompanhamento até a resposta final do monitor. Preservar a [recuperação assistida](SECURITY.md#encerramento-e-recuperação), a revisão DT-C05-01 e a suspensão da integração e da 002-D.
+
 ## Preparação da retomada na loja 01
 
-**Aguardar confirmação específica do responsável.** Não criar DEBUG, iniciar visualização ou usar arquivo preexistente. A [revisão DT-C05-01 e as regras RO-11 a RO-18](RETOMADA_002_C_LOJA_01.md) aplicam-se ao instrumento de ensaio sintético. Os 221 casos de preparação e regressão passaram. A pasta continha duas amostras na conferência. Ambas permaneceram somente em leitura. Revalidar C01 a C03 na retomada. C04 a C08 continuam sem comprovação integral.
+**Registro da preparação de 28/12.** A [revisão DT-C05-01 e as regras RO-11 a RO-18](RETOMADA_002_C_LOJA_01.md) aplicam-se ao instrumento de ensaio sintético. Os 221 casos de preparação e regressão passaram. A pasta continha duas amostras na conferência. Ambas permaneceram somente em leitura. A confirmação específica chegou em 29/12. Persistem as condições impeditivas acima.
 
 ## Investigação posterior do envoltório
 
-O [relatório técnico de 28/12](INVESTIGACAO_002_C_NFEPROC.md) correlaciona os dois registros da loja 01 com o log, os componentes presentes, os XSD e o código de referência do monitor. A hipótese mais forte é uma representação de trabalho preparada pelo SGL para a prévia. A [DT-C05-01](INVESTIGACAO_002_C_NFEPROC.md#dt-c05-01--proposta-para-decisão-técnica) não altera os critérios em vigor. E01 a E20 passaram com fragmentos em memória, preservada a recusa do envoltório. **O roteiro abaixo está suspenso durante a investigação. Não visualizar nem armar o controle.**
+O [relatório técnico de 28/12](INVESTIGACAO_002_C_NFEPROC.md) correlaciona os dois registros da loja 01 com o log, os componentes presentes, os XSD e o código de referência do monitor. A hipótese mais forte é uma representação de trabalho preparada pelo SGL para a prévia. A [DT-C05-01](INVESTIGACAO_002_C_NFEPROC.md#dt-c05-01--proposta-para-decisão-técnica) não altera os critérios em vigor. E01 a E20 passaram com fragmentos em memória, preservada a recusa do envoltório. **O roteiro abaixo está suspenso enquanto as condições iniciais não forem cumpridas. Não visualizar nem armar o controle.**
 
 ## Roteiro único para o operador
 
