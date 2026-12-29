@@ -1,6 +1,6 @@
 # CCP Editor NF-e
 
-Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e exclusivo do suporte técnico da CCP, **antes da assinatura e da transmissão**. A integração pretendida é com o fluxo de depuração do ACBrMonitorPLUS; o editor não será o emissor da nota.
+Projeto de um editor portátil de XML de NF-e modelo 55 para uso excepcional e exclusivo do suporte técnico da CCP, **antes da assinatura e da transmissão**. A integração pretendida envolve a depuração do emissor AFM-3000 ou SGL-3000 e a pasta XML da instalação ACBrMonitorPLUS da loja.
 
 ## Estado atual
 
@@ -37,7 +37,9 @@ O protótipo continua simulando depuração, edição de descrições e revisão
 
 Não há release público nem cobertura integral dos campos. A homologação do ACBr e as validações fiscais e estruturais permanecem pendentes.
 
-**002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15). A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente. O próximo passo é a avaliação passiva da 002-C. Não acionar emissão.
+**002-B aguardando homologação final em 23/12/2026.** [Issue #11](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/issues/11) e [PR #15](https://github.com/leandroccpinfo-droid/ccp-editor-nfe/pull/15), integrado somente na branch interna. A [validação do R03 na estação](docs/VALIDACAO_002_B_ESTACAO.md) cobre seleção manual, diagnóstico e simulação. A identificação automática positiva na estrutura operacional permanece pendente.
+
+**002-C bloqueada antes de iniciar nova visualização.** A autorização específica foi recebida. Na [conferência de 29/12](docs/TESTES_002_C.md#conferência-prévia-da-loja-01-em-29122026), a pasta XML da loja 01 continha duas entradas preexistentes. Não removê-las, mover arquivos, criar controle ou iniciar a prévia nessas condições. A edição no aplicativo continua bloqueada. Não emitir nem transmitir.
 
 **Configuração operacional da 002-B** · [Matriz original e histórico](docs/TESTES_002_B.md)
 

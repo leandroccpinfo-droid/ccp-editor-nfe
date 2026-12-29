@@ -34,6 +34,10 @@ A janela modal substitui o painel anterior, preservando o estado funcional Confi
 
 Exibir campo, item quando aplicável, valor original e novo valor. Diferenciar ausência, vazio e zero na comparação. A ação principal **Salvar XML e liberar ACBr** dependerá da revisão confirmada e das [verificações de segurança](SECURITY.md); falha na gravação ou validação não poderá liberar a emissão.
 
+O rótulo histórico acima e os botões de simulação da 002-B não demonstram liberação do emissor. Na 002-C distinguir o controle removido, o alerta aguardando **OK manual** e a retomada efetivamente observada. Não exibir a retirada do controle como sucesso da visualização. Nenhuma alteração na interface do R03.
+
+**REC-01 e REC-02 nas etapas 002-D e 002-H.** Ao descartar a edição, informar que o processamento no emissor continuará. Em falha, mostrar o último estado comprovado do XML, do backup e do controle e orientar o operador conforme a [recuperação](SECURITY.md#encerramento-e-recuperação). Não oferecer cancelamento do emissor, restauração presumida ou OK automático. Exibir o término observado separadamente da verificação de ausência de envio.
+
 ## Identidade visual proposta
 
 Fonte preferencial: Segoe UI. Azul principal `#2563EB` para ações, azul escuro `#0F172A` para títulos, cinza de texto `#64748B`, borda `#E2E8F0`, fundo `#F3F6FA`, vermelho crítico `#DC2626` e branco `#FFFFFF`. Erros devem ser identificáveis por texto, não apenas por cor.
